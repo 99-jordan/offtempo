@@ -14,7 +14,54 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      visibility_leads: {
+        Row: {
+          clinic_name: string
+          consent: boolean
+          created_at: string
+          email: string
+          full_name: string
+          id: string
+          improvement_goal: string
+          location: string
+          phone: string | null
+          priority_treatment_one: string
+          priority_treatment_two: string | null
+          source_page: string
+          website: string
+        }
+        Insert: {
+          clinic_name: string
+          consent?: boolean
+          created_at?: string
+          email: string
+          full_name: string
+          id?: string
+          improvement_goal: string
+          location: string
+          phone?: string | null
+          priority_treatment_one: string
+          priority_treatment_two?: string | null
+          source_page?: string
+          website: string
+        }
+        Update: {
+          clinic_name?: string
+          consent?: boolean
+          created_at?: string
+          email?: string
+          full_name?: string
+          id?: string
+          improvement_goal?: string
+          location?: string
+          phone?: string | null
+          priority_treatment_one?: string
+          priority_treatment_two?: string | null
+          source_page?: string
+          website?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
