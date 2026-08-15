@@ -1,9 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SITE } from "@/lib/site-config";
 
-const TITLE = "Sprint proposal template — LocalEdge";
+const TITLE = "Digital Presence Transformation proposal — LocalEdge";
 const DESCRIPTION =
-  "A print-friendly Dental Search Visibility Sprint proposal template for independent UK dental clinics.";
+  "A print-friendly Digital Presence Transformation proposal template structured around The Presence Method.";
 
 export const Route = createFileRoute("/proposal")({
   head: () => ({
@@ -59,9 +59,7 @@ function Proposal() {
             <p className="text-base font-semibold">
               Local<span className="text-accent">Edge</span>
             </p>
-            <p className="mt-1 text-xs text-muted-foreground">
-              Search visibility for independent UK dental clinics
-            </p>
+            <p className="mt-1 text-xs text-muted-foreground">{SITE.category}</p>
           </div>
           <div className="text-right text-xs text-muted-foreground">
             <p>{SITE.founder}</p>
@@ -72,90 +70,122 @@ function Proposal() {
         </header>
 
         <h1 className="mt-10 text-3xl font-semibold leading-tight">
-          Dental Search Visibility Sprint — proposal
+          {SITE.transformationOffer} — proposal
         </h1>
         <p className="mt-3 text-sm text-muted-foreground">
-          Prepared for [Clinic name], [Clinic town] · Prepared by Jordan Yussuf
+          Prepared for [Business name], [Town] · Prepared by Jordan Yussuf
         </p>
 
         <Block title="1. Summary">
           <p>
-            [Clinic name] wishes to be found more easily by prospective patients searching for
-            [priority treatment one] and [priority treatment two] in [clinic town]. This proposal
-            sets out a fixed-scope, 30-day sprint to audit and improve how the clinic appears across
-            Google Search, Google Maps, its own website and AI-assisted search tools.
+            [Business name] wishes to strengthen how it is represented, understood and chosen
+            online—particularly for [primary offer / audience] among [ideal clients] in [market].
+            This proposal sets out a Digital Presence Transformation engagement structured around{" "}
+            {SITE.method}, following findings from the Digital Presence Review dated [review date].
           </p>
         </Block>
 
         <Block title="2. Objectives">
           <ul className="list-disc space-y-1.5 pl-5">
-            <li>Improve the completeness and accuracy of the clinic's local search presence.</li>
-            <li>Strengthen the two priority treatment pages for patient decision-making.</li>
-            <li>Make clinic information consistent and machine-readable.</li>
-            <li>Establish a practical, compliant review request and response process.</li>
+            <li>Clarify positioning: who the business is for and what it should be known for.</li>
+            <li>Establish structural clarity for people and machines across priority surfaces.</li>
+            <li>Strengthen authority and credibility signals at points of decision.</li>
+            <li>Improve accurate discoverability and representation in modern research environments.</li>
+            <li>Install a practical growth rhythm: conversion clarity, measurement and iteration.</li>
           </ul>
         </Block>
 
-        <Block title="3. Scope of work">
+        <Block title="3. Methodology">
+          <p className="mb-3">
+            All work follows {SITE.method}. Scope is organised as one coherent engagement, not a
+            catalogue of disconnected services.
+          </p>
           <ol className="list-decimal space-y-1.5 pl-5">
-            <li>Visibility baseline across Google, Maps and AI-assisted searches.</li>
-            <li>Google Business Profile review and improvement.</li>
-            <li>Improvements to up to two priority treatment pages.</li>
-            <li>Local search signal and business-information consistency review.</li>
-            <li>Patient-question content (approved FAQs).</li>
-            <li>Technical foundations: indexing, metadata, internal links, structured data.</li>
-            <li>Reviews and reputation process.</li>
-            <li>Competitor comparison against the strongest visible local clinics.</li>
-            <li>AI search accuracy checks.</li>
-            <li>Final report with before-and-after summary and a 90-day plan.</li>
+            <li>
+              <span className="text-foreground font-medium">Position</span> — narrative, audience
+              and category authority.
+            </li>
+            <li>
+              <span className="text-foreground font-medium">Structure</span> — architecture,
+              experience, metadata and semantic organisation.
+            </li>
+            <li>
+              <span className="text-foreground font-medium">Authority</span> — proof, reputation,
+              profiles and credibility signals.
+            </li>
+            <li>
+              <span className="text-foreground font-medium">Visibility</span> — discoverability and
+              accurate representation across search and AI-assisted research.
+            </li>
+            <li>
+              <span className="text-foreground font-medium">Growth</span> — conversion, analytics,
+              experimentation and sensible automation.
+            </li>
           </ol>
         </Block>
 
-        <Block title="4. Out of scope">
+        <Block title="4. Scope of work">
+          <ol className="list-decimal space-y-1.5 pl-5">
+            <li>Apply Review findings to a Transformation roadmap with clear sequencing.</li>
+            <li>Position: define and embed the owned narrative across priority surfaces.</li>
+            <li>Structure: improve information architecture and clarity on agreed pages.</li>
+            <li>Authority: strengthen proof, reputation systems and profile consistency.</li>
+            <li>Visibility: improve discoverability foundations and representation checks.</li>
+            <li>Growth: establish measurement baselines and conversion improvements.</li>
+            <li>Final report with completed actions and recommended next cycle.</li>
+          </ol>
+        </Block>
+
+        <Block title="5. Out of scope">
           <p>
-            Complete website redesign, paid advertising, unlimited new pages, ongoing monthly SEO,
-            and any work requiring additional third-party software or directory fees without prior
-            approval.
+            Work outside the agreed Transformation roadmap; paid media management; unlimited new
+            pages or content production; ongoing retainers without a separate agreement; and any
+            work requiring third-party software or directory fees without prior approval.
           </p>
         </Block>
 
-        <Block title="5. Timeline">
+        <Block title="6. Timeline">
           <ul className="space-y-1.5">
-            <li>Week 1 — Kickoff, access, baseline and competitor review.</li>
-            <li>Week 2 — Google Business Profile and first priority treatment page.</li>
-            <li>Week 3 — Second priority treatment page, FAQs and structured data.</li>
-            <li>Week 4 — Retesting, review process and final report.</li>
+            <li>Phase 1 — Position and Structure foundations.</li>
+            <li>Phase 2 — Authority and Visibility improvements.</li>
+            <li>Phase 3 — Growth systems, retesting and final report.</li>
+            <li>Exact dates: [start date] to [end date], subject to timely access and approvals.</li>
           </ul>
         </Block>
 
-        <Block title="6. Investment">
+        <Block title="7. Investment">
           <p className="text-foreground">
-            <span className="text-2xl font-semibold">£495</span> one-time, founding-client rate. No
-            long-term contract. Includes 14 days of post-delivery email support.
+            <span className="text-2xl font-semibold">£[amount]</span> as proposed for this
+            engagement. Payment terms: [terms]. No long-term retainer unless separately agreed.
+          </p>
+          <p className="mt-3">
+            The Digital Presence Review ({SITE.price}) is a prior fixed-scope diagnostic and is not
+            included in this Transformation investment unless noted otherwise.
           </p>
         </Block>
 
-        <Block title="7. What we need from the clinic">
+        <Block title="8. What we need from the business">
           <ul className="list-disc space-y-1.5 pl-5">
-            <li>Access to the clinic website content management system.</li>
-            <li>Manager access to the Google Business Profile.</li>
-            <li>Access to analytics tools, where available.</li>
-            <li>A named contact for clinical approval of treatment content.</li>
+            <li>Access to the website content management system where changes are required.</li>
+            <li>Access to relevant profiles and analytics tools.</li>
+            <li>A named decision-maker for approvals.</li>
+            <li>Accurate information about offers, audiences and claims.</li>
           </ul>
         </Block>
 
-        <Block title="8. Assumptions and limitations">
+        <Block title="9. Assumptions and limitations">
           <p>
-            Search platforms control their own results. LocalEdge does not guarantee rankings,
-            traffic, enquiries or inclusion in AI-generated answers. All healthcare and treatment
-            information must be reviewed and approved by the clinic before publication.
+            Platforms control their own results. LocalEdge does not guarantee rankings, traffic,
+            enquiries or inclusion in AI-generated answers. Recommendations are grounded in evidence
+            and professional judgement; outcomes depend on starting position, competition and
+            ongoing consistency.
           </p>
         </Block>
 
-        <Block title="9. Acceptance">
+        <Block title="10. Acceptance">
           <div className="mt-4 grid gap-8 sm:grid-cols-2">
             <div>
-              <p className="text-xs text-muted-foreground">Signed for [Clinic name]</p>
+              <p className="text-xs text-muted-foreground">Signed for [Business name]</p>
               <div className="mt-10 border-b border-border" />
               <p className="mt-2 text-xs text-muted-foreground">Name, role and date</p>
             </div>

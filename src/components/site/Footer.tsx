@@ -8,11 +8,14 @@ export function Footer() {
       <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8">
         <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
-            <p className="text-base font-semibold">
-              Local<span className="text-accent">Edge</span>
+            <a href="/" className="inline-flex items-center" aria-label={`${SITE.name} home`}>
+              <img src={SITE.logo} alt={SITE.name} className="logo-fire h-8 w-auto" />
+            </a>
+            <p className="mt-1 text-xs uppercase tracking-[0.14em] text-muted-foreground">
+              {SITE.category}
             </p>
-            <p className="mt-2 max-w-xs text-sm text-muted-foreground">
-              Search visibility for independent UK dental clinics.
+            <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted-foreground">
+              {SITE.tagline}
             </p>
           </div>
 
@@ -31,12 +34,12 @@ export function Footer() {
             <p className="eyebrow">More</p>
             <ul className="mt-3 space-y-2 text-muted-foreground">
               <li>
-                <a className="hover:text-foreground" href="/#faqs">
+                <a className="hover:text-foreground" href="/approach#faqs">
                   Privacy
                 </a>
               </li>
               <li>
-                <a className="hover:text-foreground" href="/#faqs">
+                <a className="hover:text-foreground" href="/approach#faqs">
                   Terms
                 </a>
               </li>
@@ -57,8 +60,8 @@ export function Footer() {
         <div className="mt-12 border-t border-border pt-6">
           <p className="max-w-3xl text-xs leading-relaxed text-muted-foreground">
             LocalEdge does not guarantee search rankings, traffic, enquiries or inclusion in
-            AI-generated answers. All healthcare and treatment information must be reviewed and
-            approved by the relevant clinic before publication.
+            AI-generated answers. Recommendations are grounded in evidence and professional
+            judgement; outcomes depend on starting position, competition and ongoing consistency.
           </p>
           <p className="mt-4 text-xs text-muted-foreground">
             © {year} LocalEdge. All rights reserved.

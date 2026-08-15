@@ -3,9 +3,9 @@ import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { SITE } from "@/lib/site-config";
 
-const TITLE = "Sample Dental Search Visibility Audit — LocalEdge";
+const TITLE = "Sample Digital Presence Review — LocalEdge";
 const DESCRIPTION =
-  "A fictional demonstration audit showing how LocalEdge identifies dental clinic visibility problems across Google, Maps and AI search, and turns them into practical actions.";
+  "A fictional Digital Presence Review demonstrating how LocalEdge applies The Presence Method to score position, structure, authority, visibility and growth.";
 
 export const Route = createFileRoute("/sample-audit")({
   head: () => ({
@@ -24,76 +24,72 @@ export const Route = createFileRoute("/sample-audit")({
 });
 
 const SCORES = [
-  ["Google Business Profile completeness", 7],
-  ["Google Maps and local visibility", 5],
-  ["Priority treatment-page quality", 4],
-  ["Crawlability and indexing", 8],
-  ["Business-information consistency", 6],
-  ["Reviews and reputation", 7],
-  ["Local authority and directories", 5],
-  ["Structured data", 4],
-  ["AI visibility and accuracy", 8],
+  ["01 Position — clarity of who the firm is for", 5],
+  ["02 Structure — architecture and semantic clarity", 4],
+  ["03 Authority — proof, reputation and credibility", 7],
+  ["04 Visibility — discoverability and accurate representation", 5],
+  ["05 Growth — conversion discipline and measurement", 4],
 ] as const;
 
 const FINDINGS = [
   [
-    "Finding 1 — Implant page lacks decision-stage information",
-    "The page introduces dental implants but does not clearly explain suitability, the consultation process, indicative treatment stages or commonly asked patient questions.",
-    "Restructure the page around patient intent, add approved FAQs and strengthen internal links from relevant pages.",
+    "Finding 1 — Position is competent but commercially indistinct",
+    "The firm describes what it does, but not who it is for or what it should be known for. Prospective clients must infer fit from generic capability language.",
+    "Define a sharper category position, primary audience and the two or three claims the firm must own across every surface.",
   ],
   [
-    "Finding 2 — Google profile services are incomplete",
-    "The clinic profile does not fully reflect the priority services promoted on the website.",
-    "Review the clinic's primary and secondary categories, service listings, descriptions and booking links.",
+    "Finding 2 — Structure obscures the offer",
+    "Information architecture and page hierarchy make the commercial offer harder to understand than the quality of the work warrants. Metadata and semantic organisation are incomplete.",
+    "Restructure priority pages around audience intent, clarify the offer path and strengthen machine-readable organisation where content supports it.",
   ],
   [
-    "Finding 3 — Invisalign positioning is generic",
-    "The Invisalign page uses broad language that does not explain why a patient should choose this clinic over another local provider.",
-    "Add clinic-specific process information, practitioner-reviewed answers and clearer consultation next steps.",
+    "Finding 3 — Authority signals are uneven",
+    "Reviews and credentials exist, but proof is inconsistently presented across the website and public profiles. Trust must be assembled rather than received.",
+    "Consolidate proof, reputation systems and credibility signals so authority is visible at the points of decision.",
   ],
   [
-    "Finding 4 — Machine-readable clinic information is limited",
-    "Basic website information is present, but relevant structured data is incomplete.",
-    "Implement appropriate organisation, local business, service and FAQ markup only where supported by visible page content.",
+    "Finding 4 — Visibility is fragmented",
+    "The firm is discoverable in places, but representation across search, local discovery and AI-assisted research is inconsistent with the intended position.",
+    "Align naming, descriptions and priority offer language across discovery surfaces; retest key prompts and queries after changes.",
   ],
   [
-    "Finding 5 — AI answers are inconsistent",
-    "In fictional test searches, AI assistants understand that the clinic offers general dentistry but do not consistently associate it with implant treatment.",
-    "Improve consistency across the clinic website, Google profile and reputable third-party sources. Retest the same prompts over time.",
+    "Finding 5 — Growth systems are underdeveloped",
+    "Enquiry paths exist, but measurement, conversion clarity and a rhythm of improvement are limited. Presence does not compound.",
+    "Install a simple analytics and conversion baseline, then sequence experimentation against the Transformation roadmap.",
   ],
 ] as const;
 
 const PLAN = [
   [
-    "Week 1",
+    "Position",
     [
-      "Confirm clinic details and account access",
-      "Complete search and competitor baseline",
-      "Agree priority treatments",
+      "Confirm audience, category and owned narrative",
+      "Agree the claims that must appear everywhere",
+      "Map current representation against that standard",
     ],
   ],
   [
-    "Week 2",
+    "Structure",
     [
-      "Improve Google Business Profile",
-      "Update implant treatment page",
-      "Correct inconsistent business information",
+      "Restructure priority pages and offer paths",
+      "Improve metadata and semantic organisation",
+      "Remove contradictions across key surfaces",
     ],
   ],
   [
-    "Week 3",
+    "Authority",
     [
-      "Update Invisalign page",
-      "Add practitioner-reviewed patient FAQs",
-      "Implement supported structured data",
+      "Strengthen proof and reputation presentation",
+      "Align profiles with the intended position",
+      "Establish a practical review and response rhythm",
     ],
   ],
   [
-    "Week 4",
+    "Visibility & Growth",
     [
-      "Retest priority Google, Maps and AI searches",
-      "Introduce the review request and response process",
-      "Deliver the final report and 90-day plan",
+      "Retest discovery and AI-assisted representation",
+      "Clarify conversion paths on priority pages",
+      "Define the Transformation sequence and measurement",
     ],
   ],
 ] as const;
@@ -122,24 +118,24 @@ function SampleAudit() {
       <main className="mx-auto max-w-4xl px-5 py-16 sm:px-8 sm:py-24">
         <p className="eyebrow">Sample report</p>
         <h1 className="mt-4 text-4xl font-semibold leading-[1.08] sm:text-5xl">
-          Sample Dental Search Visibility Audit
+          Sample Digital Presence Review
         </h1>
         <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground">
-          A fictional demonstration of how LocalEdge identifies visibility problems and turns them
-          into practical actions.
+          A fictional demonstration of how LocalEdge applies {SITE.method} to diagnose digital
+          presence and recommend a Transformation path.
         </p>
 
         <p className="mt-8 border-l-2 border-accent bg-accent-soft p-5 text-sm leading-relaxed">
-          This sample uses a fictional clinic named North London Dental Studio. It is not based on a
-          real dental practice.
+          This sample uses a fictional firm named Harbour &amp; Co Advisory. It is not based on a
+          real business.
         </p>
 
         <dl className="mt-12 grid gap-px border border-border bg-border sm:grid-cols-2">
           {[
-            ["Clinic", "North London Dental Studio"],
-            ["Location", "Islington, London"],
-            ["Priority treatments", "Dental implants and Invisalign"],
-            ["Overall illustrative score", "54/90"],
+            ["Business", "Harbour & Co Advisory"],
+            ["Location", "London"],
+            ["Focus", "Founder-led professional services"],
+            ["Presence Index", "54/100"],
           ].map(([k, v]) => (
             <div key={k} className="bg-background p-6">
               <dt className="eyebrow">{k}</dt>
@@ -151,23 +147,23 @@ function SampleAudit() {
         <section className="mt-16">
           <h2 className="text-2xl font-semibold">Executive summary</h2>
           <p className="mt-4 text-base leading-relaxed text-muted-foreground">
-            North London Dental Studio has a technically functional website and a generally positive
-            local reputation. However, its implant and Invisalign pages provide limited
-            differentiation, several patient questions are unanswered and the clinic's service
-            information is not consistently represented across its online profiles. The clinic is
-            discoverable, but stronger competitors communicate their treatments more clearly.
+            Harbour &amp; Co Advisory has credible work and a functional digital footprint. Its
+            presence, however, does not make the firm easy to understand or choose. Positioning is
+            vague, structure dilutes the offer, authority is unevenly presented and discovery
+            surfaces tell slightly different stories. The firm is present online—but not
+            deliberately represented.
           </p>
         </section>
 
         <section className="mt-16">
-          <h2 className="text-2xl font-semibold">Nine-point scoring</h2>
+          <h2 className="text-2xl font-semibold">Presence Index — The Presence Method™</h2>
           <div className="mt-6 border-t border-border">
             {SCORES.map(([label, score]) => (
               <ScoreRow key={label} label={label} score={score} />
             ))}
           </div>
           <p className="mt-5 text-sm text-muted-foreground">
-            These are illustrative scores for a fictional clinic. They are not live measurements.
+            These are illustrative scores for a fictional firm. They are not live measurements.
           </p>
         </section>
 
@@ -188,11 +184,11 @@ function SampleAudit() {
         </section>
 
         <section className="mt-16">
-          <h2 className="text-2xl font-semibold">30-day action plan</h2>
+          <h2 className="text-2xl font-semibold">Recommended Transformation sequence</h2>
           <div className="mt-6 grid gap-px border border-border bg-border sm:grid-cols-2">
-            {PLAN.map(([week, items]) => (
-              <div key={week} className="bg-background p-6">
-                <p className="eyebrow">{week}</p>
+            {PLAN.map(([phase, items]) => (
+              <div key={phase} className="bg-background p-6">
+                <p className="eyebrow">{phase}</p>
                 <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
                   {items.map((i) => (
                     <li key={i} className="border-b border-border pb-2 last:border-0">
@@ -206,23 +202,23 @@ function SampleAudit() {
         </section>
 
         <section className="mt-16 border border-border bg-secondary p-8">
-          <h2 className="text-2xl font-semibold">Want this for your clinic?</h2>
+          <h2 className="text-2xl font-semibold">Want this for your business?</h2>
           <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground">
-            Book a 15-minute visibility review, or start the founding-client sprint at £495 with
-            30-day delivery.
+            Start with a Digital Presence Review at {SITE.price}. If Transformation is warranted,
+            you will receive a precise proposal.
           </p>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
             <a
-              href={SITE.bookingLink}
+              href={SITE.stripePaymentLink}
               className="inline-flex items-center justify-center bg-accent px-6 py-3.5 text-sm font-medium text-accent-foreground transition-opacity hover:opacity-90"
             >
-              Book a visibility review
+              Start the Review — {SITE.price}
             </a>
             <a
-              href={SITE.stripePaymentLink}
+              href="/#request-review"
               className="inline-flex items-center justify-center border border-foreground px-6 py-3.5 text-sm font-medium transition-colors hover:bg-background"
             >
-              Start the £495 sprint
+              Request a conversation
             </a>
           </div>
         </section>

@@ -6,7 +6,7 @@ const websitePattern =
 
 export const leadSchema = z.object({
   full_name: z.string().trim().min(2, "Please enter your full name").max(100),
-  clinic_name: z.string().trim().min(2, "Please enter your clinic name").max(120),
+  clinic_name: z.string().trim().min(2, "Please enter your business name").max(120),
   email: z
     .string()
     .trim()
@@ -27,7 +27,7 @@ export const leadSchema = z.object({
   priority_treatment_one: z
     .string()
     .trim()
-    .min(2, "Please enter a priority treatment")
+    .min(2, "Please enter your primary offer or audience")
     .max(120),
   priority_treatment_two: z.string().trim().max(120).optional().or(z.literal("")),
   improvement_goal: z

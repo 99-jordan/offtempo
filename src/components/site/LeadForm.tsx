@@ -30,7 +30,6 @@ function Field({
   error?: string | undefined;
   children: React.ReactNode;
 }) {
-
   return (
     <div>
       <label htmlFor={id} className="block text-xs font-medium">
@@ -92,7 +91,7 @@ export function LeadForm({ sourcePage = "/" }: { sourcePage?: string }) {
       <div className="border border-accent bg-accent-soft p-8">
         <p className="text-lg font-medium">Thank you.</p>
         <p className="mt-2 text-sm text-muted-foreground">
-          Your clinic details have been received and Jordan will contact you using the information
+          Your details have been received and Jordan will contact you using the information
           provided.
         </p>
       </div>
@@ -111,7 +110,7 @@ export function LeadForm({ sourcePage = "/" }: { sourcePage?: string }) {
             autoComplete="name"
           />
         </Field>
-        <Field id="clinic_name" label="Clinic name" error={errors.clinic_name}>
+        <Field id="clinic_name" label="Business name" error={errors.clinic_name}>
           <input
             id="clinic_name"
             className={inputClass}
@@ -140,16 +139,16 @@ export function LeadForm({ sourcePage = "/" }: { sourcePage?: string }) {
             autoComplete="tel"
           />
         </Field>
-        <Field id="website" label="Clinic website" error={errors.website}>
+        <Field id="website" label="Website" error={errors.website}>
           <input
             id="website"
             className={inputClass}
-            placeholder="yourclinic.co.uk"
+            placeholder="yourbusiness.co.uk"
             value={values.website}
             onChange={(e) => set("website", e.target.value)}
           />
         </Field>
-        <Field id="location" label="Clinic town or postcode" error={errors.location}>
+        <Field id="location" label="Town or postcode" error={errors.location}>
           <input
             id="location"
             className={inputClass}
@@ -159,27 +158,27 @@ export function LeadForm({ sourcePage = "/" }: { sourcePage?: string }) {
         </Field>
         <Field
           id="priority_treatment_one"
-          label="Priority treatment one"
+          label="Primary offer or audience"
           error={errors.priority_treatment_one}
         >
           <input
             id="priority_treatment_one"
             className={inputClass}
-            placeholder="Dental implants"
+            placeholder="Who you serve, or what you are known for"
             value={values.priority_treatment_one}
             onChange={(e) => set("priority_treatment_one", e.target.value)}
           />
         </Field>
         <Field
           id="priority_treatment_two"
-          label="Priority treatment two"
+          label="Secondary focus"
           optional
           error={errors.priority_treatment_two}
         >
           <input
             id="priority_treatment_two"
             className={inputClass}
-            placeholder="Invisalign"
+            placeholder="Optional second priority"
             value={values.priority_treatment_two}
             onChange={(e) => set("priority_treatment_two", e.target.value)}
           />
@@ -189,7 +188,7 @@ export function LeadForm({ sourcePage = "/" }: { sourcePage?: string }) {
       <div className="mt-5">
         <Field
           id="improvement_goal"
-          label="What would you most like to improve?"
+          label="What should a stronger digital presence achieve for you?"
           error={errors.improvement_goal}
         >
           <textarea
@@ -220,7 +219,7 @@ export function LeadForm({ sourcePage = "/" }: { sourcePage?: string }) {
           type="checkbox"
           checked={values.consent}
           onChange={(e) => set("consent", e.target.checked)}
-          className="mt-0.5 h-4 w-4 accent-[oklch(0.4256_0.0541_162.98)]"
+          className="mt-0.5 h-4 w-4 accent-[oklch(0.68_0.055_155)]"
         />
         <label htmlFor="consent" className="text-xs text-muted-foreground">
           I agree that LocalEdge may contact me about this enquiry.

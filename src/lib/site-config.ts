@@ -8,4 +8,10 @@ export const SITE = {
   stripePaymentLink: "STRIPE_PAYMENT_LINK",
   linkedIn: "https://www.linkedin.com/",
   price: "£495",
+  category: "Digital Presence Consultancy",
+  tagline: "We transform how ambitious businesses are represented, understood and chosen online.",
+  method: "The Presence Method™",
+  reviewOffer: "Digital Presence Review",
+  transformationOffer: "Digital Presence Transformation",
+  logo: "/logoforx.svg",
 } as const;
