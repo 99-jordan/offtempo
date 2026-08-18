@@ -82,23 +82,23 @@ function Landing() {
           colors={GLOW.hero}
           className="!border-t-0 bg-[#070B14]"
         >
-          <div className="fade-up max-w-3xl py-4 sm:py-8">
+          <div className="fade-up max-w-3xl pb-2 pt-24 sm:py-8 sm:pt-28">
             <p
               className="text-[0.6875rem] font-semibold uppercase tracking-[0.16em]"
               style={{ color: "#5B8CFF" }}
             >
               {SITE.category}
             </p>
-            <h1 className="mt-6 text-5xl font-semibold leading-[1.02] tracking-tight text-white sm:text-6xl lg:text-[4.25rem]">
+            <h1 className="mt-5 text-[2.75rem] font-semibold leading-[1.02] tracking-tight text-white sm:mt-6 sm:text-6xl lg:text-[4.25rem]">
               Local<span style={{ color: "#0066FF" }}>Edge</span>
             </h1>
-            <p className="mt-10 max-w-2xl text-2xl font-semibold leading-snug tracking-tight text-white sm:text-3xl lg:text-[2.15rem]">
+            <p className="mt-7 max-w-2xl text-xl font-semibold leading-snug tracking-tight text-white sm:mt-10 sm:text-3xl lg:text-[2.15rem]">
               {SITE.tagline}
             </p>
-            <div className="mt-12 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-9 flex flex-col gap-3 sm:mt-12 sm:flex-row">
               <a
                 href="#start"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-medium text-white transition-opacity hover:opacity-90"
+                className="inline-flex min-h-12 touch-manipulation items-center justify-center gap-2 px-6 py-3.5 text-sm font-medium text-white transition-opacity hover:opacity-90"
                 style={{ background: "#0066FF" }}
               >
                 Start a Presence Review
@@ -106,7 +106,7 @@ function Landing() {
               </a>
               <a
                 href="/approach"
-                className="inline-flex items-center justify-center border border-white/80 px-6 py-3.5 text-sm font-medium text-white transition-colors hover:bg-white/10"
+                className="inline-flex min-h-12 touch-manipulation items-center justify-center border border-white/80 px-6 py-3.5 text-sm font-medium text-white transition-colors hover:bg-white/10"
               >
                 Read the approach
               </a>
@@ -258,7 +258,7 @@ function Landing() {
                 </li>
               </ul>
             </div>
-            <div className="rounded-sm border border-white/10 bg-black/25 backdrop-blur-sm">
+            <div className="rounded-sm border border-white/10 bg-black/25 sm:backdrop-blur-sm">
               <LeadForm sourcePage="/" />
             </div>
           </div>

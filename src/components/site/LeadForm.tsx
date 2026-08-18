@@ -99,8 +99,8 @@ export function LeadForm({ sourcePage = "/" }: { sourcePage?: string }) {
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className="border border-border bg-background p-6 sm:p-8">
-      <div className="grid gap-5 sm:grid-cols-2">
+    <form onSubmit={onSubmit} noValidate className="bg-transparent p-5 sm:border sm:border-border sm:bg-background sm:p-8">
+      <div className="grid gap-4 sm:gap-5 sm:grid-cols-2">
         <Field id="full_name" label="Full name" error={errors.full_name}>
           <input
             id="full_name"
@@ -234,7 +234,7 @@ export function LeadForm({ sourcePage = "/" }: { sourcePage?: string }) {
       <button
         type="submit"
         disabled={status === "sending"}
-        className="mt-6 w-full bg-accent px-6 py-3 text-sm font-medium text-accent-foreground transition-opacity hover:opacity-90 disabled:opacity-60 sm:w-auto"
+        className="mt-6 w-full touch-manipulation bg-accent px-6 py-3.5 text-sm font-medium text-accent-foreground transition-opacity hover:opacity-90 disabled:opacity-60 sm:w-auto sm:py-3"
       >
         {status === "sending" ? "Sending…" : "Request my review"}
       </button>

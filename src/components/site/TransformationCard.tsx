@@ -15,9 +15,23 @@ type Props = {
 export function TransformationCard({ item, index, onNext, isLast }: Props) {
   return (
     <article
-      className={`tf-card${item.ownVenture ? " tf-card--own" : ""}`}
+      className={`tf-card${item.ownVenture ? " tf-card--own" : ""}${item.logo ? " tf-card--has-logo" : ""}`}
       aria-label={`${item.name}: ${item.fromClause} ${item.toClause}`}
     >
+      {item.logo ? (
+        <div className="tf-card__logo-wrap" aria-hidden>
+          <img
+            src={item.logo}
+            alt=""
+            className="tf-card__logo"
+            loading="lazy"
+            decoding="async"
+            width={136}
+            height={136}
+          />
+        </div>
+      ) : null}
+
       <header className="tf-card__header">
         <p className="tf-card__category">
           <span className="tf-card__index">{String(index + 1).padStart(2, "0")}</span>
@@ -44,9 +58,6 @@ export function TransformationCard({ item, index, onNext, isLast }: Props) {
 
       <footer className="tf-card__footer">
         <div className="tf-card__identity">
-          <span className="tf-card__monogram" aria-hidden>
-            {item.initials}
-          </span>
           <p className="tf-card__name">{item.name}</p>
         </div>
 

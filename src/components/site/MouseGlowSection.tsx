@@ -87,7 +87,7 @@ export function MouseGlowSection({
           mixBlendMode: tone === "light" ? "multiply" : "screen",
         }}
       />
-      <div className="relative z-10 mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-24">{children}</div>
+      <div className="relative z-10 mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">{children}</div>
     </section>
   );
 }

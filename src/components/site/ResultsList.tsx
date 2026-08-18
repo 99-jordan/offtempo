@@ -16,17 +16,24 @@ function ResultRow({
   isActive,
   isDimmed,
   onEnter,
+  onLeave,
 }: {
   item: ResultItem;
   index: number;
   isActive: boolean;
   isDimmed: boolean;
   onEnter: () => void;
+  onLeave: () => void;
 }) {
   return (
     <div
       className={`results-row${isActive ? " results-row--active" : ""}${isDimmed ? " results-row--dimmed" : ""}`}
       onMouseEnter={onEnter}
+      onFocus={onEnter}
+      onBlur={onLeave}
+      onClick={onEnter}
+      tabIndex={0}
+      role="listitem"
     >
       <div className="results-row__card-wrap">
         <div
@@ -68,7 +75,11 @@ export function ResultsList({ items }: { items: readonly ResultItem[] }) {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
 
   return (
-    <div className="results-list" onMouseLeave={() => setHoveredIndex(null)}>
+    <div
+      className="results-list"
+      role="list"
+      onMouseLeave={() => setHoveredIndex(null)}
+    >
       {items.map((item, i) => (
         <ResultRow
           key={item.title}
@@ -77,6 +88,7 @@ export function ResultsList({ items }: { items: readonly ResultItem[] }) {
           isActive={hoveredIndex === i}
           isDimmed={hoveredIndex !== null && hoveredIndex !== i}
           onEnter={() => setHoveredIndex(i)}
+          onLeave={() => setHoveredIndex((cur) => (cur === i ? null : cur))}
         />
       ))}
 
@@ -199,21 +211,35 @@ export function ResultsList({ items }: { items: readonly ResultItem[] }) {
           opacity: 0;
         }
         @media (max-width: 640px) {
+          .results-row__card-wrap {
+            padding: 1.1rem 0;
+          }
           .results-row__pill {
-            inset: 0 -0.75rem;
-            border-radius: 1.25rem;
+            inset: 0 -0.5rem;
+            border-radius: 1rem;
           }
           .results-row__inner {
             grid-template-columns: 1fr auto;
-            gap: 0.75rem;
-            padding: 0 0.75rem;
+            gap: 0.5rem 0.75rem;
+            padding: 0 0.65rem;
           }
           .results-row__tagline {
             grid-column: 1 / -1;
             grid-row: 2;
+            font-size: 0.875rem;
           }
           .results-row__title {
-            font-size: clamp(1.2rem, 5.5vw, 1.6rem);
+            font-size: clamp(1.15rem, 5vw, 1.45rem);
+          }
+          /* Avoid dual-font ghosting when titles wrap differently on narrow screens */
+          .results-row__title--active {
+            font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+            letter-spacing: -0.03em;
+          }
+        }
+        @media (hover: none) {
+          .results-row {
+            -webkit-tap-highlight-color: transparent;
           }
         }
       `}</style>

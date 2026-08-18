@@ -74,22 +74,22 @@ export function SelectedTransformations() {
         }
       }}
     >
-      <div className="mx-auto max-w-6xl px-5 pt-20 sm:px-8 sm:pt-24">
+      <div className="mx-auto max-w-6xl px-5 pt-16 sm:px-8 sm:pt-24">
         <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-[#FF6A00]">
           Selected transformations
         </p>
-        <div className="mt-4 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+        <div className="mt-4 flex flex-col gap-6 sm:gap-8 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
-            <h2 className="text-3xl font-semibold leading-tight tracking-tight text-white sm:text-4xl lg:text-[2.75rem]">
+            <h2 className="text-[1.75rem] font-semibold leading-tight tracking-tight text-white sm:text-4xl lg:text-[2.75rem]">
               I change how businesses show up.
             </h2>
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-white/55">
+            <p className="mt-4 max-w-xl text-[0.9375rem] leading-relaxed text-white/55 sm:mt-5 sm:text-base">
               Positioning, identity, digital presence and products designed to make ambitious
               businesses clearer, more credible and easier to choose — by people and by machines.
             </p>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 self-start lg:self-auto">
             <p className="text-xs tabular-nums text-white/40">
               {String(active + 1).padStart(2, "0")} / {String(TRANSFORMATIONS.length).padStart(2, "0")}
             </p>
@@ -97,7 +97,7 @@ export function SelectedTransformations() {
               type="button"
               onClick={goPrev}
               disabled={!canPrev && active === 0}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/20 text-white transition-colors hover:border-white/50 hover:bg-white/5 disabled:opacity-30"
+              className="inline-flex h-11 w-11 touch-manipulation items-center justify-center rounded-full border border-white/20 text-white transition-colors hover:border-white/50 hover:bg-white/5 disabled:opacity-30"
               aria-label="Previous transformation"
             >
               <ChevronLeft className="h-5 w-5" />
@@ -106,7 +106,7 @@ export function SelectedTransformations() {
               type="button"
               onClick={goNext}
               disabled={active >= TRANSFORMATIONS.length - 1}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/20 text-white transition-colors hover:border-white/50 hover:bg-white/5 disabled:opacity-30"
+              className="inline-flex h-11 w-11 touch-manipulation items-center justify-center rounded-full border border-white/20 text-white transition-colors hover:border-white/50 hover:bg-white/5 disabled:opacity-30"
               aria-label="Next transformation"
             >
               <ChevronRight className="h-5 w-5" />
@@ -117,7 +117,7 @@ export function SelectedTransformations() {
 
       <div
         ref={trackRef}
-        className="tf-track mt-12 pb-20 sm:mt-16 sm:pb-24"
+        className="tf-track mt-10 pb-16 sm:mt-16 sm:pb-24"
         role="list"
       >
         {TRANSFORMATIONS.map((item, i) => (
@@ -156,16 +156,17 @@ export function SelectedTransformations() {
           .tf-track {
             scroll-snap-type: x mandatory;
             gap: 0.75rem;
-            scroll-padding-inline: 1.25rem;
-            padding-inline: 1.25rem;
+            scroll-padding-inline: 1rem;
+            padding-inline: 1rem;
           }
           .tf-slide {
-            flex-basis: 92vw;
+            flex-basis: calc(100vw - 2.75rem);
             scroll-snap-align: start;
           }
         }
 
         .tf-card {
+          position: relative;
           display: flex;
           flex-direction: column;
           height: 100%;
@@ -178,13 +179,37 @@ export function SelectedTransformations() {
         .tf-card--own {
           background: #EFEBE4;
         }
+        .tf-card--has-logo .tf-card__header,
+        .tf-card--has-logo .tf-card__statement,
+        .tf-card--has-logo .tf-card__body {
+          padding-right: 9.5rem;
+        }
 
         .tf-card__header {
           display: flex;
           flex-wrap: wrap;
           align-items: baseline;
-          justify-content: space-between;
-          gap: 0.75rem;
+          justify-content: flex-start;
+          gap: 0.75rem 1.25rem;
+        }
+        .tf-card__logo-wrap {
+          position: absolute;
+          top: clamp(1.35rem, 2.6vw, 2.15rem);
+          right: clamp(1.35rem, 2.6vw, 2.15rem);
+          z-index: 2;
+          display: flex;
+          width: 8.5rem;
+          height: 8.5rem;
+          align-items: center;
+          justify-content: center;
+          pointer-events: none;
+          background: transparent;
+        }
+        .tf-card__logo {
+          width: 100%;
+          height: 100%;
+          object-fit: contain;
+          object-position: center;
         }
         .tf-card__category {
           margin: 0;
@@ -276,22 +301,7 @@ export function SelectedTransformations() {
         .tf-card__identity {
           display: flex;
           align-items: center;
-          gap: 0.85rem;
           min-width: 0;
-        }
-        .tf-card__monogram {
-          display: inline-flex;
-          height: 2.5rem;
-          width: 2.5rem;
-          flex-shrink: 0;
-          align-items: center;
-          justify-content: center;
-          background: #E6E1D8;
-          border-radius: 0.125rem;
-          font-size: 0.7rem;
-          font-weight: 700;
-          letter-spacing: 0.04em;
-          color: #FF6A00;
         }
         .tf-card__name {
           margin: 0;
@@ -348,14 +358,61 @@ export function SelectedTransformations() {
         @media (max-width: 640px) {
           .tf-card {
             min-height: 0;
+            padding: 1.25rem;
+          }
+          /* Logo in-flow on mobile so copy can use full width */
+          .tf-card--has-logo .tf-card__header,
+          .tf-card--has-logo .tf-card__statement,
+          .tf-card--has-logo .tf-card__body {
+            padding-right: 0;
+          }
+          .tf-card__logo-wrap {
+            position: static;
+            width: 4.5rem;
+            height: 4.5rem;
+            margin: 0 0 0.85rem auto;
+          }
+          .tf-card__statement {
+            margin-top: 0.85rem;
+            font-size: 1.125rem;
+            line-height: 1.35;
+          }
+          .tf-card__body {
+            margin-top: 0.85rem;
+            font-size: 0.875rem;
+            line-height: 1.5;
+          }
+          .tf-card__evidence {
+            padding-top: 1.15rem;
           }
           .tf-card__evidence-row {
             grid-template-columns: 1fr;
-            gap: 0.35rem;
-            padding: 0.85rem 0;
+            gap: 0.3rem;
+            padding: 0.75rem 0;
+          }
+          .tf-card__evidence-status {
+            font-size: 0.75rem;
+          }
+          .tf-card__evidence-detail {
+            font-size: 0.8125rem;
           }
           .tf-card__footer {
+            flex-direction: column;
             align-items: flex-start;
+            gap: 0.75rem;
+            margin-top: 1.15rem;
+            padding-top: 1rem;
+          }
+          .tf-card__name {
+            font-size: 1.5rem;
+          }
+          .tf-card__impact {
+            flex: none;
+            width: 100%;
+            gap: 0.4rem 0.85rem;
+          }
+          .tf-card__impact li {
+            font-size: 0.6875rem;
           }
           .tf-card__next {
             display: none;
