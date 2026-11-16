@@ -1,9 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SITE } from "@/lib/site-config";
+import { PRESENCE_LAYERS } from "@/lib/presence-layers";
 
-const TITLE = "Digital Presence Transformation proposal — LocalEdge";
+const TITLE = "OffTempo Transformation proposal — OffTempo";
 const DESCRIPTION =
-  "A print-friendly Digital Presence Transformation proposal template structured around The Presence Method.";
+  `A print-friendly ${SITE.transformationOffer} proposal template structured around ${SITE.method}.`;
 
 export const Route = createFileRoute("/proposal")({
   head: () => ({
@@ -48,7 +49,7 @@ function Proposal() {
           <button
             type="button"
             onClick={() => window.print()}
-            className="bg-accent px-4 py-2 text-xs font-medium text-accent-foreground"
+            className="ot-pill-cta ot-pill-cta--accent px-4 py-2 text-xs font-medium"
           >
             Print or save as PDF
           </button>
@@ -64,7 +65,7 @@ function Proposal() {
           <div className="text-right text-xs text-muted-foreground">
             <p>{SITE.founder}</p>
             <p>{SITE.location}</p>
-            <p>{SITE.contactEmail}</p>
+            {SITE.contactEmail ? <p>{SITE.contactEmail}</p> : null}
             <p className="mt-1">{today}</p>
           </div>
         </header>
@@ -78,49 +79,34 @@ function Proposal() {
 
         <Block title="1. Summary">
           <p>
-            [Business name] wishes to strengthen how it is represented, understood and chosen
-            online—particularly for [primary offer / audience] among [ideal clients] in [market].
-            This proposal sets out a Digital Presence Transformation engagement structured around{" "}
-            {SITE.method}, following findings from the Digital Presence Review dated [review date].
+            [Business name] wishes to strengthen how it is represented, understood and chosen online
+            — particularly for [primary offer / audience] among [ideal clients] in [market]. This
+            proposal sets out a OffTempo Transformation engagement structured around{" "}
+            {SITE.method}, following findings from the OffTempo Review dated [review date].
           </p>
         </Block>
 
         <Block title="2. Objectives">
           <ul className="list-disc space-y-1.5 pl-5">
             <li>Clarify positioning: who the business is for and what it should be known for.</li>
-            <li>Establish structural clarity for people and machines across priority surfaces.</li>
-            <li>Strengthen authority and credibility signals at points of decision.</li>
-            <li>Improve accurate discoverability and representation in modern research environments.</li>
-            <li>Install a practical growth rhythm: conversion clarity, measurement and iteration.</li>
+            <li>Make digital representation match the quality of the business.</li>
+            <li>Surface proof and credibility at points of decision.</li>
+            <li>Improve accurate discoverability across modern research environments.</li>
+            <li>Remove friction between attention and meaningful commercial action.</li>
           </ul>
         </Block>
 
         <Block title="3. Methodology">
           <p className="mb-3">
             All work follows {SITE.method}. Scope is organised as one coherent engagement, not a
-            catalogue of disconnected services.
+            catalogue of disconnected services. {SITE.methodShorthand}
           </p>
           <ol className="list-decimal space-y-1.5 pl-5">
-            <li>
-              <span className="text-foreground font-medium">Position</span> — narrative, audience
-              and category authority.
-            </li>
-            <li>
-              <span className="text-foreground font-medium">Structure</span> — architecture,
-              experience, metadata and semantic organisation.
-            </li>
-            <li>
-              <span className="text-foreground font-medium">Authority</span> — proof, reputation,
-              profiles and credibility signals.
-            </li>
-            <li>
-              <span className="text-foreground font-medium">Visibility</span> — discoverability and
-              accurate representation across search and AI-assisted research.
-            </li>
-            <li>
-              <span className="text-foreground font-medium">Growth</span> — conversion, analytics,
-              experimentation and sensible automation.
-            </li>
+            {PRESENCE_LAYERS.map((layer) => (
+              <li key={layer.id}>
+                <span className="font-medium text-foreground">{layer.id}</span> — {layer.summary}
+              </li>
+            ))}
           </ol>
         </Block>
 
@@ -128,10 +114,13 @@ function Proposal() {
           <ol className="list-decimal space-y-1.5 pl-5">
             <li>Apply Review findings to a Transformation roadmap with clear sequencing.</li>
             <li>Position: define and embed the owned narrative across priority surfaces.</li>
-            <li>Structure: improve information architecture and clarity on agreed pages.</li>
-            <li>Authority: strengthen proof, reputation systems and profile consistency.</li>
-            <li>Visibility: improve discoverability foundations and representation checks.</li>
-            <li>Growth: establish measurement baselines and conversion improvements.</li>
+            <li>
+              Presence: align website, profiles and offer presentation into one coherent
+              representation.
+            </li>
+            <li>Proof: strengthen evidence and reputation presentation at decision points.</li>
+            <li>Prominence: improve discoverability foundations and representation checks.</li>
+            <li>Performance: clarify conversion paths and install measurement baselines.</li>
             <li>Final report with completed actions and recommended next cycle.</li>
           </ol>
         </Block>
@@ -146,10 +135,12 @@ function Proposal() {
 
         <Block title="6. Timeline">
           <ul className="space-y-1.5">
-            <li>Phase 1 — Position and Structure foundations.</li>
-            <li>Phase 2 — Authority and Visibility improvements.</li>
-            <li>Phase 3 — Growth systems, retesting and final report.</li>
-            <li>Exact dates: [start date] to [end date], subject to timely access and approvals.</li>
+            <li>Phase 1 — Position and Presence foundations.</li>
+            <li>Phase 2 — Proof and Prominence improvements.</li>
+            <li>Phase 3 — Performance systems, retesting and final report.</li>
+            <li>
+              Exact dates: [start date] to [end date], subject to timely access and approvals.
+            </li>
           </ul>
         </Block>
 
@@ -159,7 +150,7 @@ function Proposal() {
             engagement. Payment terms: [terms]. No long-term retainer unless separately agreed.
           </p>
           <p className="mt-3">
-            The Digital Presence Review ({SITE.price}) is a prior fixed-scope diagnostic and is not
+            The OffTempo Review ({SITE.price}) is a prior fixed-scope diagnostic and is not
             included in this Transformation investment unless noted otherwise.
           </p>
         </Block>
@@ -175,7 +166,7 @@ function Proposal() {
 
         <Block title="9. Assumptions and limitations">
           <p>
-            Platforms control their own results. LocalEdge does not guarantee rankings, traffic,
+            Platforms control their own results. OffTempo does not guarantee rankings, traffic,
             enquiries or inclusion in AI-generated answers. Recommendations are grounded in evidence
             and professional judgement; outcomes depend on starting position, competition and
             ongoing consistency.
@@ -190,7 +181,7 @@ function Proposal() {
               <p className="mt-2 text-xs text-muted-foreground">Name, role and date</p>
             </div>
             <div>
-              <p className="text-xs text-muted-foreground">Signed for LocalEdge</p>
+              <p className="text-xs text-muted-foreground">Signed for OffTempo</p>
               <div className="mt-10 border-b border-border" />
               <p className="mt-2 text-xs text-muted-foreground">Jordan Yussuf, date</p>
             </div>
@@ -198,7 +189,8 @@ function Proposal() {
         </Block>
 
         <p className="mt-12 border-t border-border pt-6 text-xs text-muted-foreground">
-          LocalEdge · {SITE.location} · {SITE.contactEmail}
+          OffTempo · {SITE.location}
+          {SITE.contactEmail ? ` · ${SITE.contactEmail}` : ""}
         </p>
       </div>
     </div>

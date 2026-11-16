@@ -3,9 +3,9 @@ import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { SITE } from "@/lib/site-config";
 
-const TITLE = "Sample Digital Presence Review — LocalEdge";
+const TITLE = "Sample OffTempo Review — OffTempo";
 const DESCRIPTION =
-  "A fictional Digital Presence Review demonstrating how LocalEdge applies The Presence Method to score position, structure, authority, visibility and growth.";
+  "A fictional OffTempo Review demonstrating how OffTempo assesses Position, Presence, Proof, Prominence and Performance.";
 
 export const Route = createFileRoute("/sample-audit")({
   head: () => ({
@@ -23,12 +23,13 @@ export const Route = createFileRoute("/sample-audit")({
   component: SampleAudit,
 });
 
+/** Layer scores out of 20 — total 54/100 */
 const SCORES = [
-  ["01 Position — clarity of who the firm is for", 5],
-  ["02 Structure — architecture and semantic clarity", 4],
-  ["03 Authority — proof, reputation and credibility", 7],
-  ["04 Visibility — discoverability and accurate representation", 5],
-  ["05 Growth — conversion discipline and measurement", 4],
+  ["01 Position — clarity of who the firm is for", 10],
+  ["02 Presence — coherence of digital representation", 9],
+  ["03 Proof — evidence visible before the conversation", 14],
+  ["04 Prominence — discoverability and accurate representation", 10],
+  ["05 Performance — attention to meaningful action", 11],
 ] as const;
 
 const FINDINGS = [
@@ -38,24 +39,24 @@ const FINDINGS = [
     "Define a sharper category position, primary audience and the two or three claims the firm must own across every surface.",
   ],
   [
-    "Finding 2 — Structure obscures the offer",
-    "Information architecture and page hierarchy make the commercial offer harder to understand than the quality of the work warrants. Metadata and semantic organisation are incomplete.",
-    "Restructure priority pages around audience intent, clarify the offer path and strengthen machine-readable organisation where content supports it.",
+    "Finding 2 — Presence makes the offer harder to understand than it should be",
+    "Website structure, copy and profiles do not present one coherent picture of the business. The quality of the work is stronger than the quality of its representation.",
+    "Align priority pages, profiles and offer language so the digital representation matches the firm’s actual standard.",
   ],
   [
-    "Finding 3 — Authority signals are uneven",
-    "Reviews and credentials exist, but proof is inconsistently presented across the website and public profiles. Trust must be assembled rather than received.",
-    "Consolidate proof, reputation systems and credibility signals so authority is visible at the points of decision.",
+    "Finding 3 — Proof exists but is unevenly surfaced",
+    "Reviews, credentials and case evidence exist, but proof is inconsistently presented across the website and public profiles. Trust must be assembled rather than received.",
+    "Consolidate proof so credibility is visible at the points of decision — not scattered across disconnected surfaces.",
   ],
   [
-    "Finding 4 — Visibility is fragmented",
+    "Finding 4 — Prominence is fragmented across discovery environments",
     "The firm is discoverable in places, but representation across search, local discovery and AI-assisted research is inconsistent with the intended position.",
     "Align naming, descriptions and priority offer language across discovery surfaces; retest key prompts and queries after changes.",
   ],
   [
-    "Finding 5 — Growth systems are underdeveloped",
-    "Enquiry paths exist, but measurement, conversion clarity and a rhythm of improvement are limited. Presence does not compound.",
-    "Install a simple analytics and conversion baseline, then sequence experimentation against the Transformation roadmap.",
+    "Finding 5 — Performance systems are underdeveloped",
+    "Enquiry paths exist, but conversion clarity, measurement and a rhythm of improvement are limited. Attention does not reliably become commercial action.",
+    "Clarify the next valuable action on priority pages, install a simple analytics baseline, then sequence experimentation against the Transformation roadmap.",
   ],
 ] as const;
 
@@ -69,59 +70,70 @@ const PLAN = [
     ],
   ],
   [
-    "Structure",
+    "Presence",
     [
-      "Restructure priority pages and offer paths",
-      "Improve metadata and semantic organisation",
+      "Align priority pages and profiles to one coherent story",
+      "Clarify offer architecture and information hierarchy",
       "Remove contradictions across key surfaces",
     ],
   ],
   [
-    "Authority",
+    "Proof",
     [
-      "Strengthen proof and reputation presentation",
-      "Align profiles with the intended position",
+      "Strengthen proof presentation at decision points",
+      "Align reviews, credentials and case evidence",
       "Establish a practical review and response rhythm",
     ],
   ],
   [
-    "Visibility & Growth",
+    "Prominence",
     [
-      "Retest discovery and AI-assisted representation",
+      "Align naming and descriptions across discovery surfaces",
+      "Improve technical and entity clarity where it matters",
+      "Retest search and AI-assisted representation",
+    ],
+  ],
+  [
+    "Performance",
+    [
       "Clarify conversion paths on priority pages",
-      "Define the Transformation sequence and measurement",
+      "Install measurement baselines",
+      "Define the Transformation sequence and next experiments",
     ],
   ],
 ] as const;
 
 function ScoreRow({ label, score }: { label: string; score: number }) {
+  const max = 20;
   return (
     <div className="grid grid-cols-[1fr_auto] items-center gap-4 border-b border-border py-4">
       <div>
         <p className="text-sm font-medium">{label}</p>
         <div className="mt-2 h-1 w-full max-w-sm bg-secondary" aria-hidden="true">
-          <div className="h-full bg-accent" style={{ width: `${score * 10}%` }} />
+          <div className="h-full bg-accent" style={{ width: `${(score / max) * 100}%` }} />
         </div>
       </div>
       <p className="text-sm font-semibold tabular-nums">
         {score}
-        <span className="text-muted-foreground">/10</span>
+        <span className="text-muted-foreground">/{max}</span>
       </p>
     </div>
   );
 }
 
 function SampleAudit() {
+  const total = SCORES.reduce((sum, [, score]) => sum + score, 0);
+
   return (
     <div className="min-h-screen bg-background">
       <Header />
       <main className="mx-auto max-w-4xl px-5 py-16 sm:px-8 sm:py-24">
         <p className="eyebrow">Sample report</p>
         <h1 className="mt-4 text-4xl font-semibold leading-[1.08] sm:text-5xl">
-          Sample Digital Presence Review
+          Sample OffTempo Review
         </h1>
         <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground">
-          A fictional demonstration of how LocalEdge applies {SITE.method} to diagnose digital
+          A fictional demonstration of how OffTempo applies {SITE.method} to diagnose digital
           presence and recommend a Transformation path.
         </p>
 
@@ -135,7 +147,7 @@ function SampleAudit() {
             ["Business", "Harbour & Co Advisory"],
             ["Location", "London"],
             ["Focus", "Founder-led professional services"],
-            ["Presence Index", "54/100"],
+            ["Momentum Index", `${total}/100`],
           ].map(([k, v]) => (
             <div key={k} className="bg-background p-6">
               <dt className="eyebrow">{k}</dt>
@@ -149,21 +161,26 @@ function SampleAudit() {
           <p className="mt-4 text-base leading-relaxed text-muted-foreground">
             Harbour &amp; Co Advisory has credible work and a functional digital footprint. Its
             presence, however, does not make the firm easy to understand or choose. Positioning is
-            vague, structure dilutes the offer, authority is unevenly presented and discovery
-            surfaces tell slightly different stories. The firm is present online—but not
-            deliberately represented.
+            vague, digital representation dilutes the offer, proof is unevenly surfaced and
+            discovery environments tell slightly different stories. The firm is present online — but
+            not deliberately represented.
           </p>
         </section>
 
         <section className="mt-16">
-          <h2 className="text-2xl font-semibold">Presence Index — The Presence Method™</h2>
+          <h2 className="text-2xl font-semibold">Momentum Index — {SITE.method}</h2>
           <div className="mt-6 border-t border-border">
             {SCORES.map(([label, score]) => (
               <ScoreRow key={label} label={label} score={score} />
             ))}
           </div>
-          <p className="mt-5 text-sm text-muted-foreground">
-            These are illustrative scores for a fictional firm. They are not live measurements.
+          <p className="mt-5 text-sm font-medium tabular-nums">
+            Total {total}
+            <span className="font-normal text-muted-foreground">/100</span>
+          </p>
+          <p className="mt-2 text-sm text-muted-foreground">
+            Illustrative scores for a fictional firm. They are not live measurements or a scientific
+            market benchmark.
           </p>
         </section>
 
@@ -204,19 +221,19 @@ function SampleAudit() {
         <section className="mt-16 border border-border bg-secondary p-8">
           <h2 className="text-2xl font-semibold">Want this for your business?</h2>
           <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground">
-            Start with a Digital Presence Review at {SITE.price}. If Transformation is warranted,
+            Start with a OffTempo Review at {SITE.price}. If Transformation is warranted,
             you will receive a precise proposal.
           </p>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
             <a
               href={SITE.stripePaymentLink}
-              className="inline-flex items-center justify-center bg-accent px-6 py-3.5 text-sm font-medium text-accent-foreground transition-opacity hover:opacity-90"
+              className="ot-pill-cta ot-pill-cta--accent px-6 py-3.5 text-sm font-medium"
             >
               Start the Review — {SITE.price}
             </a>
             <a
-              href="/#request-review"
-              className="inline-flex items-center justify-center border border-foreground px-6 py-3.5 text-sm font-medium transition-colors hover:bg-background"
+              href="/#start"
+              className="ot-pill-cta ot-pill-cta--ghost px-6 py-3.5 text-sm font-medium hover:bg-background"
             >
               Request a conversation
             </a>

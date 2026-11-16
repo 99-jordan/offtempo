@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 140" fill="none" aria-hidden="true">
+  <g opacity="0.22" transform="translate(6 0)">
+    <ellipse cx="58" cy="72" rx="34" ry="52" stroke="#0B0B0B" stroke-width="10" transform="rotate(-14 58 72)"/>
+  </g>
+  <g opacity="0.38" transform="translate(3 0)">
+    <ellipse cx="58" cy="72" rx="34" ry="52" stroke="#0B0B0B" stroke-width="10" transform="rotate(-14 58 72)"/>
+  </g>
+  <ellipse cx="58" cy="72" rx="34" ry="52" stroke="#0B0B0B" stroke-width="11" transform="rotate(-14 58 72)"/>
+</svg>

@@ -26,6 +26,12 @@ export default defineConfig(async ({ command }) => {
     plugins.push(
       nitro({
         defaultPreset: "cloudflare-module",
+        cloudflare: {
+          deployConfig: true,
+          wrangler: {
+            name: "offtempo",
+          },
+        },
       }),
     );
   }

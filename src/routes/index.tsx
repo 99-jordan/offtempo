@@ -2,23 +2,18 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
+import { HomeHero } from "@/components/site/HomeHero";
 import { LeadForm } from "@/components/site/LeadForm";
+import { ResultsIntro } from "@/components/site/ResultsIntro";
 import { ResultsList } from "@/components/site/ResultsList";
+import { ShiftList } from "@/components/site/ShiftList";
+import { SectionEyebrow } from "@/components/site/SectionEyebrow";
 import { SelectedTransformations } from "@/components/site/SelectedTransformations";
-import { MouseGlowSection } from "@/components/site/MouseGlowSection";
 import { SITE } from "@/lib/site-config";
+import { RESULTS } from "@/data/results";
 
-const TITLE = "LocalEdge — Digital Presence Consultancy";
-const DESCRIPTION =
-  "LocalEdge transforms how ambitious founder-led businesses are represented, understood and chosen online. Digital Presence Review from £495.";
-
-/** Strong per-section palettes — used for accents and cursor glow. */
-const GLOW = {
-  hero: ["#0066FF", "#00E5FF", "#7B61FF"] as const,
-  shift: ["#FF3D00", "#FF8A00", "#FFD600"] as const,
-  begin: ["#C026FF", "#FF2D6A", "#7B61FF"] as const,
-  start: ["#00E676", "#00C2FF", "#39FF14"] as const,
-};
+const TITLE = `${SITE.name} — ${SITE.category}`;
+const DESCRIPTION = `${SITE.tagline} ${SITE.reviewOffer} from ${SITE.price}.`;
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -38,7 +33,7 @@ export const Route = createFileRoute("/")({
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "ProfessionalService",
-          name: "LocalEdge",
+          name: SITE.name,
           description: DESCRIPTION,
           areaServed: "United Kingdom",
           founder: { "@type": "Person", name: "Jordan Yussuf" },
@@ -54,79 +49,18 @@ export const Route = createFileRoute("/")({
   component: Landing,
 });
 
-const RESULTS = [
-  { title: "Greater trust", tagline: "Credibility that reads before the conversation." },
-  { title: "Clearer positioning", tagline: "Who you are for—made unmistakable." },
-  { title: "Better first impressions", tagline: "The market sees quality, not approximation." },
-  { title: "Easier AI understanding", tagline: "Structured so people and machines get you right." },
-  { title: "Increased visibility", tagline: "Found when it matters—accurately represented." },
-  { title: "More qualified enquiries", tagline: "Attention from the right clients, not noise." },
-  { title: "Stronger digital presence", tagline: "One coherent presence. Deliberate, not accidental." },
-  { title: "Active digital conversion", tagline: "Attention turned into enquiry, booking, sale or partnership." },
-] as const;
-
-const SHIFTS = [
-  "Unclear positioning becomes unmistakable.",
-  "Fragmented representation becomes coherent.",
-  "Weak first impressions become decisive.",
-  "Invisible businesses become understood—and chosen.",
-] as const;
-
 function Landing() {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="home-editorial min-h-screen bg-[var(--ot-cream)] text-[var(--ot-ink)]">
       <Header />
       <main>
-        {/* 01 — Hero · electric blue */}
-        <MouseGlowSection
-          colors={GLOW.hero}
-          className="!border-t-0 bg-[#070B14]"
-        >
-          <div className="fade-up max-w-3xl pb-2 pt-24 sm:py-8 sm:pt-28">
-            <p
-              className="text-[0.6875rem] font-semibold uppercase tracking-[0.16em]"
-              style={{ color: "#5B8CFF" }}
-            >
-              {SITE.category}
-            </p>
-            <h1 className="mt-5 text-[2.75rem] font-semibold leading-[1.02] tracking-tight text-white sm:mt-6 sm:text-6xl lg:text-[4.25rem]">
-              Local<span style={{ color: "#0066FF" }}>Edge</span>
-            </h1>
-            <p className="mt-7 max-w-2xl text-xl font-semibold leading-snug tracking-tight text-white sm:mt-10 sm:text-3xl lg:text-[2.15rem]">
-              {SITE.tagline}
-            </p>
-            <div className="mt-9 flex flex-col gap-3 sm:mt-12 sm:flex-row">
-              <a
-                href="#start"
-                className="inline-flex min-h-12 touch-manipulation items-center justify-center gap-2 px-6 py-3.5 text-sm font-medium text-white transition-opacity hover:opacity-90"
-                style={{ background: "#0066FF" }}
-              >
-                Start a Presence Review
-                <ArrowRight className="h-4 w-4" />
-              </a>
-              <a
-                href="/approach"
-                className="inline-flex min-h-12 touch-manipulation items-center justify-center border border-white/80 px-6 py-3.5 text-sm font-medium text-white transition-colors hover:bg-white/10"
-              >
-                Read the approach
-              </a>
-            </div>
-          </div>
-        </MouseGlowSection>
+        <HomeHero />
 
-        {/* 02 — Results · electric blue pills (no cursor glow) */}
-        <section className="border-t border-border bg-[#F4F1EC] text-[#0a0a0a]">
-          <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-24">
-            <p
-              className="text-[0.6875rem] font-semibold uppercase tracking-[0.16em]"
-              style={{ color: "#0066FF" }}
-            >
-              Results
-            </p>
-            <h2 className="mt-4 max-w-xl text-3xl font-semibold leading-tight tracking-tight text-black sm:text-4xl">
-              What changes.
-            </h2>
-            <div className="mt-14">
+        {/* Results — keep confidence, minimal refinement */}
+        <section className="relative bg-[var(--ot-cream)]">
+          <div className="mx-auto w-full max-w-[min(96vw,82.5rem)] px-5 pb-20 pt-8 sm:px-8 sm:pb-28 sm:pt-10 lg:px-8 lg:pb-32 lg:pt-12">
+            <ResultsIntro />
+            <div className="mt-10 sm:mt-12 lg:mt-14">
               <ResultsList items={RESULTS} />
             </div>
           </div>
@@ -134,135 +68,133 @@ function Landing() {
 
         <SelectedTransformations />
 
-        {/* 03 — The shift · orange / amber */}
-        <MouseGlowSection colors={GLOW.shift} className="bg-[#140A04]">
-          <p
-            className="text-[0.6875rem] font-semibold uppercase tracking-[0.16em]"
-            style={{ color: "#FF8A00" }}
-          >
-            The shift
-          </p>
-          <h2 className="mt-4 max-w-2xl text-3xl font-semibold leading-tight text-white sm:text-4xl">
-            Strong businesses are still poorly represented online.
-          </h2>
-          <ul className="mt-14 border-t border-white/15">
-            {SHIFTS.map((line, i) => (
-              <li
-                key={line}
-                className="grid gap-3 border-b border-white/15 py-7 sm:grid-cols-[3rem_1fr] sm:gap-8"
-              >
-                <span className="text-sm tabular-nums" style={{ color: "#FF8A00" }}>
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <p className="text-xl font-semibold tracking-tight text-white sm:text-2xl">{line}</p>
-              </li>
-            ))}
-          </ul>
-        </MouseGlowSection>
+        {/* The shift — light editorial, orange entering spatially */}
+        <section className="home-shift relative overflow-hidden">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute -right-[20%] top-[12%] h-[480px] w-[480px] rounded-full bg-[var(--ot-orange)]/[0.1] blur-3xl"
+          />
+          <div
+            aria-hidden
+            className="pointer-events-none absolute -left-[15%] bottom-[8%] h-[360px] w-[360px] rounded-full bg-[var(--ot-blue-deep)]/[0.06] blur-3xl"
+          />
 
-        {/* 04 — Begin · violet / magenta */}
-        <MouseGlowSection id="review" colors={GLOW.begin} className="bg-[#120816]">
-          <p
-            className="text-[0.6875rem] font-semibold uppercase tracking-[0.16em]"
-            style={{ color: "#C026FF" }}
-          >
-            Begin
-          </p>
-          <h2 className="mt-4 max-w-xl text-3xl font-semibold leading-tight text-white sm:text-4xl">
-            Two clear steps.
-          </h2>
+          <div className="relative mx-auto max-w-6xl px-5 py-20 text-center sm:px-8 sm:py-28 lg:py-32">
+            <div className="mx-auto max-w-3xl">
+              <SectionEyebrow tone="rosewood" className="mt-0">
+                The shift
+              </SectionEyebrow>
+              <h2 className="mt-5 text-[clamp(2rem,4.5vw,3.5rem)] font-semibold leading-[1.04] tracking-[-0.035em]">
+                Strong businesses still lose momentum in how they show up.
+              </h2>
+            </div>
 
-          <div className="mt-14 border-t border-white/15">
-            <div className="grid gap-4 border-b border-white/15 py-10 lg:grid-cols-[1fr_auto] lg:items-end">
-              <div>
-                <p className="text-sm" style={{ color: "#FF2D6A" }}>
+            <ShiftList />
+          </div>
+        </section>
+
+        {/* Begin — editorial pricing spread */}
+        <section id="review" className="home-begin relative overflow-hidden">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute left-[55%] top-0 h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-[var(--ot-blue-deep)]/[0.06] blur-3xl"
+          />
+
+          <div className="relative mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28 lg:py-32">
+            <SectionEyebrow tone="purple">Start here</SectionEyebrow>
+            <h2 className="mt-4 max-w-xl text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
+              Two clear steps.
+            </h2>
+
+            <div className="mt-16 border-t border-black/10">
+              <div className="grid gap-6 border-b border-black/10 py-12 lg:grid-cols-[4rem_1fr_auto] lg:items-end lg:gap-10 lg:py-14">
+                <p className="text-5xl font-semibold tabular-nums leading-none text-[var(--ot-blue-deep)]/75 sm:text-6xl">
                   01
                 </p>
-                <h3 className="mt-3 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
-                  {SITE.reviewOffer}
-                </h3>
-                <p className="mt-3 text-base text-white/60">
-                  Fixed scope. Presence Index. Priority findings. Recommended path.
+                <div>
+                  <h3 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+                    {SITE.reviewOffer}
+                  </h3>
+                  <p className="mt-3 max-w-lg text-base font-medium leading-relaxed text-black/60">
+                    Understand what is slowing the business down before you invest in change.
+                  </p>
+                  <p className="mt-2 max-w-lg text-base leading-relaxed text-black/50">
+                    An independent, evidence-led diagnosis across positioning, brand, proof,
+                    discovery and conversion.
+                  </p>
+                  <p className="mt-2 max-w-lg text-sm leading-relaxed text-black/45">
+                    Momentum Index. Priority opportunities. Recommended transformation path.
+                  </p>
+                </div>
+                <p className="text-4xl font-semibold tracking-tight sm:text-5xl lg:text-right">
+                  {SITE.price}
                 </p>
               </div>
-              <p className="text-4xl font-semibold tracking-tight text-white sm:text-5xl">
-                {SITE.price}
-              </p>
-            </div>
 
-            <div className="grid gap-4 border-b border-white/15 py-10 lg:grid-cols-[1fr_auto] lg:items-end">
-              <div>
-                <p className="text-sm" style={{ color: "#C026FF" }}>
+              <div className="grid gap-6 border-b border-black/10 py-12 lg:grid-cols-[4rem_1fr_auto] lg:items-end lg:gap-10 lg:py-14">
+                <p className="text-5xl font-semibold tabular-nums leading-none text-[var(--ot-blue-deep)]/45 sm:text-6xl">
                   02
                 </p>
-                <h3 className="mt-3 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
-                  {SITE.transformationOffer}
-                </h3>
-                <p className="mt-3 text-base text-white/60">
-                  Full engagement. Scoped by diagnosis. Priced by proposal.
+                <div>
+                  <h3 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+                    {SITE.transformationOffer}
+                  </h3>
+                  <p className="mt-3 max-w-lg text-base leading-relaxed text-black/50">
+                    The highest-leverage changes, scoped by diagnosis — not by a menu of services.
+                  </p>
+                </div>
+                <p className="text-lg font-medium text-black/45 lg:text-right">By proposal</p>
+              </div>
+            </div>
+
+            <div className="mt-12">
+              <a
+                href={SITE.stripePaymentLink}
+                className="ot-pill-cta ot-pill-cta--ink gap-2 px-7 py-3.5 text-sm font-semibold"
+              >
+                Start the {SITE.reviewOffer} — {SITE.price}
+                <ArrowRight className="h-4 w-4" />
+              </a>
+            </div>
+          </div>
+        </section>
+
+        {/* Start — soft editorial enquiry */}
+        <section id="start" className="home-start relative overflow-hidden">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute -left-[10%] bottom-0 h-[400px] w-[400px] rounded-full bg-[var(--ot-orange)]/[0.07] blur-3xl"
+          />
+          <div
+            aria-hidden
+            className="pointer-events-none absolute right-[-8%] top-[20%] h-[320px] w-[320px] rounded-full bg-[var(--ot-blue-deep)]/[0.05] blur-3xl"
+          />
+
+          <div className="relative mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28 lg:py-32">
+            <div className="grid gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
+              <div>
+                <SectionEyebrow tone="rosewood">Enquire</SectionEyebrow>
+                <h2 className="mt-4 text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
+                  Request an {SITE.reviewOffer}.
+                </h2>
+                <p className="mt-8 text-xl font-semibold leading-snug tracking-tight sm:text-2xl">
+                  Tell us the business.
+                  <br />
+                  We show you what to fix first.
+                </p>
+                <p className="mt-10 text-sm text-black/45">
+                  <a
+                    href="/perspectives"
+                    className="underline underline-offset-4 transition-colors hover:text-[var(--ot-blue-deep)]"
+                  >
+                    Read our perspectives
+                  </a>
                 </p>
               </div>
-              <p className="text-lg font-medium text-white/55">By proposal</p>
+              <LeadForm sourcePage="/" variant="editorial" />
             </div>
           </div>
-
-          <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-            <a
-              href={SITE.stripePaymentLink}
-              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-medium text-white transition-opacity hover:opacity-90"
-              style={{ background: "#C026FF" }}
-            >
-              Start the Review — {SITE.price}
-              <ArrowRight className="h-4 w-4" />
-            </a>
-            <a
-              href="/approach"
-              className="inline-flex items-center justify-center border border-white/80 px-6 py-3.5 text-sm font-medium text-white transition-colors hover:bg-white/10"
-            >
-              How the work is done
-            </a>
-          </div>
-        </MouseGlowSection>
-
-        {/* 05 — Start · electric green / cyan */}
-        <MouseGlowSection id="start" colors={GLOW.start} className="bg-[#04140C]">
-          <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
-            <div>
-              <p
-                className="text-[0.6875rem] font-semibold uppercase tracking-[0.16em]"
-                style={{ color: "#00E676" }}
-              >
-                Start
-              </p>
-              <h2 className="mt-4 text-3xl font-semibold leading-tight text-white sm:text-4xl">
-                Request a Presence Review.
-              </h2>
-              <p className="mt-8 text-xl font-semibold tracking-tight text-white sm:text-2xl">
-                Tell us the business.
-                <br />
-                We show you the presence.
-              </p>
-              <ul className="mt-10 space-y-3 text-sm text-white/55">
-                <li>
-                  <a href="/approach" className="underline underline-offset-4 hover:text-white">
-                    The approach
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="/sample-audit"
-                    className="underline underline-offset-4 hover:text-white"
-                  >
-                    Sample report
-                  </a>
-                </li>
-              </ul>
-            </div>
-            <div className="rounded-sm border border-white/10 bg-black/25 sm:backdrop-blur-sm">
-              <LeadForm sourcePage="/" />
-            </div>
-          </div>
-        </MouseGlowSection>
+        </section>
       </main>
       <Footer />
     </div>

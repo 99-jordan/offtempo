@@ -21,7 +21,7 @@ function StatusRow({
   );
 }
 
-/** Illustrative interface only — not live data. */
+/** Illustrative interface only — not live data. Scores total 54/100. */
 export function AuditMock() {
   return (
     <div className="border border-border bg-surface shadow-[0_18px_50px_-28px_rgba(0,0,0,0.55)]">
@@ -30,14 +30,14 @@ export function AuditMock() {
         <span className="h-2.5 w-2.5 rounded-full border border-border" />
         <span className="h-2.5 w-2.5 rounded-full border border-border" />
         <span className="ml-3 truncate text-[11px] text-muted-foreground">
-          localedge / presence-review — illustrative example
+          offtempo / review — illustrative example
         </span>
       </div>
 
       <div className="p-5">
         <div className="flex items-end justify-between">
           <div>
-            <p className="eyebrow">Presence Index</p>
+            <p className="eyebrow">Momentum Index</p>
             <p className="mt-1 text-4xl font-semibold tracking-tight">
               54<span className="text-lg text-muted-foreground">/100</span>
             </p>
@@ -50,37 +50,24 @@ export function AuditMock() {
         </div>
 
         <div className="mt-5">
-          <StatusRow label="01 Position" value="Indistinct" tone="warn" />
-          <StatusRow label="02 Structure" value="Needs work" tone="warn" />
-          <StatusRow label="03 Authority" value="Partial" tone="warn" />
-          <StatusRow label="04 Visibility" value="Uneven" tone="warn" />
-          <StatusRow label="05 Growth" value="Limited" tone="neutral" />
+          <StatusRow label="01 Clarity" value="10/20" tone="warn" />
+          <StatusRow label="02 Momentum" value="9/20" tone="warn" />
+          <StatusRow label="03 Proof" value="14/20" tone="warn" />
+          <StatusRow label="04 Reach" value="10/20" tone="warn" />
+          <StatusRow label="05 Conversion" value="11/20" tone="neutral" />
         </div>
 
         <div className="mt-5 border border-border bg-background p-4">
-          <p className="eyebrow">Priority findings</p>
+          <p className="eyebrow">Priority opportunities</p>
           <ul className="mt-2 space-y-1.5 text-xs text-foreground">
-            <li>1. Clarify who the firm is for and what it should be known for</li>
-            <li>2. Restructure the offer architecture for people and machines</li>
-            <li>3. Strengthen proof and consistency across key surfaces</li>
+            <li>1. Sharpen who the firm is for and what it should be known for</li>
+            <li>2. Make the offer easier to understand across key surfaces</li>
+            <li>3. Surface proof consistently at points of decision</li>
           </ul>
         </div>
 
-        <div className="mt-4 grid grid-cols-3 gap-3 text-center">
-          {[
-            { l: "This firm", v: "54" },
-            { l: "Peer A", v: "71" },
-            { l: "Peer B", v: "66" },
-          ].map((c) => (
-            <div key={c.l} className="border border-border bg-background px-2 py-3">
-              <p className="text-lg font-semibold">{c.v}</p>
-              <p className="text-[10px] uppercase tracking-wider text-muted-foreground">{c.l}</p>
-            </div>
-          ))}
-        </div>
-
         <p className="mt-4 text-[11px] text-muted-foreground">
-          Illustrative interface. Not live data.
+          Illustrative interface. Not live data. Layer scores total 54/100.
         </p>
       </div>
     </div>

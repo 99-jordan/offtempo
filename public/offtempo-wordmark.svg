@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 120" fill="none" role="img" aria-label="OffTempo">
+  <g opacity="0.18" transform="translate(10 2) skewX(-8)">
+    <text x="8" y="78" font-family="Instrument Sans, system-ui, sans-serif" font-size="72" font-weight="400" font-style="italic" fill="#0B0B0B">OffTempo</text>
+  </g>
+  <g opacity="0.32" transform="translate(5 1) skewX(-8)">
+    <text x="8" y="78" font-family="Instrument Sans, system-ui, sans-serif" font-size="72" font-weight="400" font-style="italic" fill="#0B0B0B">OffTempo</text>
+  </g>
+  <g transform="skewX(-8)">
+    <ellipse cx="42" cy="58" rx="26" ry="38" stroke="#0B0B0B" stroke-width="7" transform="rotate(-12 42 58)"/>
+    <text x="74" y="78" font-family="Instrument Sans, system-ui, sans-serif" font-size="72" font-weight="450" font-style="italic" fill="#0B0B0B" letter-spacing="-0.04em">ffTempo</text>
+    <path d="M118 36h52" stroke="#0B0B0B" stroke-width="5" stroke-linecap="round"/>
+  </g>
+</svg>

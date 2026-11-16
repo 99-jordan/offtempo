@@ -22,23 +22,32 @@ function Field({
   label,
   optional,
   error,
+  editorial,
   children,
 }: {
   id: string;
   label: string;
   optional?: boolean | undefined;
   error?: string | undefined;
+  editorial?: boolean;
   children: React.ReactNode;
 }) {
   return (
     <div>
-      <label htmlFor={id} className="block text-xs font-medium">
+      <label
+        htmlFor={id}
+        className={`block text-sm font-medium${editorial ? " text-black/55" : ""}`}
+      >
         {label}
-        {optional && <span className="ml-1 font-normal text-muted-foreground">(optional)</span>}
+        {optional && (
+          <span className={`ml-1 font-normal${editorial ? " text-black/35" : " text-muted-foreground"}`}>
+            (optional)
+          </span>
+        )}
       </label>
       <div className="mt-1.5">{children}</div>
       {error && (
-        <p className="mt-1 text-xs text-destructive" role="alert">
+        <p className="mt-1 text-sm text-destructive" role="alert">
           {error}
         </p>
       )}
@@ -49,7 +58,16 @@ function Field({
 const inputClass =
   "w-full border border-border bg-surface px-3 py-2.5 text-sm outline-none transition-colors focus:border-accent focus:ring-1 focus:ring-accent";
 
-export function LeadForm({ sourcePage = "/" }: { sourcePage?: string }) {
+const editorialInputClass =
+  "w-full border-0 border-b border-black/15 bg-transparent px-0 py-2.5 text-sm text-[var(--ot-ink)] outline-none transition-colors placeholder:text-black/30 focus:border-[#059669] focus:ring-0";
+
+export function LeadForm({
+  sourcePage = "/",
+  variant = "default",
+}: {
+  sourcePage?: string;
+  variant?: "default" | "editorial";
+}) {
   const [values, setValues] = useState(EMPTY);
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
@@ -88,9 +106,17 @@ export function LeadForm({ sourcePage = "/" }: { sourcePage?: string }) {
 
   if (status === "success") {
     return (
-      <div className="border border-accent bg-accent-soft p-8">
+      <div
+        className={
+          variant === "editorial"
+            ? "border-t border-black/10 pt-8"
+            : "border border-accent bg-accent-soft p-8"
+        }
+      >
         <p className="text-lg font-medium">Thank you.</p>
-        <p className="mt-2 text-sm text-muted-foreground">
+        <p
+          className={`mt-2 text-sm${variant === "editorial" ? " text-black/50" : " text-muted-foreground"}`}
+        >
           Your details have been received and Jordan will contact you using the information
           provided.
         </p>
@@ -98,60 +124,69 @@ export function LeadForm({ sourcePage = "/" }: { sourcePage?: string }) {
     );
   }
 
+  const isEditorial = variant === "editorial";
+  const fieldClass = isEditorial ? editorialInputClass : inputClass;
+
   return (
-    <form onSubmit={onSubmit} noValidate className="bg-transparent p-5 sm:border sm:border-border sm:bg-background sm:p-8">
+    <form
+      onSubmit={onSubmit}
+      noValidate
+      className={
+        isEditorial ? "bg-transparent" : "bg-transparent p-5 sm:border sm:border-border sm:bg-background sm:p-8"
+      }
+    >
       <div className="grid gap-4 sm:gap-5 sm:grid-cols-2">
-        <Field id="full_name" label="Full name" error={errors.full_name}>
+        <Field id="full_name" label="Full name" error={errors.full_name} editorial={isEditorial}>
           <input
             id="full_name"
-            className={inputClass}
+            className={fieldClass}
             value={values.full_name}
             onChange={(e) => set("full_name", e.target.value)}
             autoComplete="name"
           />
         </Field>
-        <Field id="clinic_name" label="Business name" error={errors.clinic_name}>
+        <Field id="clinic_name" label="Business name" error={errors.clinic_name} editorial={isEditorial}>
           <input
             id="clinic_name"
-            className={inputClass}
+            className={fieldClass}
             value={values.clinic_name}
             onChange={(e) => set("clinic_name", e.target.value)}
             autoComplete="organization"
           />
         </Field>
-        <Field id="email" label="Work email" error={errors.email}>
+        <Field id="email" label="Work email" error={errors.email} editorial={isEditorial}>
           <input
             id="email"
             type="email"
-            className={inputClass}
+            className={fieldClass}
             value={values.email}
             onChange={(e) => set("email", e.target.value)}
             autoComplete="email"
           />
         </Field>
-        <Field id="phone" label="Telephone number" optional error={errors.phone}>
+        <Field id="phone" label="Telephone number" optional error={errors.phone} editorial={isEditorial}>
           <input
             id="phone"
             type="tel"
-            className={inputClass}
+            className={fieldClass}
             value={values.phone}
             onChange={(e) => set("phone", e.target.value)}
             autoComplete="tel"
           />
         </Field>
-        <Field id="website" label="Website" error={errors.website}>
+        <Field id="website" label="Website" error={errors.website} editorial={isEditorial}>
           <input
             id="website"
-            className={inputClass}
+            className={fieldClass}
             placeholder="yourbusiness.co.uk"
             value={values.website}
             onChange={(e) => set("website", e.target.value)}
           />
         </Field>
-        <Field id="location" label="Town or postcode" error={errors.location}>
+        <Field id="location" label="Town or postcode" error={errors.location} editorial={isEditorial}>
           <input
             id="location"
-            className={inputClass}
+            className={fieldClass}
             value={values.location}
             onChange={(e) => set("location", e.target.value)}
           />
@@ -160,10 +195,11 @@ export function LeadForm({ sourcePage = "/" }: { sourcePage?: string }) {
           id="priority_treatment_one"
           label="Primary offer or audience"
           error={errors.priority_treatment_one}
+          editorial={isEditorial}
         >
           <input
             id="priority_treatment_one"
-            className={inputClass}
+            className={fieldClass}
             placeholder="Who you serve, or what you are known for"
             value={values.priority_treatment_one}
             onChange={(e) => set("priority_treatment_one", e.target.value)}
@@ -174,10 +210,11 @@ export function LeadForm({ sourcePage = "/" }: { sourcePage?: string }) {
           label="Secondary focus"
           optional
           error={errors.priority_treatment_two}
+          editorial={isEditorial}
         >
           <input
             id="priority_treatment_two"
-            className={inputClass}
+            className={fieldClass}
             placeholder="Optional second priority"
             value={values.priority_treatment_two}
             onChange={(e) => set("priority_treatment_two", e.target.value)}
@@ -188,13 +225,14 @@ export function LeadForm({ sourcePage = "/" }: { sourcePage?: string }) {
       <div className="mt-5">
         <Field
           id="improvement_goal"
-          label="What should a stronger digital presence achieve for you?"
+          label="What should stronger momentum achieve for the business?"
           error={errors.improvement_goal}
+          editorial={isEditorial}
         >
           <textarea
             id="improvement_goal"
             rows={4}
-            className={inputClass}
+            className={fieldClass}
             value={values.improvement_goal}
             onChange={(e) => set("improvement_goal", e.target.value)}
           />
@@ -221,12 +259,15 @@ export function LeadForm({ sourcePage = "/" }: { sourcePage?: string }) {
           onChange={(e) => set("consent", e.target.checked)}
           className="mt-0.5 h-4 w-4 accent-[oklch(0.68_0.055_155)]"
         />
-        <label htmlFor="consent" className="text-xs text-muted-foreground">
-          I agree that LocalEdge may contact me about this enquiry.
+        <label
+          htmlFor="consent"
+          className={`text-sm${isEditorial ? " text-black/45" : " text-muted-foreground"}`}
+        >
+          I agree that OffTempo may contact me about this enquiry.
         </label>
       </div>
       {errors.consent && (
-        <p className="mt-1 text-xs text-destructive" role="alert">
+        <p className="mt-1 text-sm text-destructive" role="alert">
           {errors.consent}
         </p>
       )}
@@ -234,14 +275,20 @@ export function LeadForm({ sourcePage = "/" }: { sourcePage?: string }) {
       <button
         type="submit"
         disabled={status === "sending"}
-        className="mt-6 w-full touch-manipulation bg-accent px-6 py-3.5 text-sm font-medium text-accent-foreground transition-opacity hover:opacity-90 disabled:opacity-60 sm:w-auto sm:py-3"
+        className={
+          isEditorial
+            ? "mt-8 w-full touch-manipulation border-b-2 border-[var(--ot-ink)] bg-transparent py-3 text-sm font-semibold text-[var(--ot-ink)] transition-colors hover:border-[var(--ot-blue-deep)] hover:text-[var(--ot-blue-deep)] disabled:opacity-60 sm:w-auto"
+            : "ot-pill-cta ot-pill-cta--accent mt-6 w-full touch-manipulation px-6 py-3.5 text-sm font-medium disabled:opacity-60 sm:w-auto sm:py-3"
+        }
       >
-        {status === "sending" ? "Sending…" : "Request my review"}
+        {status === "sending" ? "Sending…" : "Send enquiry"}
       </button>
 
       {status === "error" && (
         <p className="mt-4 text-sm text-destructive" role="alert">
-          Something went wrong. Please try again or email {SITE.contactEmail}.
+          {SITE.contactEmail
+            ? `Something went wrong. Please try again or email ${SITE.contactEmail}.`
+            : "Something went wrong. Please try again in a moment."}
         </p>
       )}
     </form>

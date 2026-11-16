@@ -1,248 +1,249 @@
-import { useState } from "react";
-import { ArrowRight } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { ANGLES, type AngleSlug } from "@/data/angles";
+import { OT } from "@/lib/offtempo-palette";
 
 export type ResultItem = {
   title: string;
   tagline: string;
+  pillar?: AngleSlug;
 };
 
-const DUR = "0.38s";
-const EASE = "cubic-bezier(0.4, 0, 0.2, 1)";
-const ELECTRIC_BLUE = "#0066FF";
+const GREY = "#EBEBEB";
+const OBSIDIAN = OT.obsidian;
+const IN = "cubic-bezier(0.22, 0.8, 0.28, 1)";
 
-function ResultRow({
-  item,
-  index,
-  isActive,
-  isDimmed,
-  onEnter,
-  onLeave,
-}: {
-  item: ResultItem;
-  index: number;
-  isActive: boolean;
-  isDimmed: boolean;
-  onEnter: () => void;
-  onLeave: () => void;
-}) {
-  return (
-    <div
-      className={`results-row${isActive ? " results-row--active" : ""}${isDimmed ? " results-row--dimmed" : ""}`}
-      onMouseEnter={onEnter}
-      onFocus={onEnter}
-      onBlur={onLeave}
-      onClick={onEnter}
-      tabIndex={0}
-      role="listitem"
-    >
-      <div className="results-row__card-wrap">
-        <div
-          aria-hidden
-          className="results-row__pill"
-          style={{
-            opacity: isActive ? 1 : 0,
-            transition: `opacity ${DUR} ${EASE}`,
-          }}
-        />
+function pillarMeta(pillar?: AngleSlug) {
+  if (!pillar) return null;
+  return ANGLES.find((a) => a.slug === pillar) ?? null;
+}
 
-        <div className="results-row__inner">
-          <div className="results-row__title-wrap">
-            <h3 aria-hidden={isActive} className="results-row__title results-row__title--idle">
-              {item.title}
-            </h3>
-            <h3 aria-hidden={!isActive} className="results-row__title results-row__title--active">
-              {item.title}
-            </h3>
-          </div>
+function CapabilityCard({ item }: { item: ResultItem }) {
+  const angle = pillarMeta(item.pillar);
+  const productName = angle?.productName ?? item.title;
+  const hoverLine = angle?.productTagline ?? item.tagline;
+  const products = angle?.includes.slice(0, 8) ?? [];
 
-          <p className="results-row__tagline">{item.tagline}</p>
-
-          <div className="results-row__meta">
-            <span className="results-row__index">{String(index + 1).padStart(2, "0")}</span>
-            <span className="results-row__arrow" aria-hidden>
-              <ArrowRight size={20} strokeWidth={2.5} />
-            </span>
-          </div>
-        </div>
+  const body = (
+    <div className="cap-card__layout">
+      <div className="cap-card__copy">
+        <h3 className="cap-card__title">{productName}</h3>
+        <p className="cap-card__line">
+          <span className="cap-card__line-idle">{item.tagline}</span>
+          <span className="cap-card__line-hover">{hoverLine}</span>
+        </p>
       </div>
 
-      <div className="results-row__divider" />
+      {products.length > 0 ? (
+        <div className="cap-card__products">
+          <p className="cap-card__products-label">Includes</p>
+          <ul className="cap-card__products-list">
+            {products.map((name) => (
+              <li key={name}>{name}</li>
+            ))}
+          </ul>
+        </div>
+      ) : (
+        <div className="cap-card__products cap-card__products--spacer" aria-hidden />
+      )}
     </div>
+  );
+
+  return (
+    <article className="cap-card">
+      {item.pillar ? (
+        <Link
+          to="/angles"
+          hash={item.pillar}
+          resetScroll
+          className="cap-card__hit"
+          aria-label={`${productName} — explore on how we work`}
+        >
+          {body}
+        </Link>
+      ) : (
+        <div className="cap-card__hit">{body}</div>
+      )}
+    </article>
   );
 }
 
 export function ResultsList({ items }: { items: readonly ResultItem[] }) {
-  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
-
   return (
-    <div
-      className="results-list"
-      role="list"
-      onMouseLeave={() => setHoveredIndex(null)}
-    >
-      {items.map((item, i) => (
-        <ResultRow
-          key={item.title}
-          item={item}
-          index={i}
-          isActive={hoveredIndex === i}
-          isDimmed={hoveredIndex !== null && hoveredIndex !== i}
-          onEnter={() => setHoveredIndex(i)}
-          onLeave={() => setHoveredIndex((cur) => (cur === i ? null : cur))}
-        />
-      ))}
+    <nav className="cap-nav" aria-label="What we change">
+      <div className="cap-stack">
+        {items.map((item) => (
+          <CapabilityCard key={item.title} item={item} />
+        ))}
+      </div>
 
       <style>{`
-        .results-list {
-          border-top: 1px solid rgba(0, 0, 0, 0.12);
-        }
-        .results-row {
-          position: relative;
-          cursor: default;
-          opacity: 1;
-          transition: opacity 0.3s ${EASE};
-        }
-        .results-row--dimmed {
-          opacity: 0.35;
-        }
-        .results-row--active {
-          opacity: 1;
-        }
-        .results-row__card-wrap {
-          position: relative;
-          padding: 1.5rem 0;
-        }
-        .results-row__pill {
-          position: absolute;
-          inset: 0 -1.25rem;
-          border-radius: 9999px;
-          background: ${ELECTRIC_BLUE};
-          box-shadow: 0 10px 32px -10px rgba(0, 102, 255, 0.65);
-          pointer-events: none;
-        }
-        .results-row__inner {
-          position: relative;
-          display: grid;
-          grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) auto;
-          align-items: center;
-          gap: 2rem;
-          padding: 0 1.25rem;
-        }
-        .results-row__title-wrap {
-          position: relative;
-          min-width: 0;
-        }
-        .results-row__title {
-          font-size: clamp(1.35rem, 2.8vw, 2rem);
-          line-height: 1.15;
-          margin: 0;
-          transition: opacity ${DUR} ${EASE};
-        }
-        .results-row__title--idle {
-          font-family: Inter, ui-sans-serif, system-ui, sans-serif;
-          font-weight: 600;
-          color: #0a0a0a;
-          letter-spacing: -0.03em;
-        }
-        .results-row--active .results-row__title--idle {
-          opacity: 0;
-        }
-        .results-row:not(.results-row--active) .results-row__title--idle {
-          opacity: 1;
-        }
-        .results-row__title--active {
-          position: absolute;
-          inset: 0;
-          font-family: "Playfair Display", Georgia, "Times New Roman", serif;
-          font-weight: 600;
-          color: #ffffff;
-          letter-spacing: -0.02em;
-          opacity: 0;
-        }
-        .results-row--active .results-row__title--active {
-          opacity: 1;
-        }
-        .results-row__tagline {
-          font-size: 0.95rem;
-          line-height: 1.45;
-          margin: 0;
-          color: rgba(10, 10, 10, 0.55);
-          transition: color ${DUR} ${EASE};
-        }
-        .results-row--active .results-row__tagline {
-          color: rgba(255, 255, 255, 0.82);
-        }
-        .results-row__meta {
-          position: relative;
-          width: 2.5rem;
-          height: 1.5rem;
+        .cap-stack {
           display: flex;
-          align-items: center;
-          justify-content: flex-end;
-          flex-shrink: 0;
+          flex-direction: column;
+          gap: 0.45rem;
+          width: 100%;
         }
-        .results-row__index {
-          font-size: 0.8125rem;
-          font-variant-numeric: tabular-nums;
-          color: rgba(10, 10, 10, 0.4);
-          transition: opacity ${DUR} ${EASE};
+
+        .cap-card {
+          border-radius: 1rem;
+          background-color: ${GREY};
+          transition: background-color 0.28s ${IN};
         }
-        .results-row--active .results-row__index {
-          opacity: 0;
+
+        .cap-card__hit {
+          display: block;
+          text-decoration: none;
+          color: inherit;
+          padding: clamp(1.15rem, 2vw, 1.55rem) clamp(1.35rem, 3vw, 2.35rem);
+          border-radius: inherit;
         }
-        .results-row__arrow {
+
+        .cap-card__hit:focus-visible {
+          outline: 2px solid var(--ot-electric);
+          outline-offset: 2px;
+        }
+
+        .cap-card__layout {
+          display: grid;
+          grid-template-columns: minmax(0, 1.15fr) minmax(13.5rem, 0.75fr);
+          align-items: start;
+          gap: clamp(1.5rem, 4vw, 4rem);
+        }
+
+        /* Fixed weight + size — hover only changes colour (no morphing text) */
+        .cap-card__title {
+          margin: 0;
+          font-family: var(--font-display);
+          font-size: clamp(1.65rem, 3.4vw, 2.85rem);
+          font-weight: 600;
+          line-height: 1.05;
+          letter-spacing: -0.038em;
+          color: ${OBSIDIAN};
+          transition: color 0.12s ease-out;
+        }
+
+        .cap-card__line {
+          position: relative;
+          display: block;
+          margin: 0.5rem 0 0;
+          max-width: 40rem;
+          min-height: 1.45em;
+          font-family: var(--font-display);
+          font-size: clamp(0.8125rem, 1.15vw, 0.9rem);
+          font-weight: 500;
+          line-height: 1.45;
+        }
+
+        .cap-card__line-idle,
+        .cap-card__line-hover {
+          display: block;
+          transition: opacity 0.1s ease-out;
+        }
+
+        .cap-card:is(:hover, :focus-within) .cap-card__line-idle,
+        .cap-card:is(:hover, :focus-within) .cap-card__line-hover {
+          transition: opacity 0.22s ${IN};
+        }
+
+        .cap-card__line-hover {
           position: absolute;
+          left: 0;
+          top: 0;
           right: 0;
+          opacity: 0;
+          color: rgba(255, 255, 255, 0.9);
+        }
+
+        .cap-card__line-idle {
+          color: color-mix(in srgb, ${OBSIDIAN} 62%, transparent);
+        }
+
+        .cap-card__products {
+          visibility: hidden;
+          opacity: 0;
+          transition: opacity 0.1s ease-out, visibility 0.1s ease-out;
+        }
+
+        .cap-card__products--spacer {
+          min-height: 1px;
+        }
+
+        .cap-card__products-label {
+          margin: 0 0 0.55rem;
+          font-size: 0.625rem;
+          font-weight: 650;
+          letter-spacing: 0.14em;
+          text-transform: uppercase;
+          color: rgba(255, 255, 255, 0.85);
+        }
+
+        .cap-card__products-list {
+          margin: 0;
+          padding: 0;
+          list-style: none;
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 0.2rem 1.25rem;
+        }
+
+        .cap-card__products-list li {
+          font-size: 0.8125rem;
+          font-weight: 500;
+          line-height: 1.35;
+          color: rgba(255, 255, 255, 0.92);
+        }
+
+        .cap-card:is(:hover, :focus-within) {
+          background-color: var(--ot-electric);
+        }
+
+        .cap-card:is(:hover, :focus-within) .cap-card__title {
           color: #ffffff;
-          opacity: 0;
-          transform: translateX(-6px);
-          transition: opacity ${DUR} ${EASE}, transform ${DUR} ${EASE};
+          transition: color 0.18s ${IN};
         }
-        .results-row--active .results-row__arrow {
+
+        .cap-card:is(:hover, :focus-within) .cap-card__line-idle {
+          opacity: 0;
+        }
+
+        .cap-card:is(:hover, :focus-within) .cap-card__line-hover {
           opacity: 1;
-          transform: translateX(0);
         }
-        .results-row__divider {
-          height: 1px;
-          background: rgba(0, 0, 0, 0.12);
-          transition: opacity ${DUR} ${EASE};
+
+        .cap-card:is(:hover, :focus-within) .cap-card__products:not(.cap-card__products--spacer) {
+          visibility: visible;
+          opacity: 1;
+          transition: opacity 0.22s ${IN} 0.04s, visibility 0s;
         }
-        .results-row--active .results-row__divider {
-          opacity: 0;
-        }
-        @media (max-width: 640px) {
-          .results-row__card-wrap {
-            padding: 1.1rem 0;
+
+        @media (max-width: 960px) {
+          .cap-card__layout {
+            grid-template-columns: 1fr;
           }
-          .results-row__pill {
-            inset: 0 -0.5rem;
-            border-radius: 1rem;
+
+          .cap-card__products--spacer {
+            display: none;
           }
-          .results-row__inner {
-            grid-template-columns: 1fr auto;
-            gap: 0.5rem 0.75rem;
-            padding: 0 0.65rem;
+
+          .cap-card:not(:hover):not(:focus-within) .cap-card__products:not(.cap-card__products--spacer) {
+            display: none;
           }
-          .results-row__tagline {
-            grid-column: 1 / -1;
-            grid-row: 2;
-            font-size: 0.875rem;
-          }
-          .results-row__title {
-            font-size: clamp(1.15rem, 5vw, 1.45rem);
-          }
-          /* Avoid dual-font ghosting when titles wrap differently on narrow screens */
-          .results-row__title--active {
-            font-family: Inter, ui-sans-serif, system-ui, sans-serif;
-            letter-spacing: -0.03em;
+
+          .cap-card__products-list {
+            grid-template-columns: 1fr;
           }
         }
-        @media (hover: none) {
-          .results-row {
-            -webkit-tap-highlight-color: transparent;
+
+        @media (prefers-reduced-motion: reduce) {
+          .cap-card,
+          .cap-card__title,
+          .cap-card__line-idle,
+          .cap-card__line-hover,
+          .cap-card__products {
+            transition: none !important;
           }
         }
       `}</style>
-    </div>
+    </nav>
   );
 }

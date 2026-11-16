@@ -1,34 +1,56 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { SectionEyebrow } from "@/components/site/SectionEyebrow";
+import { ChevronRight } from "lucide-react";
+import { CardTraceRing } from "@/components/site/CardTraceRing";
 import { TRANSFORMATIONS } from "@/data/transformations";
 import { TransformationCard } from "@/components/site/TransformationCard";
+import { OT } from "@/lib/offtempo-palette";
+
+type CursorDir = "left" | "right";
 
 export function SelectedTransformations() {
+  const stageRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
+  const cursorRef = useRef<HTMLDivElement>(null);
+  const activeRef = useRef(0);
+  const dirRef = useRef<CursorDir>("right");
+  const cursorOnRef = useRef(false);
+  const cursorActiveRef = useRef(false);
+  const lastPointerRef = useRef({ x: 0, y: 0 });
   const [active, setActive] = useState(0);
-  const [canPrev, setCanPrev] = useState(false);
-  const [canNext, setCanNext] = useState(true);
+  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  const [cursorOn, setCursorOn] = useState(false);
+  const [cursorDir, setCursorDir] = useState<CursorDir>("right");
+  const [cursorActive, setCursorActive] = useState(false);
+
+  activeRef.current = active;
+  const canPrev = active > 0;
+  const canNext = active < TRANSFORMATIONS.length - 1;
+
+  const scrollRafRef = useRef<number | null>(null);
 
   const updateFromScroll = useCallback(() => {
-    const track = trackRef.current;
-    if (!track) return;
-    const cards = Array.from(track.querySelectorAll<HTMLElement>("[data-tf-card]"));
-    if (!cards.length) return;
+    if (scrollRafRef.current != null) return;
+    scrollRafRef.current = requestAnimationFrame(() => {
+      scrollRafRef.current = null;
+      const track = trackRef.current;
+      if (!track) return;
+      const cards = Array.from(track.querySelectorAll<HTMLElement>("[data-tf-card]"));
+      if (!cards.length) return;
 
-    const mid = track.scrollLeft + track.clientWidth / 2;
-    let best = 0;
-    let bestDist = Infinity;
-    cards.forEach((card, i) => {
-      const center = card.offsetLeft + card.offsetWidth / 2;
-      const dist = Math.abs(center - mid);
-      if (dist < bestDist) {
-        bestDist = dist;
-        best = i;
-      }
+      const mid = track.scrollLeft + track.clientWidth * 0.28;
+      let best = 0;
+      let bestDist = Infinity;
+      cards.forEach((card, i) => {
+        const center = card.offsetLeft + card.offsetWidth * 0.35;
+        const dist = Math.abs(center - mid);
+        if (dist < bestDist) {
+          bestDist = dist;
+          best = i;
+        }
+      });
+      setActive((prev) => (prev === best ? prev : best));
     });
-    setActive(best);
-    setCanPrev(track.scrollLeft > 8);
-    setCanNext(track.scrollLeft + track.clientWidth < track.scrollWidth - 8);
   }, []);
 
   const scrollToIndex = useCallback((index: number) => {
@@ -36,17 +58,104 @@ export function SelectedTransformations() {
     if (!track) return;
     const card = track.querySelectorAll<HTMLElement>("[data-tf-card]")[index];
     if (!card) return;
-    const left = card.offsetLeft - (track.clientWidth - card.offsetWidth) / 2;
-    track.scrollTo({ left, behavior: "smooth" });
+    track.scrollTo({ left: card.offsetLeft - 24, behavior: "smooth" });
   }, []);
 
-  const goPrev = () => scrollToIndex(Math.max(0, active - 1));
-  const goNext = () => scrollToIndex(Math.min(TRANSFORMATIONS.length - 1, active + 1));
+  const goNext = useCallback(() => {
+    if (activeRef.current >= TRANSFORMATIONS.length - 1) return;
+    scrollToIndex(activeRef.current + 1);
+  }, [scrollToIndex]);
+
+  const goPrev = useCallback(() => {
+    if (activeRef.current <= 0) return;
+    scrollToIndex(activeRef.current - 1);
+  }, [scrollToIndex]);
+
+  const pickNearestSlide = useCallback((x: number) => {
+    const track = trackRef.current;
+    if (!track) return null;
+    const slides = Array.from(track.querySelectorAll<HTMLElement>("[data-tf-card]"));
+    let best = 0;
+    let bestDist = Infinity;
+    slides.forEach((slide, i) => {
+      const rect = slide.getBoundingClientRect();
+      const center = rect.left + rect.width / 2;
+      const dist = Math.abs(x - center);
+      if (dist < bestDist) {
+        bestDist = dist;
+        best = i;
+      }
+    });
+    return best;
+  }, []);
+
+  const syncPointer = useCallback(
+    (x: number, y: number) => {
+      const stage = stageRef.current;
+      const cursor = cursorRef.current;
+      if (!stage || !cursor) return;
+
+      lastPointerRef.current = { x, y };
+      const rect = stage.getBoundingClientRect();
+      const dir: CursorDir = x < rect.left + rect.width * 0.5 ? "left" : "right";
+      const index = activeRef.current;
+      const canGo = dir === "left" ? index > 0 : index < TRANSFORMATIONS.length - 1;
+
+      cursor.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`;
+
+      if (dir !== dirRef.current) {
+        dirRef.current = dir;
+        setCursorDir(dir);
+      }
+
+      const show = canGo && cursorOnRef.current;
+      if (show !== cursorActiveRef.current) {
+        cursorActiveRef.current = show;
+        setCursorActive(show);
+      }
+
+      setHoveredIndex(pickNearestSlide(x));
+    },
+    [pickNearestSlide],
+  );
+
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage) return;
+
+    const onMove = (e: MouseEvent) => syncPointer(e.clientX, e.clientY);
+    const onEnter = (e: MouseEvent) => {
+      cursorOnRef.current = true;
+      setCursorOn(true);
+      syncPointer(e.clientX, e.clientY);
+    };
+    const onLeave = () => {
+      cursorOnRef.current = false;
+      cursorActiveRef.current = false;
+      setCursorOn(false);
+      setCursorActive(false);
+      setHoveredIndex(null);
+    };
+
+    stage.addEventListener("mousemove", onMove, { passive: true });
+    stage.addEventListener("mouseenter", onEnter);
+    stage.addEventListener("mouseleave", onLeave);
+    return () => {
+      stage.removeEventListener("mousemove", onMove);
+      stage.removeEventListener("mouseenter", onEnter);
+      stage.removeEventListener("mouseleave", onLeave);
+    };
+  }, [syncPointer]);
+
+  useEffect(() => {
+    if (!cursorOnRef.current) return;
+    const { x, y } = lastPointerRef.current;
+    syncPointer(x, y);
+  }, [active, syncPointer]);
 
   useEffect(() => {
     const track = trackRef.current;
     if (!track) return;
-
     updateFromScroll();
     track.addEventListener("scroll", updateFromScroll, { passive: true });
     window.addEventListener("resize", updateFromScroll);
@@ -56,366 +165,388 @@ export function SelectedTransformations() {
     };
   }, [updateFromScroll]);
 
+  const handleStageClick = (e: React.MouseEvent) => {
+    const target = e.target as HTMLElement;
+    if (target.closest("a, button, input, textarea, select, label")) return;
+    if (dirRef.current === "left" && canPrev) goPrev();
+    else if (dirRef.current === "right" && canNext) goNext();
+  };
+
   return (
     <section
       id="transformations"
-      className="tf-section border-t border-border bg-[#0a0a0a]"
-      tabIndex={0}
-      aria-roledescription="carousel"
+      className="tf-section border-t border-[var(--ot-ink)]/8 bg-[var(--ot-cream)] text-[var(--ot-ink)]"
       aria-label="Selected transformations"
-      onKeyDown={(e) => {
-        if (e.key === "ArrowLeft") {
-          e.preventDefault();
-          goPrev();
-        }
-        if (e.key === "ArrowRight") {
-          e.preventDefault();
-          goNext();
-        }
-      }}
     >
-      <div className="mx-auto max-w-6xl px-5 pt-16 sm:px-8 sm:pt-24">
-        <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-[#FF6A00]">
-          Selected transformations
-        </p>
-        <div className="mt-4 flex flex-col gap-6 sm:gap-8 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-2xl">
-            <h2 className="text-[1.75rem] font-semibold leading-tight tracking-tight text-white sm:text-4xl lg:text-[2.75rem]">
-              I change how businesses show up.
+      <div className="tf-section__intro relative mx-auto max-w-6xl px-5 sm:px-8">
+        <SectionEyebrow tone="orange">Selected transformations</SectionEyebrow>
+        <div className="mt-3 flex flex-col gap-4 sm:mt-4 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-3xl">
+            <h2 className="text-[clamp(1.75rem,3.8vw,2.75rem)] font-semibold leading-[1.04] tracking-tight">
+              Evidence of what moves businesses forward.
             </h2>
-            <p className="mt-4 max-w-xl text-[0.9375rem] leading-relaxed text-white/55 sm:mt-5 sm:text-base">
-              Positioning, identity, digital presence and products designed to make ambitious
-              businesses clearer, more credible and easier to choose — by people and by machines.
+            <p className="mt-2 max-w-xl text-[clamp(0.8125rem,1.4vw,0.9375rem)] leading-relaxed text-[var(--ot-ink)]/55 sm:mt-3">
+              Positioning, brand, digital experience and systems — selected work where clarity and
+              momentum replaced friction.
             </p>
           </div>
-
-          <div className="flex items-center gap-3 self-start lg:self-auto">
-            <p className="text-xs tabular-nums text-white/40">
-              {String(active + 1).padStart(2, "0")} / {String(TRANSFORMATIONS.length).padStart(2, "0")}
-            </p>
-            <button
-              type="button"
-              onClick={goPrev}
-              disabled={!canPrev && active === 0}
-              className="inline-flex h-11 w-11 touch-manipulation items-center justify-center rounded-full border border-white/20 text-white transition-colors hover:border-white/50 hover:bg-white/5 disabled:opacity-30"
-              aria-label="Previous transformation"
-            >
-              <ChevronLeft className="h-5 w-5" />
-            </button>
-            <button
-              type="button"
-              onClick={goNext}
-              disabled={active >= TRANSFORMATIONS.length - 1}
-              className="inline-flex h-11 w-11 touch-manipulation items-center justify-center rounded-full border border-white/20 text-white transition-colors hover:border-white/50 hover:bg-white/5 disabled:opacity-30"
-              aria-label="Next transformation"
-            >
-              <ChevronRight className="h-5 w-5" />
-            </button>
-          </div>
+          <p className="text-sm tabular-nums text-[var(--ot-ink)]/40">
+            {String(active + 1).padStart(2, "0")} / {String(TRANSFORMATIONS.length).padStart(2, "0")}
+          </p>
         </div>
       </div>
 
       <div
-        ref={trackRef}
-        className="tf-track mt-10 pb-16 sm:mt-16 sm:pb-24"
-        role="list"
+        ref={stageRef}
+        className={`tf-stage${cursorOn && cursorActive ? " tf-stage--custom-cursor" : ""}`}
+        onClick={handleStageClick}
+        onKeyDown={(e) => {
+          if (e.key === "ArrowRight") {
+            e.preventDefault();
+            goNext();
+          }
+          if (e.key === "ArrowLeft") {
+            e.preventDefault();
+            goPrev();
+          }
+        }}
+        tabIndex={0}
+        role="region"
+        aria-roledescription="carousel"
+        aria-label="Transformation cases — scroll sideways or click to advance"
       >
-        {TRANSFORMATIONS.map((item, i) => (
-          <div key={item.id} className="tf-slide" data-tf-card role="listitem">
-            <TransformationCard
-              item={item}
-              index={i}
-              isLast={i === TRANSFORMATIONS.length - 1}
-              onNext={goNext}
-            />
-          </div>
-        ))}
+        <div
+          ref={cursorRef}
+          className={`tf-cursor tf-cursor--${cursorDir}${cursorOn && cursorActive ? " tf-cursor--visible" : ""}`}
+          aria-hidden
+        >
+          <ChevronRight className="tf-cursor__arrow" strokeWidth={3} />
+        </div>
+
+        <div ref={trackRef} className="tf-track" role="list">
+          {TRANSFORMATIONS.map((item, i) => (
+            <div
+              key={item.id}
+              className={`tf-slide${active === i ? " tf-slide--active" : ""}`}
+              data-tf-card
+              role="listitem"
+            >
+              <div
+                className={`tf-slide__frame${
+                  hoveredIndex === i || active === i ? " tf-slide__frame--ring" : ""
+                }`}
+              >
+                <CardTraceRing ringId={item.id} />
+                <TransformationCard item={item} index={i} />
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
 
       <style>{`
-        .tf-track {
-          display: flex;
-          gap: 1.25rem;
-          overflow-x: auto;
-          overflow-y: visible;
-          scroll-snap-type: x proximity;
-          scroll-padding-inline: max(1.25rem, calc((100vw - 72rem) / 2 + 1.25rem));
-          padding-inline: max(1.25rem, calc((100vw - 72rem) / 2 + 1.25rem));
-          -webkit-overflow-scrolling: touch;
-          scrollbar-width: none;
-        }
-        .tf-track::-webkit-scrollbar {
-          display: none;
-        }
-        .tf-slide {
-          flex: 0 0 min(80vw, 68rem);
-          scroll-snap-align: center;
-          min-width: 0;
-        }
-        @media (max-width: 768px) {
-          .tf-track {
-            scroll-snap-type: x mandatory;
-            gap: 0.75rem;
-            scroll-padding-inline: 1rem;
-            padding-inline: 1rem;
-          }
-          .tf-slide {
-            flex-basis: calc(100vw - 2.75rem);
-            scroll-snap-align: start;
-          }
+        .tf-section {
+          --tf-ring-duration: 32s;
+          --tf-card-radius: clamp(1.35rem, 2.5vw, 2rem);
+          --tf-ring-offset: 5px;
+          overflow: visible;
         }
 
+        .tf-section__intro {
+          padding-top: clamp(5rem, 8vh, 6rem);
+          padding-bottom: clamp(0.75rem, 1.6vh, 1.25rem);
+        }
+
+        .tf-stage {
+          position: relative;
+          outline: none;
+          overflow: visible;
+        }
+        .tf-stage--custom-cursor,
+        .tf-stage--custom-cursor .tf-track {
+          cursor: none;
+        }
+
+        .tf-cursor {
+          position: fixed;
+          top: 0;
+          left: 0;
+          z-index: 60;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: 2.75rem;
+          height: 2.75rem;
+          border-radius: 9999px;
+          background: ${OT.orange};
+          color: var(--ot-cream);
+          pointer-events: none;
+          opacity: 0;
+          transform: translate(-9999px, -9999px) translate(-50%, -50%);
+          transition: opacity 0.1s ease;
+          will-change: transform;
+        }
+        .tf-cursor--visible { opacity: 1; }
+        .tf-cursor__arrow {
+          width: 1.125rem;
+          height: 1.125rem;
+          transition: transform 0.48s cubic-bezier(0.22, 0.8, 0.3, 1);
+        }
+        .tf-cursor--left .tf-cursor__arrow { transform: rotate(180deg); }
+        .tf-cursor--right .tf-cursor__arrow { transform: rotate(0deg); }
+
+        /* Carousel — wide cards, next case peeks in */
+        .tf-track {
+          display: flex;
+          align-items: flex-start;
+          gap: clamp(1rem, 2vw, 1.5rem);
+          overflow-x: auto;
+          overflow-y: hidden;
+          overscroll-behavior-x: contain;
+          overscroll-behavior-y: auto;
+          scroll-snap-type: x mandatory;
+          scroll-padding-inline: max(1.25rem, calc((100vw - 76rem) / 2 + 1.25rem));
+          padding-inline: max(1.25rem, calc((100vw - 76rem) / 2 + 1.25rem));
+          padding-block: calc(var(--tf-ring-offset) + 8px) clamp(1.5rem, 3vh, 2.25rem);
+          scrollbar-width: none;
+        }
+        .tf-track::-webkit-scrollbar { display: none; }
+
+        .tf-slide {
+          flex: 0 0 min(86vw, 68rem);
+          scroll-snap-align: start;
+          min-width: 0;
+        }
+
+        .tf-slide__frame {
+          position: relative;
+          isolation: isolate;
+          transform: scale(0.965) translateX(6px);
+          opacity: 0.62;
+          transition:
+            transform 0.7s cubic-bezier(0.22, 0.8, 0.28, 1),
+            opacity 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .tf-slide--active .tf-slide__frame {
+          transform: scale(1) translateX(0);
+          opacity: 1;
+        }
+
+        .tf-slide__ring {
+          position: absolute;
+          inset: calc(-1 * var(--tf-ring-offset));
+          z-index: 2;
+          pointer-events: none;
+          opacity: 0;
+          transition: opacity 0.22s ease;
+          overflow: visible;
+        }
+        .tf-slide__ring-svg { display: block; overflow: visible; }
+        .tf-slide__frame--ring .tf-slide__ring { opacity: 1; }
+        .tf-slide__ring-path {
+          fill: none;
+          opacity: 0.82;
+          stroke-dasharray: 48 52;
+          animation: tf-ring-trace var(--tf-ring-duration) linear infinite;
+        }
+        @keyframes tf-ring-trace {
+          to { stroke-dashoffset: -100; }
+        }
+
+        /* Editorial case-study card */
         .tf-card {
           position: relative;
+          z-index: 1;
           display: flex;
           flex-direction: column;
-          height: 100%;
-          min-height: min(68vh, 34rem);
-          background: #F4F1EC;
-          color: #0a0a0a;
-          border-radius: 0.125rem;
-          padding: clamp(1.5rem, 3vw, 2.75rem);
+          min-height: clamp(28rem, 58vh, 36rem);
+          --tf-pad: clamp(1.5rem, 3vw, 2.5rem);
+          padding: var(--tf-pad);
+          background: #E8E4DC;
+          color: var(--ot-ink);
+          border-radius: var(--tf-card-radius);
+          box-shadow: 0 18px 48px -28px rgba(10, 10, 10, 0.14);
         }
-        .tf-card--own {
-          background: #EFEBE4;
-        }
-        .tf-card--has-logo .tf-card__header,
-        .tf-card--has-logo .tf-card__statement,
-        .tf-card--has-logo .tf-card__body {
-          padding-right: 9.5rem;
+
+        .tf-card__main {
+          display: grid;
+          grid-template-columns: minmax(0, 1.1fr) minmax(9rem, 0.85fr);
+          gap: clamp(1.25rem, 3vw, 2.5rem);
+          align-items: start;
+          flex: 1 1 auto;
         }
 
         .tf-card__header {
           display: flex;
           flex-wrap: wrap;
           align-items: baseline;
-          justify-content: flex-start;
-          gap: 0.75rem 1.25rem;
-        }
-        .tf-card__logo-wrap {
-          position: absolute;
-          top: clamp(1.35rem, 2.6vw, 2.15rem);
-          right: clamp(1.35rem, 2.6vw, 2.15rem);
-          z-index: 2;
-          display: flex;
-          width: 8.5rem;
-          height: 8.5rem;
-          align-items: center;
-          justify-content: center;
-          pointer-events: none;
-          background: transparent;
-        }
-        .tf-card__logo {
-          width: 100%;
-          height: 100%;
-          object-fit: contain;
-          object-position: center;
+          gap: 0.5rem 1rem;
         }
         .tf-card__category {
           margin: 0;
-          font-size: 0.6875rem;
+          font-size: 0.625rem;
           font-weight: 600;
           letter-spacing: 0.14em;
           text-transform: uppercase;
-          color: rgba(10, 10, 10, 0.45);
+          color: rgba(10, 10, 10, 0.42);
         }
         .tf-card__index {
-          margin-right: 0.65rem;
+          margin-right: 0.5rem;
           color: #FF6A00;
-          letter-spacing: 0.08em;
         }
         .tf-card__own {
           margin: 0;
-          font-size: 0.6875rem;
+          font-size: 0.625rem;
           font-weight: 600;
           letter-spacing: 0.14em;
           text-transform: uppercase;
-          color: rgba(10, 10, 10, 0.35);
+          color: rgba(10, 10, 10, 0.32);
         }
 
         .tf-card__statement {
-          margin: 1.35rem 0 0;
-          max-width: 40rem;
-          font-size: clamp(1.25rem, 2.3vw, 1.75rem);
+          margin: clamp(0.85rem, 1.8vh, 1.15rem) 0 0;
+          font-size: clamp(1.15rem, 2.2vw, 1.65rem);
           font-weight: 400;
-          line-height: 1.3;
+          line-height: 1.22;
           letter-spacing: -0.02em;
         }
-        .tf-card__from {
-          color: rgba(10, 10, 10, 0.55);
-        }
-        .tf-card__to {
-          font-weight: 600;
-          color: #0a0a0a;
-        }
+        .tf-card__from { color: rgba(10, 10, 10, 0.52); }
+        .tf-card__to { font-weight: 600; color: var(--ot-ink); }
+
         .tf-card__body {
-          margin: 1.15rem 0 0;
-          max-width: 40rem;
-          font-size: 0.9375rem;
-          line-height: 1.55;
+          margin: clamp(0.75rem, 1.4vh, 1rem) 0 0;
+          max-width: 38rem;
+          font-size: clamp(0.8125rem, 1.25vw, 0.9375rem);
+          line-height: 1.5;
           color: rgba(10, 10, 10, 0.58);
         }
 
-        /* Stacked rows: status | detail — lengths no longer need to match */
-        .tf-card__evidence {
-          display: flex;
-          flex-direction: column;
-          margin-top: auto;
-          padding-top: clamp(1.5rem, 3vw, 2.25rem);
+        .tf-card__pull {
+          margin: clamp(1rem, 2vh, 1.35rem) 0 0;
+          padding: 0;
+          max-width: 34rem;
         }
-        .tf-card__evidence-row {
-          display: grid;
-          grid-template-columns: minmax(10rem, 0.42fr) minmax(0, 1fr);
-          gap: 1rem 1.5rem;
-          align-items: baseline;
-          padding: 0.9rem 0;
-          border-top: 1px solid rgba(10, 10, 10, 0.12);
-        }
-        .tf-card__evidence-row:last-child {
-          border-bottom: 1px solid rgba(10, 10, 10, 0.12);
-        }
-        .tf-card__evidence-status {
+        .tf-card__pull-text {
           margin: 0;
-          font-size: 0.8125rem;
-          font-weight: 700;
-          letter-spacing: -0.01em;
-          line-height: 1.3;
-          text-transform: uppercase;
-          color: #0a0a0a;
-        }
-        .tf-card__evidence-detail {
-          margin: 0;
-          font-size: 0.875rem;
+          font-size: clamp(0.8125rem, 1.2vw, 0.9rem);
           line-height: 1.45;
-          color: rgba(10, 10, 10, 0.55);
+          color: rgba(10, 10, 10, 0.72);
+        }
+        .tf-card__pull-cite {
+          display: block;
+          margin-top: 0.5rem;
+          font-size: 0.625rem;
+          font-weight: 600;
+          font-style: normal;
+          letter-spacing: 0.12em;
+          text-transform: uppercase;
+          color: rgba(10, 10, 10, 0.38);
         }
 
-        .tf-card__footer {
-          display: flex;
-          flex-wrap: wrap;
-          align-items: center;
-          gap: 1rem 1.5rem;
-          margin-top: 1.5rem;
-          padding-top: 1.25rem;
-        }
-        .tf-card__identity {
+        .tf-card__mark {
           display: flex;
           align-items: center;
-          min-width: 0;
+          justify-content: center;
+          align-self: center;
+          min-height: clamp(10rem, 22vh, 15rem);
+          padding: 0.5rem;
         }
+        .tf-card__logo {
+          width: clamp(7.5rem, 15vw, 12rem);
+          height: clamp(7.5rem, 15vw, 12rem);
+          object-fit: contain;
+        }
+        .tf-card__mark--initials span {
+          font-size: clamp(3.25rem, 6.5vw, 4.75rem);
+          font-weight: 700;
+          letter-spacing: -0.04em;
+          color: rgba(10, 10, 10, 0.12);
+        }
+
+        .tf-card__bottom {
+          display: flex;
+          flex-direction: column;
+          gap: clamp(1.1rem, 2.2vh, 1.5rem);
+          margin-top: clamp(1.25rem, 2.5vh, 1.75rem);
+          padding-top: clamp(1rem, 2vh, 1.35rem);
+          border-top: 1px solid rgba(10, 10, 10, 0.08);
+        }
+
         .tf-card__name {
           margin: 0;
-          font-size: clamp(1.75rem, 3.5vw, 2.75rem);
-          font-weight: 600;
-          line-height: 1;
-          letter-spacing: -0.04em;
-          color: #0a0a0a;
+          font-size: clamp(2rem, 5.5vw, 3.75rem);
+          font-weight: 700;
+          line-height: 0.92;
+          letter-spacing: -0.045em;
+          color: var(--ot-ink);
         }
-        .tf-card__impact {
-          display: flex;
-          flex: 1 1 12rem;
-          flex-wrap: wrap;
-          gap: 0.5rem 1.1rem;
+
+        .tf-card__stats {
+          display: grid;
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          align-items: start;
+          gap: clamp(0.75rem, 1.5vw, 1.25rem);
           margin: 0;
           padding: 0;
           list-style: none;
+          width: 100%;
         }
-        .tf-card__impact li {
-          font-size: 0.75rem;
+        .tf-card__stat {
+          display: flex;
+          flex-direction: column;
+          gap: 0.35rem;
+          min-width: 0;
+        }
+        .tf-card__stat-value {
+          font-size: clamp(0.95rem, 1.65vw, 1.35rem);
+          font-weight: 700;
+          line-height: 1.15;
+          letter-spacing: -0.03em;
+          color: var(--ot-blue-deep);
+          text-wrap: balance;
+        }
+        .tf-card__stat-label {
+          font-size: 0.625rem;
           font-weight: 500;
-          letter-spacing: 0.02em;
-          color: rgba(10, 10, 10, 0.5);
-        }
-        .tf-card__impact li::before {
-          content: "·";
-          margin-right: 0.55rem;
-          color: #FF6A00;
-        }
-        .tf-card__impact li:first-child::before {
-          content: none;
-          margin: 0;
-        }
-        .tf-card__next {
-          display: inline-flex;
-          height: 2.75rem;
-          width: 2.75rem;
-          flex-shrink: 0;
-          margin-left: auto;
-          align-items: center;
-          justify-content: center;
-          border-radius: 9999px;
-          background: #FF6A00;
-          color: #fff;
-          font-size: 1.15rem;
-          line-height: 1;
-          transition: opacity 0.2s ease, transform 0.2s ease;
-        }
-        .tf-card__next:hover {
-          opacity: 0.9;
-          transform: translateX(2px);
+          line-height: 1.35;
+          letter-spacing: 0.01em;
+          text-transform: none;
+          color: rgba(10, 10, 10, 0.48);
+          max-width: none;
         }
 
-        @media (max-width: 640px) {
-          .tf-card {
-            min-height: 0;
-            padding: 1.25rem;
+        @media (max-width: 768px) {
+          .tf-slide {
+            flex-basis: calc(100vw - 2.5rem);
           }
-          /* Logo in-flow on mobile so copy can use full width */
-          .tf-card--has-logo .tf-card__header,
-          .tf-card--has-logo .tf-card__statement,
-          .tf-card--has-logo .tf-card__body {
-            padding-right: 0;
-          }
-          .tf-card__logo-wrap {
-            position: static;
-            width: 4.5rem;
-            height: 4.5rem;
-            margin: 0 0 0.85rem auto;
-          }
-          .tf-card__statement {
-            margin-top: 0.85rem;
-            font-size: 1.125rem;
-            line-height: 1.35;
-          }
-          .tf-card__body {
-            margin-top: 0.85rem;
-            font-size: 0.875rem;
-            line-height: 1.5;
-          }
-          .tf-card__evidence {
-            padding-top: 1.15rem;
-          }
-          .tf-card__evidence-row {
+          .tf-card__main {
             grid-template-columns: 1fr;
-            gap: 0.3rem;
-            padding: 0.75rem 0;
           }
-          .tf-card__evidence-status {
-            font-size: 0.75rem;
+          .tf-card__mark {
+            min-height: auto;
+            justify-content: flex-end;
           }
-          .tf-card__evidence-detail {
-            font-size: 0.8125rem;
+          .tf-card__logo {
+            width: clamp(6rem, 22vw, 8.5rem);
+            height: clamp(6rem, 22vw, 8.5rem);
           }
-          .tf-card__footer {
-            flex-direction: column;
-            align-items: flex-start;
-            gap: 0.75rem;
-            margin-top: 1.15rem;
-            padding-top: 1rem;
+          .tf-card__stats {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
           }
-          .tf-card__name {
-            font-size: 1.5rem;
-          }
-          .tf-card__impact {
-            flex: none;
-            width: 100%;
-            gap: 0.4rem 0.85rem;
-          }
-          .tf-card__impact li {
-            font-size: 0.6875rem;
-          }
-          .tf-card__next {
-            display: none;
+        }
+
+        @media (hover: none), (pointer: coarse) {
+          .tf-stage--custom-cursor,
+          .tf-stage--custom-cursor .tf-track { cursor: auto; }
+          .tf-cursor { display: none; }
+          .tf-slide__ring { display: none; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .tf-slide__ring-path {
+            animation: none;
+            stroke-dasharray: 48 52;
+            stroke-dashoffset: 0;
           }
         }
       `}</style>

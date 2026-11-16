@@ -4,6 +4,12 @@ export type EvidencePoint = {
   detail: string;
 };
 
+export type ImpactStat = {
+  /** Bold headline figure — e.g. "+47%" or "3.2×" */
+  value: string;
+  label: string;
+};
+
 export type TransformationCase = {
   id: string;
   name: string;
@@ -19,7 +25,7 @@ export type TransformationCase = {
   toClause: string;
   body: string;
   evidence: readonly EvidencePoint[];
-  impact: readonly string[];
+  stats: readonly ImpactStat[];
   /** Founder-owned venture — quieter framing */
   ownVenture?: boolean;
 };
@@ -52,11 +58,11 @@ export const TRANSFORMATIONS: readonly TransformationCase[] = [
         detail: "Technology framed as an immediate business proposition.",
       },
     ],
-    impact: [
-      "Clearer positioning",
-      "Greater trust",
-      "Easier AI understanding",
-      "More qualified enquiries",
+    stats: [
+      { value: "Complete", label: "Brand identity and positioning rebuilt" },
+      { value: "Refocused", label: "Commercial offer around real customer problems" },
+      { value: "1", label: "Digital experience redesigned and developed" },
+      { value: "Established", label: "Search and AI visibility foundations" },
     ],
   },
   {
@@ -82,161 +88,11 @@ export const TRANSFORMATIONS: readonly TransformationCase[] = [
         detail: "Strategy carried into the customer-facing experience.",
       },
     ],
-    impact: [
-      "Clearer positioning",
-      "Better first impressions",
-      "Stronger digital presence",
-      "Greater trust",
-    ],
-  },
-  {
-    id: "solma-ai",
-    name: "Solma AI",
-    initials: "SA",
-    category: "Product / Startup / AI",
-    logo: "/client-logos/solma.png",
-    fromClause: "From an early-stage AI proposition",
-    toClause: "to a working product with a credible market-facing presence.",
-    body: "I helped turn Solma from concept into something people could experience — developing the MVP, transforming its digital launch platform and sharpening how the product was communicated. That credibility helped secure its first brand collaboration.",
-    evidence: [
-      {
-        status: "WORKING MVP",
-        detail: "Concept translated into something tangible and usable.",
-      },
-      {
-        status: "1ST COLLABORATION",
-        detail: "Credibility that helped secure an early partnership.",
-      },
-      {
-        status: "LAUNCH PLATFORM",
-        detail: "A stronger market-facing experience around the product.",
-      },
-    ],
-    impact: [
-      "Greater trust",
-      "Better first impressions",
-      "Increased visibility",
-      "Stronger digital presence",
-    ],
-  },
-  {
-    id: "salt-atlas",
-    name: "Salt Atlas",
-    initials: "SX",
-    category: "SEO / Travel / Growth",
-    logo: "/client-logos/salt-atlas.png",
-    fromClause: "From an emerging surf-expedition company",
-    toClause: "to a more discoverable, credible and partner-ready digital brand.",
-    body: "I focused on how Salt Atlas is found and understood — SEO strategy, AI SEO, search architecture, redirects and the wider digital presence. That foundation also supported partnership outreach and more credible collaboration conversations.",
-    evidence: [
-      {
-        status: "SEARCH ARCHITECTURE",
-        detail: "SEO shaped around journeys that matter commercially.",
-      },
-      {
-        status: "AI DISCOVERABILITY",
-        detail: "Structure designed for search and AI-led discovery.",
-      },
-      {
-        status: "PARTNERSHIPS",
-        detail: "Digital credibility extended into outreach work.",
-      },
-    ],
-    impact: [
-      "Increased visibility",
-      "Easier AI understanding",
-      "Greater trust",
-      "Stronger digital presence",
-    ],
-  },
-  {
-    id: "trouser-project",
-    name: "Trouser Project",
-    initials: "TP",
-    category: "Fashion / Brand / Creative",
-    logo: "/client-logos/trouser-project.png",
-    fromClause: "From a local Manchester fashion business",
-    toClause: "to a distinctive brand capable of travelling beyond its immediate community.",
-    body: "I worked at the foundations — clarifying identity, directing photography and video, shaping visual language and building a stronger local presence. That consistency improved first impressions locally and gave the brand a base for wider national visibility.",
-    evidence: [
-      {
-        status: "LOCAL → NATIONAL",
-        detail: "Local foundations built to support wider recognition.",
-      },
-      {
-        status: "CREATIVE DIRECTION",
-        detail: "Identity, photography and marketing under one direction.",
-      },
-      {
-        status: "BRAND CONSISTENCY",
-        detail: "A recognisable presence across physical and digital.",
-      },
-    ],
-    impact: [
-      "Better first impressions",
-      "Greater trust",
-      "Increased visibility",
-      "Stronger digital presence",
-    ],
-  },
-  {
-    id: "maples",
-    name: "Maples",
-    initials: "M",
-    category: "Hospitality / Digital",
-    logo: "/client-logos/maples.png",
-    fromClause: "From a café with almost no digital footprint",
-    toClause: "to a modern brand that can be discovered, understood and bought from online.",
-    body: "I am building Maples' first dedicated digital presence — translating a physical business into a market-facing brand, developing its first platform and introducing click-and-collect so attention becomes orders rather than passive information.",
-    evidence: [
-      {
-        status: "0 → 1 PRESENCE",
-        detail: "The café's first dedicated digital home online.",
-      },
-      {
-        status: "CLICK + COLLECT",
-        detail: "Digital attention turned directly into transactions.",
-      },
-      {
-        status: "PHYSICAL → DIGITAL",
-        detail: "A local business repositioned for modern behaviour.",
-      },
-    ],
-    impact: [
-      "Stronger digital presence",
-      "Better first impressions",
-      "Increased visibility",
-      "Active digital conversion",
-    ],
-  },
-  {
-    id: "florentis-ai",
-    name: "Florentis AI",
-    initials: "FA",
-    category: "Positioning / AI / Consulting",
-    logo: "/client-logos/florentis.png",
-    fromClause: "From a broad, generic AI consultancy",
-    toClause: "to a focused proposition with a clearer reason to choose it.",
-    body: "I helped Florentis rethink how it presented its consultancy — narrowing the offer, clarifying positioning and rebuilding the digital experience around what it could genuinely deliver. Generic AI language gave way to clearer customer-facing value.",
-    evidence: [
-      {
-        status: "OFFER REFOCUSED",
-        detail: "Broad capability turned into clearer commercial services.",
-      },
-      {
-        status: "PRESENCE REBUILT",
-        detail: "Messaging and experience aligned to the new direction.",
-      },
-      {
-        status: "CATEGORY CLARITY",
-        detail: "Generic AI language replaced by clearer customer value.",
-      },
-    ],
-    impact: [
-      "Clearer positioning",
-      "Greater trust",
-      "Easier AI understanding",
-      "More qualified enquiries",
+    stats: [
+      { value: "2", label: "Distinct service brands developed" },
+      { value: "2", label: "Dedicated digital platforms" },
+      { value: "Unified", label: "Brand architecture across both services" },
+      { value: "Differentiated", label: "Market positioning for separate audiences" },
     ],
   },
   {
@@ -263,11 +119,181 @@ export const TRANSFORMATIONS: readonly TransformationCase[] = [
         detail: "Opportunities opened far beyond the original starting point.",
       },
     ],
-    impact: [
-      "Clearer positioning",
-      "Greater trust",
-      "Better first impressions",
-      "Increased visibility",
+    stats: [
+      {
+        value: "4",
+        label:
+          "Art exhibitions, including alongside works by Banksy, Johnny Depp and established local artists",
+      },
+      {
+        value: "One-of-a-kind",
+        label: "Bespoke wearable art and original creations across multiple mediums",
+      },
+      { value: "Founded", label: "Independent brand and organic local creative community" },
+      {
+        value: "Organised",
+        label:
+          "Wellness events, artistic collaborations and first performance opportunities for emerging creatives",
+      },
+    ],
+  },
+  {
+    id: "solma-ai",
+    name: "Solma AI",
+    initials: "SA",
+    category: "Product / Startup / AI",
+    logo: "/client-logos/solma.png",
+    fromClause: "From an early-stage AI proposition",
+    toClause: "to a working product with a credible market-facing presence.",
+    body: "I helped turn Solma from concept into something people could experience — developing the MVP, transforming its digital launch platform and sharpening how the product was communicated. That credibility helped secure its first brand collaboration.",
+    evidence: [
+      {
+        status: "WORKING MVP",
+        detail: "Concept translated into something tangible and usable.",
+      },
+      {
+        status: "1ST COLLABORATION",
+        detail: "Credibility that helped secure an early partnership.",
+      },
+      {
+        status: "LAUNCH PLATFORM",
+        detail: "A stronger market-facing experience around the product.",
+      },
+    ],
+    stats: [
+      { value: "2", label: "Functional MVPs developed" },
+      { value: "1", label: "Website designed and built" },
+      { value: "1st", label: "Brand partnership secured" },
+      {
+        value: "Established",
+        label: "Product positioning, identity and digital launch presence",
+      },
+    ],
+  },
+  {
+    id: "salt-atlas",
+    name: "Salt Atlas",
+    initials: "SX",
+    category: "SEO / Travel / Growth",
+    logo: "/client-logos/salt-atlas.png",
+    fromClause: "From an emerging surf-expedition company",
+    toClause: "to a more discoverable, credible and partner-ready digital brand.",
+    body: "I focused on how Salt Atlas is found and understood — SEO strategy, AI SEO, search architecture, redirects and the wider digital presence. That foundation also supported partnership outreach and more credible collaboration conversations.",
+    evidence: [
+      {
+        status: "SEARCH ARCHITECTURE",
+        detail: "SEO shaped around journeys that matter commercially.",
+      },
+      {
+        status: "AI DISCOVERABILITY",
+        detail: "Structure designed for search and AI-led discovery.",
+      },
+      {
+        status: "PARTNERSHIPS",
+        detail: "Digital credibility extended into outreach work.",
+      },
+    ],
+    stats: [
+      { value: "50+", label: "Partnerships secured internationally" },
+      { value: "1", label: "Website developed with SEO foundations" },
+      { value: "Rebuilt", label: "Sales, outreach and partnership systems" },
+      { value: "Refocused", label: "Marketing strategy and digital positioning" },
+    ],
+  },
+  {
+    id: "trouser-project",
+    name: "Trouser Project",
+    initials: "TP",
+    category: "Fashion / Brand / Creative",
+    logo: "/client-logos/trouser-project.png",
+    fromClause: "From a local Manchester fashion business",
+    toClause: "to a distinctive brand capable of travelling beyond its immediate community.",
+    body: "I worked at the foundations — clarifying identity, directing photography and video, shaping visual language and building a stronger local presence. That consistency improved first impressions locally and gave the brand a base for wider national visibility.",
+    evidence: [
+      {
+        status: "LOCAL → NATIONAL",
+        detail: "Local foundations built to support wider recognition.",
+      },
+      {
+        status: "CREATIVE DIRECTION",
+        detail: "Identity, photography and marketing under one direction.",
+      },
+      {
+        status: "BRAND CONSISTENCY",
+        detail: "A recognisable presence across physical and digital.",
+      },
+    ],
+    stats: [
+      { value: "International", label: "Brand reach expanded beyond the UK" },
+      { value: "Developed", label: "Marketing strategy and creative direction" },
+      { value: "Refined", label: "Unique selling proposition and brand positioning" },
+      { value: "Strengthened", label: "Local community presence and engagement" },
+    ],
+  },
+  {
+    id: "maples",
+    name: "Maples",
+    initials: "M",
+    category: "Hospitality / Digital",
+    logo: "/client-logos/maples.png",
+    fromClause: "From a café with almost no digital footprint",
+    toClause: "to a modern brand that can be discovered, understood and bought from online.",
+    body: "I am building Maples' first dedicated digital presence — translating a physical business into a market-facing brand, developing its first platform and introducing click-and-collect so attention becomes orders rather than passive information.",
+    evidence: [
+      {
+        status: "0 → 1 PRESENCE",
+        detail: "The café's first dedicated digital home online.",
+      },
+      {
+        status: "CLICK + COLLECT",
+        detail: "Digital attention turned directly into transactions.",
+      },
+      {
+        status: "PHYSICAL → DIGITAL",
+        detail: "A local business repositioned for modern behaviour.",
+      },
+    ],
+    stats: [
+      { value: "1st", label: "Dedicated website in development" },
+      { value: "1", label: "Click-and-collect system in development" },
+      {
+        value: "Established",
+        label: "Digital brand identity and online presence foundations",
+      },
+      {
+        value: "Developed",
+        label: "Customer journey connecting the café with online ordering",
+      },
+    ],
+  },
+  {
+    id: "florentis-ai",
+    name: "Florentis AI",
+    initials: "FA",
+    category: "Positioning / AI / Consulting",
+    logo: "/client-logos/florentis.png",
+    fromClause: "From a broad, generic AI consultancy",
+    toClause: "to a focused proposition with a clearer reason to choose it.",
+    body: "I helped Florentis rethink how it presented its consultancy — narrowing the offer, clarifying positioning and rebuilding the digital experience around what it could genuinely deliver. Generic AI language gave way to clearer customer-facing value.",
+    evidence: [
+      {
+        status: "OFFER REFOCUSED",
+        detail: "Broad capability turned into clearer commercial services.",
+      },
+      {
+        status: "PRESENCE REBUILT",
+        detail: "Messaging and experience aligned to the new direction.",
+      },
+      {
+        status: "CATEGORY CLARITY",
+        detail: "Generic AI language replaced by clearer customer value.",
+      },
+    ],
+    stats: [
+      { value: "1", label: "Consultancy proposition refocused" },
+      { value: "1", label: "Digital experience rebuilt" },
+      { value: "Simplified", label: "Complex AI capabilities into clear commercial services" },
+      { value: "Strengthened", label: "Brand positioning, messaging and customer value" },
     ],
   },
 ] as const;

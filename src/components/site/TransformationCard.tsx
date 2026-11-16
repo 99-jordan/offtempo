@@ -3,81 +3,74 @@ import type { TransformationCase } from "@/data/transformations";
 type Props = {
   item: TransformationCase;
   index: number;
-  onNext?: () => void;
-  isLast?: boolean;
 };
 
 /**
- * Editorial evidence spread.
- * Evidence stacks as full-width rows so varying copy lengths stay aligned
- * without forcing equal column heights.
+ * Editorial case-study spread — narrative column, client mark, stat band, wordmark.
  */
-export function TransformationCard({ item, index, onNext, isLast }: Props) {
+export function TransformationCard({ item, index }: Props) {
+  const pullQuote = item.evidence[0];
+
   return (
     <article
       className={`tf-card${item.ownVenture ? " tf-card--own" : ""}${item.logo ? " tf-card--has-logo" : ""}`}
       aria-label={`${item.name}: ${item.fromClause} ${item.toClause}`}
     >
-      {item.logo ? (
-        <div className="tf-card__logo-wrap" aria-hidden>
-          <img
-            src={item.logo}
-            alt=""
-            className="tf-card__logo"
-            loading="lazy"
-            decoding="async"
-            width={136}
-            height={136}
-          />
+      <div className="tf-card__main">
+        <div className="tf-card__copy">
+          <header className="tf-card__header">
+            <p className="tf-card__category">
+              <span className="tf-card__index">{String(index + 1).padStart(2, "0")}</span>
+              {item.category}
+            </p>
+            {item.ownVenture && <p className="tf-card__own">Own venture</p>}
+          </header>
+
+          <h3 className="tf-card__statement">
+            <span className="tf-card__from">{item.fromClause} </span>
+            <span className="tf-card__to">{item.toClause}</span>
+          </h3>
+
+          <p className="tf-card__body">{item.body}</p>
+
+          {pullQuote ? (
+            <figure className="tf-card__pull">
+              <blockquote className="tf-card__pull-text">{pullQuote.detail}</blockquote>
+              <figcaption className="tf-card__pull-cite">{pullQuote.status}</figcaption>
+            </figure>
+          ) : null}
         </div>
-      ) : null}
 
-      <header className="tf-card__header">
-        <p className="tf-card__category">
-          <span className="tf-card__index">{String(index + 1).padStart(2, "0")}</span>
-          {item.category}
-        </p>
-        {item.ownVenture && <p className="tf-card__own">Own venture</p>}
-      </header>
-
-      <h3 className="tf-card__statement">
-        <span className="tf-card__from">{item.fromClause} </span>
-        <span className="tf-card__to">{item.toClause}</span>
-      </h3>
-
-      <p className="tf-card__body">{item.body}</p>
-
-      <div className="tf-card__evidence" role="list">
-        {item.evidence.map((ev) => (
-          <div key={ev.status} className="tf-card__evidence-row" role="listitem">
-            <p className="tf-card__evidence-status">{ev.status}</p>
-            <p className="tf-card__evidence-detail">{ev.detail}</p>
+        {item.logo ? (
+          <div className="tf-card__mark" aria-hidden>
+            <img
+              src={item.logo}
+              alt=""
+              className="tf-card__logo"
+              loading="lazy"
+              decoding="async"
+              width={192}
+              height={192}
+            />
           </div>
-        ))}
+        ) : (
+          <div className="tf-card__mark tf-card__mark--initials" aria-hidden>
+            <span>{item.initials}</span>
+          </div>
+        )}
       </div>
 
-      <footer className="tf-card__footer">
-        <div className="tf-card__identity">
-          <p className="tf-card__name">{item.name}</p>
-        </div>
-
-        <ul className="tf-card__impact">
-          {item.impact.map((tag) => (
-            <li key={tag}>{tag}</li>
+      <div className="tf-card__bottom">
+        <ul className="tf-card__stats" aria-label={`${item.name} outcomes`}>
+          {item.stats.map((stat) => (
+            <li key={stat.label} className="tf-card__stat">
+              <span className="tf-card__stat-value">{stat.value}</span>
+              <span className="tf-card__stat-label">{stat.label}</span>
+            </li>
           ))}
         </ul>
-
-        {!isLast && onNext && (
-          <button
-            type="button"
-            className="tf-card__next"
-            onClick={onNext}
-            aria-label="Next transformation"
-          >
-            <span aria-hidden>→</span>
-          </button>
-        )}
-      </footer>
+        <p className="tf-card__name">{item.name}</p>
+      </div>
     </article>
   );
 }

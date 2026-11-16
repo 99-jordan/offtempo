@@ -10,18 +10,34 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AnglesRouteImport } from './routes/angles'
 import { Route as ApproachRouteImport } from './routes/approach'
+import { Route as PerspectivesRouteImport } from './routes/perspectives'
 import { Route as ProposalRouteImport } from './routes/proposal'
 import { Route as SampleAuditRouteImport } from './routes/sample-audit'
+import { Route as PerspectivesIndexRouteImport } from './routes/perspectives.index'
+import { Route as PerspectivesSlugRouteImport } from './routes/perspectives.$slug'
+import { Route as PerspectivesSlugIndexRouteImport } from './routes/perspectives.$slug.index'
+import { Route as PerspectivesSlugNextRouteImport } from './routes/perspectives.$slug.next'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AnglesRoute = AnglesRouteImport.update({
+  id: '/angles',
+  path: '/angles',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApproachRoute = ApproachRouteImport.update({
   id: '/approach',
   path: '/approach',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PerspectivesRoute = PerspectivesRouteImport.update({
+  id: '/perspectives',
+  path: '/perspectives',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProposalRoute = ProposalRouteImport.update({
@@ -34,37 +50,104 @@ const SampleAuditRoute = SampleAuditRouteImport.update({
   path: '/sample-audit',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PerspectivesIndexRoute = PerspectivesIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => PerspectivesRoute,
+} as any)
+const PerspectivesSlugRoute = PerspectivesSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => PerspectivesRoute,
+} as any)
+const PerspectivesSlugIndexRoute = PerspectivesSlugIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => PerspectivesSlugRoute,
+} as any)
+const PerspectivesSlugNextRoute = PerspectivesSlugNextRouteImport.update({
+  id: '/next',
+  path: '/next',
+  getParentRoute: () => PerspectivesSlugRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/angles': typeof AnglesRoute
   '/approach': typeof ApproachRoute
+  '/perspectives': typeof PerspectivesRouteWithChildren
   '/proposal': typeof ProposalRoute
   '/sample-audit': typeof SampleAuditRoute
+  '/perspectives/$slug': typeof PerspectivesSlugRouteWithChildren
+  '/perspectives/': typeof PerspectivesIndexRoute
+  '/perspectives/$slug/next': typeof PerspectivesSlugNextRoute
+  '/perspectives/$slug/': typeof PerspectivesSlugIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/angles': typeof AnglesRoute
   '/approach': typeof ApproachRoute
   '/proposal': typeof ProposalRoute
   '/sample-audit': typeof SampleAuditRoute
+  '/perspectives': typeof PerspectivesIndexRoute
+  '/perspectives/$slug/next': typeof PerspectivesSlugNextRoute
+  '/perspectives/$slug': typeof PerspectivesSlugIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/angles': typeof AnglesRoute
   '/approach': typeof ApproachRoute
+  '/perspectives': typeof PerspectivesRouteWithChildren
   '/proposal': typeof ProposalRoute
   '/sample-audit': typeof SampleAuditRoute
+  '/perspectives/$slug': typeof PerspectivesSlugRouteWithChildren
+  '/perspectives/': typeof PerspectivesIndexRoute
+  '/perspectives/$slug/next': typeof PerspectivesSlugNextRoute
+  '/perspectives/$slug/': typeof PerspectivesSlugIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/approach' | '/proposal' | '/sample-audit'
+  fullPaths:
+    | '/'
+    | '/angles'
+    | '/approach'
+    | '/perspectives'
+    | '/proposal'
+    | '/sample-audit'
+    | '/perspectives/$slug'
+    | '/perspectives/'
+    | '/perspectives/$slug/next'
+    | '/perspectives/$slug/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/approach' | '/proposal' | '/sample-audit'
-  id: '__root__' | '/' | '/approach' | '/proposal' | '/sample-audit'
+  to:
+    | '/'
+    | '/angles'
+    | '/approach'
+    | '/proposal'
+    | '/sample-audit'
+    | '/perspectives'
+    | '/perspectives/$slug/next'
+    | '/perspectives/$slug'
+  id:
+    | '__root__'
+    | '/'
+    | '/angles'
+    | '/approach'
+    | '/perspectives'
+    | '/proposal'
+    | '/sample-audit'
+    | '/perspectives/$slug'
+    | '/perspectives/'
+    | '/perspectives/$slug/next'
+    | '/perspectives/$slug/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AnglesRoute: typeof AnglesRoute
   ApproachRoute: typeof ApproachRoute
+  PerspectivesRoute: typeof PerspectivesRouteWithChildren
   ProposalRoute: typeof ProposalRoute
   SampleAuditRoute: typeof SampleAuditRoute
 }
@@ -78,11 +161,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/angles': {
+      id: '/angles'
+      path: '/angles'
+      fullPath: '/angles'
+      preLoaderRoute: typeof AnglesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/approach': {
       id: '/approach'
       path: '/approach'
       fullPath: '/approach'
       preLoaderRoute: typeof ApproachRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/perspectives': {
+      id: '/perspectives'
+      path: '/perspectives'
+      fullPath: '/perspectives'
+      preLoaderRoute: typeof PerspectivesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/proposal': {
@@ -99,12 +196,69 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SampleAuditRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/perspectives/': {
+      id: '/perspectives/'
+      path: '/'
+      fullPath: '/perspectives/'
+      preLoaderRoute: typeof PerspectivesIndexRouteImport
+      parentRoute: typeof PerspectivesRoute
+    }
+    '/perspectives/$slug': {
+      id: '/perspectives/$slug'
+      path: '/$slug'
+      fullPath: '/perspectives/$slug'
+      preLoaderRoute: typeof PerspectivesSlugRouteImport
+      parentRoute: typeof PerspectivesRoute
+    }
+    '/perspectives/$slug/': {
+      id: '/perspectives/$slug/'
+      path: '/'
+      fullPath: '/perspectives/$slug/'
+      preLoaderRoute: typeof PerspectivesSlugIndexRouteImport
+      parentRoute: typeof PerspectivesSlugRoute
+    }
+    '/perspectives/$slug/next': {
+      id: '/perspectives/$slug/next'
+      path: '/next'
+      fullPath: '/perspectives/$slug/next'
+      preLoaderRoute: typeof PerspectivesSlugNextRouteImport
+      parentRoute: typeof PerspectivesSlugRoute
+    }
   }
 }
 
+interface PerspectivesSlugRouteChildren {
+  PerspectivesSlugNextRoute: typeof PerspectivesSlugNextRoute
+  PerspectivesSlugIndexRoute: typeof PerspectivesSlugIndexRoute
+}
+
+const PerspectivesSlugRouteChildren: PerspectivesSlugRouteChildren = {
+  PerspectivesSlugNextRoute: PerspectivesSlugNextRoute,
+  PerspectivesSlugIndexRoute: PerspectivesSlugIndexRoute,
+}
+
+const PerspectivesSlugRouteWithChildren =
+  PerspectivesSlugRoute._addFileChildren(PerspectivesSlugRouteChildren)
+
+interface PerspectivesRouteChildren {
+  PerspectivesSlugRoute: typeof PerspectivesSlugRouteWithChildren
+  PerspectivesIndexRoute: typeof PerspectivesIndexRoute
+}
+
+const PerspectivesRouteChildren: PerspectivesRouteChildren = {
+  PerspectivesSlugRoute: PerspectivesSlugRouteWithChildren,
+  PerspectivesIndexRoute: PerspectivesIndexRoute,
+}
+
+const PerspectivesRouteWithChildren = PerspectivesRoute._addFileChildren(
+  PerspectivesRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AnglesRoute: AnglesRoute,
   ApproachRoute: ApproachRoute,
+  PerspectivesRoute: PerspectivesRouteWithChildren,
   ProposalRoute: ProposalRoute,
   SampleAuditRoute: SampleAuditRoute,
 }
