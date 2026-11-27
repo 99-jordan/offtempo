@@ -15,7 +15,7 @@ Brand and copy live in `src/lib/site-config.ts`. Routes are file-based under `sr
 | `/` | Home |
 | `/approach` | Editorial approach experience |
 | `/angles` | Capabilities |
-| `/perspectives` | Insights library |
+| `/perspectives` | Insights library (research essays) |
 | `/sample-audit` | Illustrative Presence / Momentum Index sample |
 | `/proposal` | Printable proposal shell |
 

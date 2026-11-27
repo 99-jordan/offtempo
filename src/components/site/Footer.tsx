@@ -51,18 +51,23 @@ export function Footer() {
             <p className="eyebrow">More</p>
             <ul className="mt-3 space-y-2 text-muted-foreground">
               <li>
-                <a className="hover:text-foreground" href="/angles">
-                  How we work
+                <a className="hover:text-foreground" href="/#transformations">
+                  Work
                 </a>
               </li>
               <li>
                 <a className="hover:text-foreground" href="/approach">
-                  Our approach
+                  Approach
+                </a>
+              </li>
+              <li>
+                <a className="hover:text-foreground" href="/angles">
+                  Capabilities
                 </a>
               </li>
               <li>
                 <a className="hover:text-foreground" href="/perspectives">
-                  Perspectives
+                  Insights
                 </a>
               </li>
               {hasLinkedIn ? (

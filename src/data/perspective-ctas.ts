@@ -1,9 +1,14 @@
 import { resolvePerspectiveSlug } from "@/data/perspective-slugs";
+import { SITE } from "@/lib/site-config";
+
+/** Default article inline CTA — keep in sync with home and /perspectives/.../next */
+export const DEFAULT_REVIEW_ARTICLE_BUTTON = `Start the ${SITE.reviewOffer}` as const;
 
 export type PerspectiveCta = {
   /** Closing line on the article page */
   teaser: string;
-  buttonLabel: string;
+  /** Overrides {@link DEFAULT_REVIEW_ARTICLE_BUTTON} (e.g. enquiry-only flows). */
+  buttonLabel?: string;
   /** When set, article CTA links to general enquiry instead of Review /next flow */
   enquiryOnly?: boolean;
   page: {
@@ -18,7 +23,6 @@ export const PERSPECTIVE_CTAS: Record<string, PerspectiveCta> = {
   "your-business-is-better-than-the-internet-makes-it-look": {
     teaser:
       "Your business may not need to become better. It may need to become easier to recognise.",
-    buttonLabel: "Start with the OffTempo Review",
     page: {
       headline: "Become easier to recognise online",
       subhead: "Close the gap between the work you've built and how you're understood.",
@@ -30,7 +34,6 @@ export const PERSPECTIVE_CTAS: Record<string, PerspectiveCta> = {
   },
   "being-found-is-no-longer-the-same-as-being-understood": {
     teaser: "Visibility gets you considered. Clarity gives people a reason to keep considering you.",
-    buttonLabel: "Explore the OffTempo Review",
     page: {
       headline: "Be found accurately — not just often",
       body:
@@ -41,7 +44,6 @@ export const PERSPECTIVE_CTAS: Record<string, PerspectiveCta> = {
   "five-stars-arent-a-trust-strategy": {
     teaser:
       "A reputation tells people you've done good work. Good proof helps them understand why that work matters to them.",
-    buttonLabel: "Explore the OffTempo Review",
     page: {
       headline: "Turn reputation into proof people can use",
       body:
@@ -51,7 +53,6 @@ export const PERSPECTIVE_CTAS: Record<string, PerspectiveCta> = {
   },
   "your-website-doesnt-need-a-redesign-it-needs-a-diagnosis": {
     teaser: "A new website is only progress when it solves an old problem.",
-    buttonLabel: "Start with diagnosis",
     page: {
       headline: "Find the prescription before the project",
       body:
@@ -63,7 +64,6 @@ export const PERSPECTIVE_CTAS: Record<string, PerspectiveCta> = {
   "the-referral-isnt-the-sale": {
     teaser:
       "Word of mouth opens the door. What people find next helps determine whether they walk through it.",
-    buttonLabel: "Explore the OffTempo Review",
     page: {
       headline: "Support the referral with a presence that validates it",
       body:
@@ -73,7 +73,6 @@ export const PERSPECTIVE_CTAS: Record<string, PerspectiveCta> = {
   },
   "more-traffic-wont-fix-the-wrong-attention": {
     teaser: "Attention is an opportunity. It is not an outcome.",
-    buttonLabel: "Explore the OffTempo Review",
     page: {
       headline: "Separate traffic from qualified demand",
       body:
@@ -84,7 +83,6 @@ export const PERSPECTIVE_CTAS: Record<string, PerspectiveCta> = {
   "your-contact-page-is-where-confidence-goes-to-die": {
     teaser:
       "Someone who has decided to contact your business shouldn't have to work out how your business wants to be contacted.",
-    buttonLabel: "Explore the OffTempo Review",
     page: {
       headline: "Fix the last step — and the steps before it",
       body:
@@ -95,7 +93,6 @@ export const PERSPECTIVE_CTAS: Record<string, PerspectiveCta> = {
   "another-blog-post-wont-make-you-an-authority": {
     teaser:
       "Don't publish to prove your business is active. Publish to show why your business is worth listening to.",
-    buttonLabel: "Explore the OffTempo Review",
     page: {
       headline: "Authority is retrieved, not declared",
       body:
@@ -105,7 +102,6 @@ export const PERSPECTIVE_CTAS: Record<string, PerspectiveCta> = {
   },
   "the-most-expensive-words-in-marketing-weve-always-done-it-this-way": {
     teaser: "The most expensive words in marketing are the ones that end the conversation before it starts.",
-    buttonLabel: "Start with the OffTempo Review",
     page: {
       headline: "Challenge assumptions before you scale spend",
       body:
@@ -126,18 +122,17 @@ export const PERSPECTIVE_CTAS: Record<string, PerspectiveCta> = {
   },
   "your-marketing-isnt-broken-your-assumptions-might-be": {
     teaser: "Until you look, you are optimising a guess.",
-    buttonLabel: "Start with the OffTempo Review",
     page: {
       headline: "Test what you take for granted",
       body:
         "An independent diagnosis of positioning, representation, discovery and choice — before you fund another round of activity.",
-      detail: "Momentum Index. Priority opportunities. Recommended transformation path.",
+      detail:
+        "Includes a Momentum Index, priority opportunities and a recommended transformation path.",
     },
   },
   "seo-vs-aeo-vs-geo-what-actually-matters-in-2026": {
     teaser:
       "When someone — or something — tries to understand your market, does your business become part of the answer?",
-    buttonLabel: "Start with the OffTempo Review",
     page: {
       headline: "Build a search and knowledge footprint worth citing",
       body:
@@ -147,7 +142,6 @@ export const PERSPECTIVE_CTAS: Record<string, PerspectiveCta> = {
   },
   "your-crm-isnt-your-sales-system": {
     teaser: "Software records the journey. Your system decides whether it works.",
-    buttonLabel: "Start with the OffTempo Review",
     page: {
       headline: "Find where opportunities disappear",
       body:
@@ -158,7 +152,6 @@ export const PERSPECTIVE_CTAS: Record<string, PerspectiveCta> = {
   "why-buyers-decide-who-they-trust-before-they-speak-to-sales": {
     teaser:
       "By the time someone books a call, they may already have a favourite. Marketing's job is to earn that place earlier.",
-    buttonLabel: "Start with the OffTempo Review",
     page: {
       headline: "Become easier to remember — and easier to buy",
       body:
@@ -169,7 +162,6 @@ export const PERSPECTIVE_CTAS: Record<string, PerspectiveCta> = {
   "service-business-positioning": {
     teaser:
       "If your homepage could belong to any competitor, positioning — not copy — is usually what’s missing.",
-    buttonLabel: "Start with the OffTempo Review",
     page: {
       headline: "Make relevance obvious",
       body:
@@ -179,7 +171,6 @@ export const PERSPECTIVE_CTAS: Record<string, PerspectiveCta> = {
   },
   "marketing-attribution-service-businesses": {
     teaser: "Dashboards assign credit. They rarely tell you what to fund next.",
-    buttonLabel: "Start with the OffTempo Review",
     page: {
       headline: "Separate measurement from judgement",
       body:
@@ -189,7 +180,6 @@ export const PERSPECTIVE_CTAS: Record<string, PerspectiveCta> = {
   },
   "why-good-websites-lose-enquiries": {
     teaser: "Traffic without enquiries is often a journey problem, not a traffic problem.",
-    buttonLabel: "Start with the OffTempo Review",
     page: {
       headline: "Find where the path breaks",
       body:
@@ -199,7 +189,6 @@ export const PERSPECTIVE_CTAS: Record<string, PerspectiveCta> = {
   },
   "what-makes-a-sales-proposal-win": {
     teaser: "A proposal should make the decision easier — not just look impressive.",
-    buttonLabel: "Start with the OffTempo Review",
     page: {
       headline: "Align scope, price and proof",
       body:
@@ -210,7 +199,6 @@ export const PERSPECTIVE_CTAS: Record<string, PerspectiveCta> = {
   "hidden-cost-inconsistent-marketing": {
     teaser:
       "Consistency is not how often you appear. It's how little of your good work gets lost between appearances.",
-    buttonLabel: "Start with the OffTempo Review",
     page: {
       headline: "Build a marketing rhythm that survives delivery",
       body:
@@ -220,7 +208,6 @@ export const PERSPECTIVE_CTAS: Record<string, PerspectiveCta> = {
   },
   "what-customers-pay-more-for": {
     teaser: "A higher price needs a difference buyers can identify — not just confidence in your own craft.",
-    buttonLabel: "Start with the OffTempo Review",
     page: {
       headline: "Test what buyers will pay for",
       body:
@@ -230,7 +217,6 @@ export const PERSPECTIVE_CTAS: Record<string, PerspectiveCta> = {
   },
   "website-accessibility-for-businesses": {
     teaser: "Accessibility is what people can do on your site — not how inclusive it looks in a screenshot.",
-    buttonLabel: "Start with the OffTempo Review",
     page: {
       headline: "Find barriers before they become complaints",
       body:
@@ -240,7 +226,6 @@ export const PERSPECTIVE_CTAS: Record<string, PerspectiveCta> = {
   },
   "customer-retention-vs-acquisition-service-businesses": {
     teaser: "Acquisition has visible milestones. Retention often only becomes visible when something goes wrong.",
-    buttonLabel: "Start with the OffTempo Review",
     page: {
       headline: "See the economics of who you already serve",
       body:
@@ -250,7 +235,6 @@ export const PERSPECTIVE_CTAS: Record<string, PerspectiveCta> = {
   },
   "b2b-email-marketing-what-works": {
     teaser: "Email works when it earns a place in someone's working day — not when the list gets bigger.",
-    buttonLabel: "Start with the OffTempo Review",
     page: {
       headline: "Make email part of a system",
       body:
@@ -260,7 +244,6 @@ export const PERSPECTIVE_CTAS: Record<string, PerspectiveCta> = {
   },
   "lead-response-time-research": {
     teaser: "Speed matters. Being meaningfully available matters more.",
-    buttonLabel: "Start with the OffTempo Review",
     page: {
       headline: "Set a response promise you can keep",
       body:
@@ -272,4 +255,8 @@ export const PERSPECTIVE_CTAS: Record<string, PerspectiveCta> = {
 
 export function getPerspectiveCta(slug: string): PerspectiveCta | undefined {
   return PERSPECTIVE_CTAS[resolvePerspectiveSlug(slug)];
+}
+
+export function getPerspectiveCtaButtonLabel(cta: PerspectiveCta): string {
+  return cta.buttonLabel ?? DEFAULT_REVIEW_ARTICLE_BUTTON;
 }

@@ -6,7 +6,7 @@ const REVIEW = [
   "In-depth analysis",
   "Clear findings",
   "Prioritised recommendations",
-  "Sample report (see above)",
+  "Illustrative sample report",
 ] as const;
 
 const TRANSFORMATION = [
@@ -27,15 +27,15 @@ export function ChapterPractice() {
       title="From insight to impact."
       body={
         <p>
-          The {SITE.price} Digital Presence Review gives you clarity. If you need more, the Digital
-          Presence Transformation turns that insight into action.
+          The {SITE.price} {SITE.reviewOffer} gives you clarity. If you need more, {SITE.transformationOffer}{" "}
+          turns that insight into action.
         </p>
       }
       link={{ href: "/sample-audit", text: "See what’s included" }}
     >
       <div className="ap-col">
         <p className="ap-price">{SITE.price}</p>
-        <h3 className="ap-offer">Digital Presence Review</h3>
+        <h3 className="ap-offer">{SITE.reviewOffer}</h3>
         <ul className="ap-checks">
           {REVIEW.map((t) => (
             <li key={t}>
@@ -48,7 +48,7 @@ export function ChapterPractice() {
       </div>
 
       <div className="ap-col">
-        <h3 className="ap-offer ap-offer--spaced">Digital Presence Transformation</h3>
+        <h3 className="ap-offer ap-offer--spaced">{SITE.transformationOffer}</h3>
         <p className="ap-fine ap-fine--lead">
           A separately scoped, implementation-focused service — agreed by proposal after the Review.
         </p>
@@ -70,7 +70,7 @@ export function ChapterPractice() {
             unmistakable.
           </p>
           <span className="ap-image__cta">
-            Start the Review — {SITE.price}
+            Start the {SITE.reviewOffer} — {SITE.price}
             <ArrowRight aria-hidden />
           </span>
         </a>

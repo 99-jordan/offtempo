@@ -7,9 +7,9 @@ export function ApproachFooter() {
         <a href="/" className="ap-footer__brand" aria-label={`${SITE.name} home`}>
           {SITE.name}
         </a>
-        <p className="ap-footer__tag">Strategic digital presence for ambitious businesses.</p>
+        <p className="ap-footer__tag">{SITE.tagline}</p>
         <a href={SITE.bookingLink} className="ap-footer__pill">
-          Book a {SITE.price} Review →
+          Start the {SITE.reviewOffer} — {SITE.price} →
         </a>
         <nav aria-label="Footer" className="ap-footer__nav">
           <a href="/">Home</a>

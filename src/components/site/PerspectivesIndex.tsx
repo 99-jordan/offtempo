@@ -121,12 +121,12 @@ export function PerspectivesIndex({ articles }: { articles: readonly Perspective
       <div className="perspectives-studio__main">
         <header className="perspectives-studio__head">
           <h1 className="perspectives-studio__title">
-            Perspectives
+            Insights
             <sup className="perspectives-studio__count">({publishedCount})</sup>
           </h1>
           <p className="perspectives-studio__lede">
-            Essays on presence, search, proof and conversion — for owners who are good at what they
-            do and tired of looking ordinary online.
+            Research on how founder-led businesses are found, understood and chosen — when the work
+            is strong but the market still misreads it.
           </p>
         </header>
 

@@ -61,7 +61,7 @@ export const PRESENCE_LAYERS = MOMENTUM_DIMENSIONS;
 export const REVIEW_DELIVERABLES = [
   {
     title: "Executive diagnosis",
-    body: "A concise assessment of the central digital-presence problem.",
+    body: "A concise assessment of what is slowing momentum in the market.",
   },
   {
     title: "Market + competitor intelligence",

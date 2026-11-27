@@ -1,3 +1,5 @@
+import { SITE } from "@/lib/site-config";
+
 export type AngleSlug = "understand" | "demand" | "revenue" | "discovery";
 
 export type AccordionId = "change" | "product" | "includes" | "outcome";
@@ -186,24 +188,24 @@ export const ANGLE_SLUGS = ANGLES.map((angle) => angle.slug);
 
 export const WAYS_TO_WORK = [
   {
-    name: "OffTempo Review",
+    name: SITE.reviewOffer,
     title: "Find where momentum is being lost.",
-    body: "A focused diagnosis across your offer, marketing, sales, customer journey, systems and digital presence.",
+    body: "A fixed-scope diagnosis across offer, marketing, sales, systems and how the business shows up — evidence-led, not a tactics audit.",
+  },
+  {
+    name: SITE.transformationOffer,
+    title: "Fix the connected problems.",
+    body: "Implementation scoped by the Review — when positioning, marketing, sales and digital experience need to move together.",
   },
   {
     name: "OffTempo Sprint",
     title: "Fix one clearly defined problem.",
-    body: "One problem. One outcome. A focused piece of strategy and execution.",
-  },
-  {
-    name: "OffTempo Transformation",
-    title: "Fix the connected problems.",
-    body: "For businesses where positioning, marketing, sales, systems and digital experience need to change together.",
+    body: "One outcome, tightly scoped — agreed after the Review when a single lever is the constraint.",
   },
   {
     name: "OffTempo Partner",
     title: "Keep improving the business.",
-    body: "Ongoing strategic and hands-on support across growth, systems, marketing and digital execution.",
+    body: "Ongoing strategic and hands-on support — for teams that want momentum without rebuilding the relationship every quarter.",
   },
 ] as const;
 

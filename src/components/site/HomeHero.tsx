@@ -13,13 +13,13 @@ const HERO_PATH = [
     Icon: Search,
   },
   {
-    title: "Design",
-    body: "Build the right plan, systems and operating model.",
+    title: "Focus",
+    body: "Decide what matters and what to fix first.",
     Icon: Layers,
   },
   {
-    title: "Deliver",
-    body: "Turn strategy into measurable progress.",
+    title: "Build",
+    body: "Turn the plan into systems and measurable progress.",
     Icon: TrendingUp,
   },
 ] as const;
@@ -65,8 +65,8 @@ export function HomeHero() {
               Start with an {SITE.reviewOffer}
               <ArrowRight className="h-4 w-4" aria-hidden />
             </a>
-            <Link to="/angles" className="home-hero__cta home-hero__cta--ghost">
-              See how we work
+            <Link to="/approach" className="home-hero__cta home-hero__cta--ghost">
+              How we work
             </Link>
           </div>
 
@@ -89,7 +89,7 @@ function HeroVisual() {
           height={576}
           decoding="async"
         />
-        <p className="home-hero__visual-kicker">Growth / Systems / Delivery</p>
+        <p className="home-hero__visual-kicker">Diagnose / Focus / Build</p>
       </div>
     </div>
   );

@@ -5,7 +5,7 @@ import { SITE } from "@/lib/site-config";
 
 const TITLE = "Sample OffTempo Review — OffTempo";
 const DESCRIPTION =
-  "A fictional OffTempo Review demonstrating how OffTempo assesses Position, Presence, Proof, Prominence and Performance.";
+  "A fictional OffTempo Review demonstrating the Momentum Index across Clarity, Momentum, Proof, Reach and Conversion.";
 
 export const Route = createFileRoute("/sample-audit")({
   head: () => ({
@@ -23,13 +23,13 @@ export const Route = createFileRoute("/sample-audit")({
   component: SampleAudit,
 });
 
-/** Layer scores out of 20 — total 54/100 */
+/** Dimension scores out of 20 — total 54/100 */
 const SCORES = [
-  ["01 Position — clarity of who the firm is for", 10],
-  ["02 Presence — coherence of digital representation", 9],
+  ["01 Clarity — positioning and offer messaging", 10],
+  ["02 Momentum — brand and touchpoints that match the work", 9],
   ["03 Proof — evidence visible before the conversation", 14],
-  ["04 Prominence — discoverability and accurate representation", 10],
-  ["05 Performance — attention to meaningful action", 11],
+  ["04 Reach — discoverability and accurate representation", 10],
+  ["05 Conversion — journeys that turn interest into action", 11],
 ] as const;
 
 const FINDINGS = [
@@ -133,8 +133,8 @@ function SampleAudit() {
           Sample OffTempo Review
         </h1>
         <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground">
-          A fictional demonstration of how OffTempo applies {SITE.method} to diagnose digital
-          presence and recommend a Transformation path.
+          A fictional demonstration of how {SITE.method} diagnoses where momentum is lost — and
+          recommends a {SITE.transformationOffer} path.
         </p>
 
         <p className="mt-8 border-l-2 border-accent bg-accent-soft p-5 text-sm leading-relaxed">
@@ -221,7 +221,7 @@ function SampleAudit() {
         <section className="mt-16 border border-border bg-secondary p-8">
           <h2 className="text-2xl font-semibold">Want this for your business?</h2>
           <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground">
-            Start with a OffTempo Review at {SITE.price}. If Transformation is warranted,
+            Start the {SITE.reviewOffer} at {SITE.price}. If {SITE.transformationOffer} is warranted,
             you will receive a precise proposal.
           </p>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
@@ -229,7 +229,7 @@ function SampleAudit() {
               href={SITE.stripePaymentLink}
               className="ot-pill-cta ot-pill-cta--accent px-6 py-3.5 text-sm font-medium"
             >
-              Start the Review — {SITE.price}
+              Start the {SITE.reviewOffer} — {SITE.price}
             </a>
             <a
               href="/#start"

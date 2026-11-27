@@ -56,7 +56,7 @@ function CapabilityCard({ item }: { item: ResultItem }) {
           hash={item.pillar}
           resetScroll
           className="cap-card__hit"
-          aria-label={`${productName} — explore on how we work`}
+          aria-label={`${productName} — explore in capabilities`}
         >
           {body}
         </Link>

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { ApRow } from "@/components/approach/ApRow";
 import { PRESENCE_METHOD_STAGES, type PresenceStageId } from "@/lib/presence-method";
+import { SITE } from "@/lib/site-config";
 
 const QUESTIONS = [
   ["What are we trying to resolve?", "question"],
@@ -32,12 +33,12 @@ export function ChapterMethod() {
       tone="dark"
       layout="r4"
       num="04"
-      label="The Presence Method"
+      label="Diagnostic framework"
       title="Five stages. One system."
       body={
         <p>
-          The Presence Method brings together five levers of digital presence. Each stage
-          strengthens the others — and the whole is greater than the sum of its parts.
+          {SITE.method} maps five interconnected levers — from positioning to growth. Each stage
+          strengthens the others, and the whole is greater than the sum of its parts.
         </p>
       }
       link={{ href: "#chapter-experiment", text: "Explore the method" }}
@@ -137,7 +138,7 @@ export function ChapterMethod() {
             <br />+<br />
             Design
             <br />=<br />
-            <strong>Digital presence that performs.</strong>
+            <strong>How the business shows up — and converts.</strong>
           </p>
         </div>
       </div>

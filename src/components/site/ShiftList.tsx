@@ -20,30 +20,26 @@ function ShiftRow({
   index,
   align,
   isActive,
-  isDimmed,
   onSelect,
-  onEnter,
 }: {
   line: string;
   index: number;
   align: "left" | "right";
   isActive: boolean;
-  isDimmed: boolean;
   onSelect: () => void;
-  onEnter: () => void;
 }) {
   const label = String(index + 1).padStart(2, "0");
 
   return (
     <li
-      className={`shift-row shift-row--${align}${isActive ? " shift-row--active" : ""}${isDimmed ? " shift-row--dimmed" : ""}`}
-      onMouseEnter={onEnter}
+      className={`shift-row shift-row--${align}${isActive ? " shift-row--active" : ""}`}
     >
       <button
         type="button"
         className="shift-row__trigger"
         aria-current={isActive ? "true" : undefined}
         onClick={onSelect}
+        onFocus={onSelect}
       >
         <span className="shift-row__index" aria-hidden>
           {label}
@@ -108,9 +104,7 @@ export function ShiftList() {
               index={i}
               align={i % 2 === 0 ? "left" : "right"}
               isActive={active === i}
-              isDimmed={active !== i}
               onSelect={() => setActive(i)}
-              onEnter={() => setActive(i)}
             />
           ))}
         </ul>
@@ -136,13 +130,20 @@ export function ShiftList() {
         }
 
         .shift-row {
+          opacity: 0.32;
           transition: opacity ${DUR} ${EASE};
         }
-        .shift-row--dimmed {
-          opacity: 0.32;
+        .shift-row--active {
+          opacity: 1;
         }
-        .shift-row--dimmed:hover {
-          opacity: 0.72;
+
+        @media (hover: hover) and (pointer: fine) {
+          .shift-list:has(.shift-row:hover) .shift-row {
+            opacity: 0.32;
+          }
+          .shift-list:has(.shift-row:hover) .shift-row:hover {
+            opacity: 1;
+          }
         }
 
         .shift-row__trigger {
@@ -157,7 +158,6 @@ export function ShiftList() {
           background: transparent;
           text-align: left;
           cursor: pointer;
-          transition: opacity ${DUR} ${EASE};
         }
 
         .shift-row--left .shift-row__trigger {
@@ -193,14 +193,61 @@ export function ShiftList() {
           letter-spacing: -0.035em;
           color: var(--ot-ink);
           white-space: nowrap;
-          transition:
-            font-weight ${WEIGHT_DUR} ${WEIGHT_EASE},
-            letter-spacing ${WEIGHT_DUR} ${WEIGHT_EASE},
-            color ${DUR} ${EASE};
+          transition: color ${DUR} ${EASE};
         }
-        .shift-row--active .shift-row__line {
+        .shift-row--active .shift-row__line,
+        .shift-row:hover .shift-row__line {
           font-weight: 700;
           letter-spacing: -0.042em;
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+          .shift-list:has(.shift-row:hover) .shift-row--active:not(:hover) .shift-row__index {
+            color: rgba(255, 106, 0, 0.22);
+          }
+          .shift-list:has(.shift-row:hover) .shift-row--active:not(:hover) .shift-row__line {
+            font-weight: 500;
+            letter-spacing: -0.035em;
+          }
+        }
+
+        .shift-row:hover .shift-row__index {
+          color: ${ORANGE};
+        }
+
+        @media (max-width: 639px) {
+          .shift-stage {
+            overflow-x: visible;
+            margin-inline: -0.25rem;
+          }
+
+          .shift-list {
+            min-width: 0;
+            width: 100%;
+          }
+
+          .shift-row--right .shift-row__trigger {
+            flex-direction: row;
+            justify-content: flex-start;
+            text-align: left;
+          }
+
+          .shift-row__index {
+            font-size: clamp(2rem, 12vw, 2.75rem);
+          }
+
+          .shift-row__line {
+            font-size: clamp(1.05rem, 4.6vw, 1.35rem);
+            line-height: 1.2;
+            white-space: normal;
+            text-wrap: balance;
+          }
+
+          .shift-row__trigger {
+            align-items: flex-start;
+            padding: 1.25rem 0;
+            gap: 0.75rem 1rem;
+          }
         }
       `}</style>
     </>

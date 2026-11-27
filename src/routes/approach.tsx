@@ -12,7 +12,7 @@ import { SITE } from "@/lib/site-config";
 
 const TITLE = `The Approach — ${SITE.name}`;
 const DESCRIPTION =
-  "An editorial portfolio of thought: substance and perception, diagnostic reasoning, the Presence Method, and how OffTempo conducts the Digital Presence Review.";
+  "How OffTempo thinks about substance and perception, diagnostic reasoning, and the five-stage framework behind the OffTempo Review.";
 
 export const Route = createFileRoute("/approach")({
   head: () => ({

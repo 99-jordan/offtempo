@@ -17,7 +17,7 @@ export type PresenceStage = {
   connects: PresenceStageId[];
 };
 
-/** Five-stage Presence Method — interconnected diagnostic framework for /approach */
+/** Five-stage diagnostic framework — used on /approach (chapter method). */
 export const PRESENCE_METHOD_STAGES: readonly PresenceStage[] = [
   {
     id: "position",

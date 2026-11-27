@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PerspectivesIndex } from "@/components/site/PerspectivesIndex";
 import { publishedPerspectives } from "@/data/perspectives";
 
-const TITLE = "Perspectives — OffTempo";
+const TITLE = "Insights — OffTempo";
 const DESCRIPTION =
   "Research-led insights across digital growth, sales systems, brand positioning and marketing — clustered for how founder-led businesses are found, understood and chosen.";
 

@@ -123,7 +123,8 @@ function Landing() {
                     discovery and conversion.
                   </p>
                   <p className="mt-2 max-w-lg text-sm leading-relaxed text-black/45">
-                    Momentum Index. Priority opportunities. Recommended transformation path.
+                    Includes a Momentum Index, priority opportunities and a recommended transformation
+                    path.
                   </p>
                 </div>
                 <p className="text-4xl font-semibold tracking-tight sm:text-5xl lg:text-right">
@@ -187,7 +188,7 @@ function Landing() {
                     href="/perspectives"
                     className="underline underline-offset-4 transition-colors hover:text-[var(--ot-blue-deep)]"
                   >
-                    Read our perspectives
+                    Explore insights
                   </a>
                 </p>
               </div>

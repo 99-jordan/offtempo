@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import type { PerspectiveArticle } from "@/data/perspectives";
 import { PerspectiveMarkdown } from "@/components/site/PerspectiveMarkdown";
-import { getPerspectiveCta } from "@/data/perspective-ctas";
+import { getPerspectiveCta, getPerspectiveCtaButtonLabel } from "@/data/perspective-ctas";
 import { getPerspectiveHero } from "@/data/perspective-heroes";
 import { PerspectiveHeroImage } from "@/components/site/PerspectiveHeroImage";
 import { formatPerspectiveLongDate } from "@/lib/perspective-dates";
@@ -24,7 +24,7 @@ export function PerspectiveArticleView({
   return (
     <article className={`perspective-article perspective-article--${article.layout}`}>
       <Link to="/perspectives" className="perspective-back">
-        ← Perspectives
+        ← Insights
       </Link>
       <PerspectiveHeroImage hero={hero} variant="article" priority className="perspective-article__hero" />
       <header className="perspective-header">
@@ -53,7 +53,7 @@ export function PerspectiveArticleView({
           <p className="perspective-cta__text">{cta.teaser}</p>
           {cta.enquiryOnly ? (
             <a href="/#start" className="perspective-cta__btn ot-pill-cta ot-pill-cta--electric">
-              {cta.buttonLabel}
+              {getPerspectiveCtaButtonLabel(cta)}
             </a>
           ) : (
             <Link
@@ -61,7 +61,7 @@ export function PerspectiveArticleView({
               params={{ slug: article.slug }}
               className="perspective-cta__btn ot-pill-cta ot-pill-cta--electric"
             >
-              {cta.buttonLabel}
+              {getPerspectiveCtaButtonLabel(cta)}
             </Link>
           )}
         </aside>
