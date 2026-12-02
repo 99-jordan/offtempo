@@ -1,3 +1,4 @@
+
 # Logs
 logs
 *.log
@@ -7,23 +8,37 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-node_modules
-dist
-dist-ssr
-.output
-.vinxi
-.tanstack/**
-.nitro
+# Dependencies and build files
+node_modules/
+dist/
+dist-ssr/
+.output/
+.vinxi/
+.tanstack/
+.nitro/
+.next/
+.cache/
+coverage/
 *.local
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
 
 # Wrangler / Cloudflare
 .wrangler/
 .dev.vars
+.dev.vars.*
+!.dev.vars.example
 
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
-.idea
+.idea/
+.cursor/
 .DS_Store
 *.suo
 *.ntvs*
