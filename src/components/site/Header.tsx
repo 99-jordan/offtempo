@@ -28,6 +28,11 @@ const LINKS = [
     match: (pathname: string) => pathname === "/angles",
   },
   {
+    label: "Sample Review",
+    to: "/sample-audit" as const,
+    match: (pathname: string) => pathname === "/sample-audit",
+  },
+  {
     label: "Insights",
     to: "/perspectives" as const,
     match: (pathname: string) =>
@@ -93,8 +98,8 @@ export function Header() {
           </div>
         </nav>
 
-        <a href={SITE.stripePaymentLink} className="site-header__cta">
-          Start a Review
+        <a href={SITE.bookingLink} className="site-header__cta">
+          Book a free call
           <ArrowRight className="h-3.5 w-3.5" aria-hidden />
         </a>
       </div>
