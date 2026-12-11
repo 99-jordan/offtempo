@@ -208,14 +208,19 @@ function Landing() {
               <div>
                 <SectionEyebrow tone="rosewood">Enquire</SectionEyebrow>
                 <h2 className="mt-4 text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
-                  Request an {SITE.reviewOffer}.
+                  Tell us what you’re starting.
                 </h2>
                 <p className="mt-8 text-xl font-semibold leading-snug tracking-tight sm:text-2xl">
-                  Tell us the business.
+                  We’ll find the opportunity
                   <br />
-                  We show you what to fix first.
+                  and tell you what to build first.
                 </p>
-                <p className="mt-10 text-sm text-black/45">
+                <p className="mt-10 max-w-md text-base leading-relaxed text-black/60">
+                  I'm {SITE.founder.split(" ")[0]}. I've built brands, products and marketplaces from
+                  nothing, including my own. I work with a few founders at a time, from Islington,
+                  London.
+                </p>
+                <p className="mt-6 text-sm text-black/45">
                   <a
                     href="/perspectives"
                     className="underline underline-offset-4 transition-colors hover:text-[var(--ot-blue-deep)]"

@@ -13,8 +13,9 @@ export const SITE = {
   linkedIn: "", // e.g. "https://www.linkedin.com/in/..."
   callOffer: "Free 30-minute call",
   price: "£495",
-  category: "Business Growth Studio",
-  tagline: "Find what’s slowing the business down. Build what moves it forward.",
+  category: "Creative Commercial Studio",
+  tagline: "We find the opportunity you can’t see from inside. Then we build it.",
+  audience: "For founders at the start of something: a new startup, a new chapter, a new market.",
   method: "The OffTempo Approach",
   methodShorthand:
     "Diagnose where momentum is lost, focus on what matters, build what moves the business forward, connect systems and teams, improve from evidence.",
