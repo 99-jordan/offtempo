@@ -15,6 +15,7 @@ import "@fontsource/instrument-sans/600.css";
 import "@fontsource/instrument-sans/700.css";
 import appCss from "../styles.css?url";
 import { SITE } from "@/lib/site-config";
+import { absoluteUrl } from "@/lib/canonical-url";
 import { SmoothScroll } from "@/components/site/SmoothScroll";
 
 function NotFoundComponent() {
@@ -86,6 +87,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { name: "author", content: SITE.founder },
       { property: "og:site_name", content: SITE.name },
+      { property: "og:image", content: absoluteUrl("/og-image.png") },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { name: "twitter:image", content: absoluteUrl("/og-image.png") },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
