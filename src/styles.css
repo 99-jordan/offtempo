@@ -421,14 +421,35 @@
 .home-hero__visual-kicker {
   position: absolute;
   left: clamp(0.85rem, 1.8vw, 1.15rem);
+  right: clamp(0.85rem, 1.8vw, 1.15rem);
   bottom: clamp(0.85rem, 1.8vw, 1.15rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
   margin: 0;
-  font-size: 0.875rem;
+  color: rgba(248, 245, 239, 0.96);
+  text-decoration: none;
+  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.45);
+}
+
+.home-hero__visual-kicker-label {
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: rgba(248, 245, 239, 0.94);
-  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.45);
+  opacity: 0.8;
+}
+
+.home-hero__visual-kicker-proof {
+  font-size: clamp(0.95rem, 1.4vw, 1.15rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+.home-hero__visual-kicker:hover .home-hero__visual-kicker-proof {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .home-hero__brand {
@@ -438,6 +459,9 @@
 @media (min-width: 1024px) {
   .home-hero__brand {
     margin-left: -1.35rem;
+  }
+  .home-hero__category {
+    margin-left: 1.95rem;
   }
 }
 
@@ -462,7 +486,8 @@
 }
 
 .home-hero__category {
-  margin: 0.35rem 0 0;
+  /* undo the wordmark's optical offset so the label lines up with the headline */
+  margin: 0.35rem 0 0 0.85rem;
   font-size: 0.875rem;
   font-weight: 600;
   letter-spacing: 0.17em;

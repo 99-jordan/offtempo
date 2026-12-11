@@ -23,15 +23,17 @@ const HERO_PATH = [
   },
 ] as const;
 
-function HeroHeadline({ tagline }: { tagline: string }) {
-  const split = tagline.indexOf(". ");
-  const line1 = split === -1 ? tagline : tagline.slice(0, split + 1);
-  const line2 = split === -1 ? null : tagline.slice(split + 2);
+/** Display line breaks for the hero headline (SITE.tagline stays the plain sentence for meta). */
+const HERO_LINES = ["We find the opportunity", "you can’t see from inside.", "Then we build it."] as const;
 
+function HeroHeadline() {
   return (
-    <h1 className="home-hero__title">
-      <span className="home-hero__title-line">{line1}</span>
-      {line2 ? <span className="home-hero__title-line">{line2}</span> : null}
+    <h1 className="home-hero__title" aria-label={SITE.tagline}>
+      {HERO_LINES.map((line) => (
+        <span key={line} className="home-hero__title-line" aria-hidden>
+          {line}
+        </span>
+      ))}
     </h1>
   );
 }
@@ -55,7 +57,7 @@ export function HomeHero() {
             <p className="home-hero__category">{SITE.category}</p>
           </div>
 
-          <HeroHeadline tagline={SITE.tagline} />
+          <HeroHeadline />
 
           <p className="home-hero__lede">{HERO_LEDE}</p>
 
@@ -64,8 +66,8 @@ export function HomeHero() {
               Book a free call
               <ArrowRight className="h-4 w-4" aria-hidden />
             </a>
-            <Link to="/approach" className="home-hero__cta home-hero__cta--ghost">
-              How we work
+            <Link to="/" hash="transformations" className="home-hero__cta home-hero__cta--ghost">
+              See the work
             </Link>
           </div>
 
@@ -88,7 +90,12 @@ function HeroVisual() {
           height={576}
           decoding="async"
         />
-        <p className="home-hero__visual-kicker">Find / Connect / Build</p>
+        <Link to="/" hash="transformations" className="home-hero__visual-kicker">
+          <span className="home-hero__visual-kicker-label">Latest work</span>
+          <span className="home-hero__visual-kicker-proof">
+            Salt Atlas: 45 partners, six figures in booking enquiries
+          </span>
+        </Link>
       </div>
     </div>
   );
