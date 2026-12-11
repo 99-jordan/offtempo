@@ -28,11 +28,6 @@ const LINKS = [
     match: (pathname: string) => pathname === "/angles",
   },
   {
-    label: "Sample Review",
-    to: "/sample-audit" as const,
-    match: (pathname: string) => pathname === "/sample-audit",
-  },
-  {
     label: "Insights",
     to: "/perspectives" as const,
     match: (pathname: string) =>
