@@ -107,7 +107,7 @@ export const TRANSFORMATIONS: readonly TransformationCase[] = [
     logo: "/client-logos/pmc.png",
     fromClause: "From one presence serving mixed audiences",
     toClause: "to two clearly differentiated service brands inside one coherent business.",
-    body: "I led brand discovery across PMC Executive and PMC Collective, creating two market-facing platforms around distinct propositions while keeping a connected identity. Positioning, interaction and first impressions were rebuilt rather than simply reskinned.",
+    body: "For Property Management Collective, I led brand discovery across PMC Executive and PMC Collective, creating two market-facing platforms around distinct propositions while keeping a connected identity. Positioning, interaction and first impressions were rebuilt rather than simply reskinned.",
     evidence: [
       {
         status: "2 EXPERIENCES",
