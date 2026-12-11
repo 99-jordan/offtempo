@@ -42,7 +42,7 @@ export const TRANSFORMATIONS: readonly TransformationCase[] = [
     category: "Marketplace / Travel / Partnerships",
     logo: "/client-logos/salt-atlas.png",
     fromClause: "From a surf travel marketplace with no partners",
-    toClause: "to 45 live partners and £110k of booking interest in five weeks.",
+    toClause: "to 45 live partners and its first commission in five weeks.",
     body: "I built Salt Atlas's partner network from zero, choosing sustainable surf operators internationally, and the sales system behind it: timed follow-ups, media permissions and a two-sided commission model. I led the marketing across the site, ads, Meta campaigns and social, and built the full front and back end. The first commission has been earned.",
     evidence: [
       {
@@ -50,8 +50,8 @@ export const TRANSFORMATIONS: readonly TransformationCase[] = [
         detail: "International, sustainable partners signed in five weeks.",
       },
       {
-        status: "£110K INTEREST",
-        detail: "Booking interest in the last two weeks, including a £21k charter offer.",
+        status: "SALES SYSTEM",
+        detail: "Partner pipeline, follow-ups and commission model built from scratch.",
       },
       {
         status: "FIRST COMMISSION",
@@ -60,8 +60,8 @@ export const TRANSFORMATIONS: readonly TransformationCase[] = [
     ],
     stats: [
       { value: "45", label: "Live partners signed, starting from zero" },
-      { value: "£110k", label: "Booking interest in the last two weeks" },
-      { value: "~£16k", label: "Potential commission from that interest" },
+      { value: "Full stack", label: "Site front and back end designed and built" },
+      { value: "Led", label: "Marketing across the site, ads, Meta and social" },
       { value: "5 weeks", label: "From first partner to first commission" },
     ],
   },
