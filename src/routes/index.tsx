@@ -13,7 +13,7 @@ import { SITE } from "@/lib/site-config";
 import { RESULTS } from "@/data/results";
 
 const TITLE = `${SITE.name} — ${SITE.category}`;
-const DESCRIPTION = `${SITE.tagline} ${SITE.reviewOffer} from ${SITE.price}.`;
+const DESCRIPTION = `${SITE.tagline} ${SITE.audience} Start with a free call.`;
 
 export const Route = createFileRoute("/")({
   head: () => ({

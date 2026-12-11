@@ -1,6 +1,6 @@
 # OffTempo
 
-Marketing site for **OffTempo** — a Business Growth Studio helping founder-led businesses close the gap between what they are and what the market perceives online.
+Marketing site for **OffTempo** — a creative commercial studio that finds the opportunity founders can't see from inside, then builds it.
 
 - **Stack:** TanStack Start, React 19, Tailwind CSS 4, Vite, Nitro (Cloudflare)
 - **Dev:** `npm install` then `npm run dev` (default port **8080**)
