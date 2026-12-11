@@ -3,36 +3,37 @@ import { ArrowRight, Layers, Search, TrendingUp } from "lucide-react";
 import { SITE } from "@/lib/site-config";
 import { OT } from "@/lib/offtempo-palette";
 
-const HERO_LEDE =
-  "We work with founder-led businesses to find what’s getting in the way — then build the strategy, systems and execution that move things forward.";
+const HERO_LEDE = SITE.audience;
 
 const HERO_PATH = [
   {
-    title: "Diagnose",
-    body: "Find what's holding growth back.",
+    title: "Find",
+    body: "The revenue nobody else spotted.",
     Icon: Search,
   },
   {
-    title: "Focus",
-    body: "Decide what matters and what to fix first.",
+    title: "Connect",
+    body: "The ideas, partners and people even the founder missed.",
     Icon: Layers,
   },
   {
     title: "Build",
-    body: "Turn the plan into systems and measurable progress.",
+    body: "The offer, the site, the sales system and the launch.",
     Icon: TrendingUp,
   },
 ] as const;
 
-function HeroHeadline({ tagline }: { tagline: string }) {
-  const split = tagline.indexOf(". ");
-  const line1 = split === -1 ? tagline : tagline.slice(0, split + 1);
-  const line2 = split === -1 ? null : tagline.slice(split + 2);
+/** Display line breaks for the hero headline (SITE.tagline stays the plain sentence for meta). */
+const HERO_LINES = ["We find the opportunity", "you can’t see from inside.", "Then we build it."] as const;
 
+function HeroHeadline() {
   return (
-    <h1 className="home-hero__title">
-      <span className="home-hero__title-line">{line1}</span>
-      {line2 ? <span className="home-hero__title-line">{line2}</span> : null}
+    <h1 className="home-hero__title" aria-label={SITE.tagline}>
+      {HERO_LINES.map((line) => (
+        <span key={line} className="home-hero__title-line" aria-hidden>
+          {line}
+        </span>
+      ))}
     </h1>
   );
 }
@@ -56,17 +57,17 @@ export function HomeHero() {
             <p className="home-hero__category">{SITE.category}</p>
           </div>
 
-          <HeroHeadline tagline={SITE.tagline} />
+          <HeroHeadline />
 
           <p className="home-hero__lede">{HERO_LEDE}</p>
 
           <div className="home-hero__ctas">
-            <a href={SITE.stripePaymentLink} className="home-hero__cta home-hero__cta--primary">
-              Start with an {SITE.reviewOffer}
+            <a href={SITE.bookingLink} className="home-hero__cta home-hero__cta--primary">
+              Book a free call
               <ArrowRight className="h-4 w-4" aria-hidden />
             </a>
-            <Link to="/approach" className="home-hero__cta home-hero__cta--ghost">
-              How we work
+            <Link to="/" hash="transformations" className="home-hero__cta home-hero__cta--ghost">
+              See the work
             </Link>
           </div>
 
@@ -89,7 +90,12 @@ function HeroVisual() {
           height={576}
           decoding="async"
         />
-        <p className="home-hero__visual-kicker">Diagnose / Focus / Build</p>
+        <Link to="/" hash="transformations" className="home-hero__visual-kicker">
+          <span className="home-hero__visual-kicker-label">Latest work</span>
+          <span className="home-hero__visual-kicker-proof">
+            Salt Atlas: 45 partners, six figures in booking enquiries
+          </span>
+        </Link>
       </div>
     </div>
   );
