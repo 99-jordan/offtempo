@@ -43,11 +43,11 @@ export const TRANSFORMATIONS: readonly TransformationCase[] = [
     logo: "/client-logos/salt-atlas.png",
     fromClause: "From a surf travel marketplace with no partners",
     toClause: "to 45 live partners and six figures in booking enquiries in five weeks.",
-    body: "I found where Salt Atlas could make money, then built everything behind it: the partner network, the sales system, the marketing and the platform itself. In five weeks it went from zero partners to 45, with six figures in booking enquiries and its first commission.",
+    body: "As a founding member, I found where Salt Atlas could make money, then built everything behind it: the partner network, the sales system, the marketing and the platform itself. In five weeks it reached 45 partners, six figures in booking enquiries and its first commission.",
     evidence: [
       {
-        status: "0 → 45 PARTNERS",
-        detail: "International, sustainable partners signed in five weeks.",
+        status: "PIONEERED END TO END",
+        detail: "Saw the bottlenecks coming, fixed them before they slowed growth, and kept opening new opportunities.",
       },
       {
         status: "6 FIGURES",
