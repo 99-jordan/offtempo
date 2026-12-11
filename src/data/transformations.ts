@@ -42,8 +42,8 @@ export const TRANSFORMATIONS: readonly TransformationCase[] = [
     category: "Marketplace / Travel / Partnerships",
     logo: "/client-logos/salt-atlas.png",
     fromClause: "From a surf travel marketplace with no partners",
-    toClause: "to 45 live partners and six figures of booking interest in five weeks.",
-    body: "I found where Salt Atlas could make money, then built the systems behind it: a partner network from zero, with sustainable surf operators internationally, and the sales engine to run it, from timed follow-ups and media permissions to a two-sided commission model. I led the marketing across the site, ads, Meta campaigns and social, and built the full front and back end. The platform has generated six figures of booking interest and its first commission.",
+    toClause: "to 45 live partners and six figures in booking enquiries in five weeks.",
+    body: "I found where Salt Atlas could make money, then built everything behind it: the partner network, the sales system, the marketing and the platform itself. In five weeks it went from zero partners to 45, with six figures in booking enquiries and its first commission.",
     evidence: [
       {
         status: "0 → 45 PARTNERS",
@@ -51,7 +51,7 @@ export const TRANSFORMATIONS: readonly TransformationCase[] = [
       },
       {
         status: "6 FIGURES",
-        detail: "Booking interest generated through the platform.",
+        detail: "Booking enquiries generated through the platform.",
       },
       {
         status: "SALES SYSTEM",
@@ -64,7 +64,7 @@ export const TRANSFORMATIONS: readonly TransformationCase[] = [
     ],
     stats: [
       { value: "45", label: "Live partners signed, starting from zero" },
-      { value: "6 figures", label: "Booking interest generated through the platform" },
+      { value: "6 figures", label: "Booking enquiries generated through the platform" },
       { value: "Full stack", label: "Platform front and back end, plus the marketing behind it" },
       { value: "5 weeks", label: "From first partner to first commission" },
     ],
