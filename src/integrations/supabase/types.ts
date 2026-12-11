@@ -14,51 +14,51 @@ export type Database = {
   }
   public: {
     Tables: {
-      visibility_leads: {
+      enquiries: {
         Row: {
-          clinic_name: string
+          business_name: string | null
           consent: boolean
           created_at: string
           email: string
           full_name: string
           id: string
-          improvement_goal: string
-          location: string
+          location: string | null
+          message: string
           phone: string | null
-          priority_treatment_one: string
-          priority_treatment_two: string | null
+          primary_focus: string | null
+          secondary_focus: string | null
           source_page: string
-          website: string
+          website: string | null
         }
         Insert: {
-          clinic_name: string
+          business_name?: string | null
           consent?: boolean
           created_at?: string
           email: string
           full_name: string
           id?: string
-          improvement_goal: string
-          location: string
+          location?: string | null
+          message: string
           phone?: string | null
-          priority_treatment_one: string
-          priority_treatment_two?: string | null
+          primary_focus?: string | null
+          secondary_focus?: string | null
           source_page?: string
-          website: string
+          website?: string | null
         }
         Update: {
-          clinic_name?: string
+          business_name?: string | null
           consent?: boolean
           created_at?: string
           email?: string
           full_name?: string
           id?: string
-          improvement_goal?: string
-          location?: string
+          location?: string | null
+          message?: string
           phone?: string | null
-          priority_treatment_one?: string
-          priority_treatment_two?: string | null
+          primary_focus?: string | null
+          secondary_focus?: string | null
           source_page?: string
-          website?: string
+          website?: string | null
         }
         Relationships: []
       }
