@@ -4,19 +4,28 @@ import type { ResultItem } from "@/components/site/ResultsList";
 /** Homepage “What we change” — links to /angles */
 export const RESULTS: readonly ResultItem[] = [
   {
-    title: "A new startup",
+    title: "Make the business easier to understand",
     tagline:
-      "You have a product but no route to market yet. Proof: Salt Atlas, Solma, Ringa Ring.",
+      "Clarify the offer, positioning and brand so customers quickly understand what you do, who it's for and why they should choose you.",
+    pillar: "understand",
   },
   {
-    title: "A new chapter",
+    title: "Build consistent demand",
     tagline:
-      "The brand has traction, but the next version of it isn't clear. Proof: Salt Atlas, PMC, Juepitah, Trouser Project.",
+      "Create a marketing system that brings the right people in through content, outreach, search, partnerships and campaigns.",
+    pillar: "demand",
   },
   {
-    title: "A new marketplace or partner network",
+    title: "Turn interest into revenue",
     tagline:
-      "You need partners, supply and first sales, starting from zero. Proof: Salt Atlas, 0 to 45 partners in five weeks.",
+      "Build the sales journey behind the marketing — capture, qualification, CRM, follow-up, pipeline and ownership.",
+    pillar: "revenue",
+  },
+  {
+    title: "Build for how customers discover businesses now",
+    tagline:
+      "Improve website, search and structure so the business is understood by people, Google and AI-powered discovery.",
+    pillar: "discovery",
   },
 ] as const satisfies readonly ResultItem[];
 
