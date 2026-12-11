@@ -36,6 +36,36 @@ export type TransformationCase = {
  */
 export const TRANSFORMATIONS: readonly TransformationCase[] = [
   {
+    id: "salt-atlas",
+    name: "Salt Atlas",
+    initials: "SX",
+    category: "Marketplace / Travel / Partnerships",
+    logo: "/client-logos/salt-atlas.png",
+    fromClause: "From a surf travel marketplace with no partners",
+    toClause: "to 45 live partners and £110k of booking interest in five weeks.",
+    body: "I built Salt Atlas's partner network from zero, choosing sustainable surf operators internationally, and the sales system behind it: timed follow-ups, media permissions and a two-sided commission model. I led the marketing across the site, ads, Meta campaigns and social, and built the full front and back end. The first commission has been earned.",
+    evidence: [
+      {
+        status: "0 → 45 PARTNERS",
+        detail: "International, sustainable partners signed in five weeks.",
+      },
+      {
+        status: "£110K INTEREST",
+        detail: "Booking interest in the last two weeks, including a £21k charter offer.",
+      },
+      {
+        status: "FIRST COMMISSION",
+        detail: "The model works: the first commission has been earned.",
+      },
+    ],
+    stats: [
+      { value: "45", label: "Live partners signed, starting from zero" },
+      { value: "£110k", label: "Booking interest in the last two weeks" },
+      { value: "~£16k", label: "Potential commission from that interest" },
+      { value: "5 weeks", label: "From first partner to first commission" },
+    ],
+  },
+  {
     id: "ringa-ring",
     name: "Ringa Ring",
     initials: "RR",
@@ -168,36 +198,6 @@ export const TRANSFORMATIONS: readonly TransformationCase[] = [
         value: "Established",
         label: "Product positioning, identity and digital launch presence",
       },
-    ],
-  },
-  {
-    id: "salt-atlas",
-    name: "Salt Atlas",
-    initials: "SX",
-    category: "SEO / Travel / Growth",
-    logo: "/client-logos/salt-atlas.png",
-    fromClause: "From an emerging surf-expedition company",
-    toClause: "to a more discoverable, credible and partner-ready digital brand.",
-    body: "I focused on how Salt Atlas is found and understood — SEO strategy, AI SEO, search architecture, redirects and the wider digital presence. That foundation also supported partnership outreach and more credible collaboration conversations.",
-    evidence: [
-      {
-        status: "SEARCH ARCHITECTURE",
-        detail: "SEO shaped around journeys that matter commercially.",
-      },
-      {
-        status: "AI DISCOVERABILITY",
-        detail: "Structure designed for search and AI-led discovery.",
-      },
-      {
-        status: "PARTNERSHIPS",
-        detail: "Digital credibility extended into outreach work.",
-      },
-    ],
-    stats: [
-      { value: "50+", label: "Partnerships secured internationally" },
-      { value: "1", label: "Website developed with SEO foundations" },
-      { value: "Rebuilt", label: "Sales, outreach and partnership systems" },
-      { value: "Refocused", label: "Marketing strategy and digital positioning" },
     ],
   },
   {
