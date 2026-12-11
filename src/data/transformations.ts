@@ -42,12 +42,16 @@ export const TRANSFORMATIONS: readonly TransformationCase[] = [
     category: "Marketplace / Travel / Partnerships",
     logo: "/client-logos/salt-atlas.png",
     fromClause: "From a surf travel marketplace with no partners",
-    toClause: "to 45 live partners and its first commission in five weeks.",
-    body: "I built Salt Atlas's partner network from zero, choosing sustainable surf operators internationally, and the sales system behind it: timed follow-ups, media permissions and a two-sided commission model. I led the marketing across the site, ads, Meta campaigns and social, and built the full front and back end. The first commission has been earned.",
+    toClause: "to 45 live partners and six figures of booking interest in five weeks.",
+    body: "I found where Salt Atlas could make money, then built the systems behind it: a partner network from zero, with sustainable surf operators internationally, and the sales engine to run it, from timed follow-ups and media permissions to a two-sided commission model. I led the marketing across the site, ads, Meta campaigns and social, and built the full front and back end. The platform has generated six figures of booking interest and its first commission.",
     evidence: [
       {
         status: "0 → 45 PARTNERS",
         detail: "International, sustainable partners signed in five weeks.",
+      },
+      {
+        status: "6 FIGURES",
+        detail: "Booking interest generated through the platform.",
       },
       {
         status: "SALES SYSTEM",
@@ -60,8 +64,8 @@ export const TRANSFORMATIONS: readonly TransformationCase[] = [
     ],
     stats: [
       { value: "45", label: "Live partners signed, starting from zero" },
-      { value: "Full stack", label: "Site front and back end designed and built" },
-      { value: "Led", label: "Marketing across the site, ads, Meta and social" },
+      { value: "6 figures", label: "Booking interest generated through the platform" },
+      { value: "Full stack", label: "Platform front and back end, plus the marketing behind it" },
       { value: "5 weeks", label: "From first partner to first commission" },
     ],
   },
