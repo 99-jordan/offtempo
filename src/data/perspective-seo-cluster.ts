@@ -396,6 +396,58 @@ export const SEO_CLUSTER_ARTICLES: PerspectiveArticle[] = [
     ],
   }),
   entry(25, "25", {
+    slug: "map-search-intent-service-pages",
+    category: "Digital Growth & AI Search",
+    status: "published",
+    indexVariant: "offset",
+    layout: "ledger",
+    publishedAt: "2026-11-17",
+    readMinutes: 10,
+    title: "How to Map Search Intent to Your Service Pages",
+    standfirst:
+      "The most useful SEO question is not \u201cHow many keywords can we rank for?\u201d It's \u201cWhich page would actually help this person make their next decision?\u201d",
+    dek:
+      "Which searches need a service page, which need an article, and how to avoid overlapping content. A practical search-intent map for service businesses.",
+    sources: [
+      {
+        title: "Google Search Central — SEO Starter Guide",
+        url: "https://developers.google.com/search/docs/fundamentals/seo-starter-guide",
+      },
+      {
+        title: "Google Search Central — Creating helpful, reliable, people-first content",
+        url: "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
+      },
+      {
+        title: "Google Search Central — Link best practices",
+        url: "https://developers.google.com/search/docs/crawling-indexing/links-crawlable",
+      },
+      {
+        title: "Google Search Central — Influencing title links",
+        url: "https://developers.google.com/search/docs/appearance/title-link",
+      },
+      {
+        title: "Google Search Central — What is URL canonicalization",
+        url: "https://developers.google.com/search/docs/crawling-indexing/canonicalization",
+      },
+      {
+        title: "Google Search Central — Spam policies",
+        url: "https://developers.google.com/search/docs/essentials/spam-policies",
+      },
+      {
+        title: "Google Search Console Help — Performance report filtering and comparison",
+        url: "https://support.google.com/webmasters/answer/17011165?hl=en",
+      },
+      {
+        title: "Ahrefs — Keyword diversification: cannibalization's good twin (February 2024)",
+        url: "https://ahrefs.com/blog/multiple-rankings-study/",
+      },
+      {
+        title: "Google Search Central — AI features and your website",
+        url: "https://developers.google.com/search/docs/appearance/ai-features",
+      },
+    ],
+  }),
+  entry(26, "26", {
     slug: "why-ranking-first-on-google-doesnt-guarantee-ai-visibility",
     category: "Digital Growth & AI Search",
     status: "forthcoming",
@@ -407,7 +459,7 @@ export const SEO_CLUSTER_ARTICLES: PerspectiveArticle[] = [
     dek: "Rankings and citations are not the same signal in an AI-mediated search landscape.",
     sources: [],
   }),
-  entry(26, "26", {
+  entry(27, "27", {
     slug: "how-to-build-a-sales-pipeline-for-a-service-business",
     category: "Sales & Pipeline",
     status: "forthcoming",
@@ -419,7 +471,7 @@ export const SEO_CLUSTER_ARTICLES: PerspectiveArticle[] = [
     dek: "Stages, qualification and follow-up for businesses that sell expertise and delivery, not SKUs.",
     sources: [],
   }),
-  entry(27, "27", {
+  entry(28, "28", {
     slug: "more-leads-wont-fix-a-broken-sales-process",
     category: "Sales & Pipeline",
     status: "forthcoming",
@@ -431,7 +483,7 @@ export const SEO_CLUSTER_ARTICLES: PerspectiveArticle[] = [
     dek: "When lead volume rises but revenue doesn't, the bottleneck is usually process — not traffic.",
     sources: [],
   }),
-  entry(28, "28", {
+  entry(29, "29", {
     slug: "how-fast-should-you-follow-up-with-a-new-lead",
     category: "Sales & Pipeline",
     status: "forthcoming",
@@ -443,7 +495,7 @@ export const SEO_CLUSTER_ARTICLES: PerspectiveArticle[] = [
     dek: "Response time, intent decay and what modern automation should — and shouldn't — own.",
     sources: [],
   }),
-  entry(29, "29", {
+  entry(30, "30", {
     slug: "why-your-sales-pipeline-keeps-leaking-leads",
     category: "Sales & Pipeline",
     status: "forthcoming",
@@ -455,7 +507,7 @@ export const SEO_CLUSTER_ARTICLES: PerspectiveArticle[] = [
     dek: "Where opportunities disappear between enquiry and decision — and how to see it in the data.",
     sources: [],
   }),
-  entry(30, "30", {
+  entry(31, "31", {
     slug: "crm-automation-what-should-actually-be-automated",
     category: "Sales & Pipeline",
     status: "forthcoming",
@@ -467,7 +519,7 @@ export const SEO_CLUSTER_ARTICLES: PerspectiveArticle[] = [
     dek: "Automate clarity first. Rules worth encoding in a small-business CRM.",
     sources: [],
   }),
-  entry(31, "31", {
+  entry(32, "32", {
     slug: "brand-positioning-vs-messaging-vs-offer",
     category: "Brand & Positioning",
     status: "forthcoming",
@@ -479,7 +531,7 @@ export const SEO_CLUSTER_ARTICLES: PerspectiveArticle[] = [
     dek: "Three layers buyers confuse — and how to diagnose which one is blocking growth.",
     sources: [],
   }),
-  entry(32, "32", {
+  entry(33, "33", {
     slug: "why-being-better-isnt-enough-if-nobody-remembers-you",
     category: "Brand & Positioning",
     status: "forthcoming",
@@ -491,7 +543,7 @@ export const SEO_CLUSTER_ARTICLES: PerspectiveArticle[] = [
     dek: "Mental availability, category entry points and B2B brand building that shows up before the RFP.",
     sources: [],
   }),
-  entry(33, "33", {
+  entry(34, "34", {
     slug: "the-buyer-journey-starts-before-someone-visits-your-website",
     category: "Brand & Positioning",
     status: "forthcoming",
@@ -503,7 +555,7 @@ export const SEO_CLUSTER_ARTICLES: PerspectiveArticle[] = [
     dek: "How buyers stay current on categories — and why always-on education beats campaign bursts.",
     sources: [],
   }),
-  entry(34, "34", {
+  entry(35, "35", {
     slug: "how-b2b-brands-become-easy-to-remember-and-easy-to-buy",
     category: "Brand & Positioning",
     status: "forthcoming",
@@ -515,7 +567,7 @@ export const SEO_CLUSTER_ARTICLES: PerspectiveArticle[] = [
     dek: "Category Entry Point strategy in practical terms for founder-led businesses.",
     sources: [],
   }),
-  entry(35, "35", {
+  entry(36, "36", {
     slug: "why-service-businesses-have-a-harder-job-winning-new-buyers",
     category: "Brand & Positioning",
     status: "forthcoming",
@@ -527,7 +579,7 @@ export const SEO_CLUSTER_ARTICLES: PerspectiveArticle[] = [
     dek: "Intangibility, trust and the shortlist dynamics that favour visible specialists.",
     sources: [],
   }),
-  entry(36, "36", {
+  entry(37, "37", {
     slug: "marketing-should-be-a-system-not-a-content-calendar",
     category: "Marketing Engine",
     status: "forthcoming",
@@ -539,7 +591,7 @@ export const SEO_CLUSTER_ARTICLES: PerspectiveArticle[] = [
     dek: "Pipelines, measurement and ownership — why marketing breaks when it depends on inspiration.",
     sources: [],
   }),
-  entry(37, "37", {
+  entry(38, "38", {
     slug: "your-marketing-problem-might-actually-be-a-systems-problem",
     category: "Marketing Engine",
     status: "forthcoming",
@@ -551,7 +603,7 @@ export const SEO_CLUSTER_ARTICLES: PerspectiveArticle[] = [
     dek: "When channels multiply but outcomes don't, look at handoffs — not hashtags.",
     sources: [],
   }),
-  entry(38, "38", {
+  entry(39, "39", {
     slug: "ai-is-making-it-easier-to-produce-more-bad-marketing",
     category: "Marketing Engine",
     status: "forthcoming",
@@ -563,7 +615,7 @@ export const SEO_CLUSTER_ARTICLES: PerspectiveArticle[] = [
     dek: "Volume without diagnosis creates noise. What high-performing teams do differently.",
     sources: [],
   }),
-  entry(39, "39", {
+  entry(40, "40", {
     slug: "how-to-build-a-content-pipeline-that-doesnt-depend-on-inspiration",
     category: "Marketing Engine",
     status: "forthcoming",
@@ -575,7 +627,7 @@ export const SEO_CLUSTER_ARTICLES: PerspectiveArticle[] = [
     dek: "Editorial rhythm, reusable frameworks and accountable production for small teams.",
     sources: [],
   }),
-  entry(40, "40", {
+  entry(41, "41", {
     slug: "the-best-marketing-strategy-might-be-fixing-the-customer-journey-first",
     category: "Marketing Engine",
     status: "forthcoming",
@@ -587,7 +639,7 @@ export const SEO_CLUSTER_ARTICLES: PerspectiveArticle[] = [
     dek: "McKinsey's multi-channel buyer reality — and why journey repair beats campaign novelty.",
     sources: [],
   }),
-  entry(41, "41", {
+  entry(42, "42", {
     slug: "why-marketing-and-sales-should-share-one-customer-journey",
     category: "Marketing Engine",
     status: "forthcoming",
@@ -599,7 +651,7 @@ export const SEO_CLUSTER_ARTICLES: PerspectiveArticle[] = [
     dek: "Alignment is not a slide deck. It's one map of how buyers actually move.",
     sources: [],
   }),
-  entry(42, "42", {
+  entry(43, "43", {
     slug: "how-to-optimise-your-website-for-ai-search",
     category: "Digital Growth & AI Search",
     status: "forthcoming",
@@ -611,7 +663,7 @@ export const SEO_CLUSTER_ARTICLES: PerspectiveArticle[] = [
     dek: "Practical steps for AI search optimisation — grounded in Google's guidance and buyer behaviour research.",
     sources: [],
   }),
-  entry(43, "43", {
+  entry(44, "44", {
     slug: "ai-overviews-are-changing-search-what-should-businesses-do",
     category: "Digital Growth & AI Search",
     status: "forthcoming",
@@ -623,7 +675,7 @@ export const SEO_CLUSTER_ARTICLES: PerspectiveArticle[] = [
     dek: "What Pew, Semrush and Google suggest about adapting when AI summaries appear in search results.",
     sources: [],
   }),
-  entry(44, "44", {
+  entry(45, "45", {
     slug: "how-to-get-your-business-cited-by-chatgpt-and-ai-search",
     category: "Digital Growth & AI Search",
     status: "forthcoming",
@@ -635,7 +687,7 @@ export const SEO_CLUSTER_ARTICLES: PerspectiveArticle[] = [
     dek: "How to become a source worth citing — without speculative GEO tricks.",
     sources: [],
   }),
-  entry(45, "45", {
+  entry(46, "46", {
     slug: "does-schema-help-ai-search-what-the-evidence-says",
     category: "Digital Growth & AI Search",
     status: "forthcoming",

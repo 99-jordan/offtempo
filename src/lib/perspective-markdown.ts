@@ -22,6 +22,7 @@ import websiteAccessibility from "@/content/perspectives/website-accessibility-f
 import retentionVsAcquisition from "@/content/perspectives/customer-retention-vs-acquisition-service-businesses.md?raw";
 import b2bEmailMarketing from "@/content/perspectives/b2b-email-marketing-what-works.md?raw";
 import leadResponseTime from "@/content/perspectives/lead-response-time-research.md?raw";
+import searchIntentServicePages from "@/content/perspectives/map-search-intent-service-pages.md?raw";
 
 import { resolvePerspectiveSlug } from "@/data/perspective-slugs";
 
@@ -50,6 +51,7 @@ const MARKDOWN: Record<string, string> = {
   "customer-retention-vs-acquisition-service-businesses": retentionVsAcquisition,
   "b2b-email-marketing-what-works": b2bEmailMarketing,
   "lead-response-time-research": leadResponseTime,
+  "map-search-intent-service-pages": searchIntentServicePages,
 };
 
 export function getPerspectiveMarkdown(slug: string): string | undefined {

@@ -1,24 +1,3 @@
-**Status:** RESEARCHED EDITORIAL DRAFT — external source pages verified; editorial sign-off and internal link verification pending  
-**Written / source-checked:** 16 November 2026  
-**Article number:** 12 of 36  
-**Editorial pillar:** Modern Marketing Engine  
-**Article title:** B2B Email Marketing: What Still Works and What Doesn't  
-**SEO title:** B2B Email Marketing: What Still Works in 2026  
-**Meta description:** A practical look at B2B email marketing in 2026: relevance, UK consent rules, deliverability, segmentation and the metrics worth trusting.  
-**Suggested slug:** `/perspectives/b2b-email-marketing-what-works`  
-**Primary search intent / keyword:** What works in B2B email marketing? / `B2B email marketing`  
-**Secondary intents / keywords:** B2B email marketing strategy, UK B2B email marketing rules, email deliverability for businesses, B2B newsletter strategy, B2B email segmentation, email marketing metrics  
-**Audience:** UK founder-led businesses, consultancies, agencies and established professional-services firms  
-**Related Perspectives:** *The Hidden Cost of Inconsistent Marketing* (Article 8, drafted); *Which Marketing Channel Actually Works? Your Dashboard Can't Answer That Alone* (Article 5, drafted); *What Actually Generates Customer Referrals?* (Article 19, **planned**)  
-**Relevant OffTempo offering:** Modern Marketing Engine (internal destination URL **not yet verified; do not invent link**)  
-**Structured data suggestion:** `Article` and `BreadcrumbList` only if actual page/template details support them; no FAQ schema without visible FAQs that qualify for the relevant search feature.
-
----
-
-# B2B Email Marketing: What Still Works and What Doesn't
-
-*Email is useful when it earns a place in someone's working day. A bigger list, a clever subject line and a weekly send are not substitutes for that.*
-
 A consultancy sends the same newsletter to three people.
 
 One is considering hiring the firm. One commissioned a project last year. The third downloaded some slides and has not thought about the firm since.
