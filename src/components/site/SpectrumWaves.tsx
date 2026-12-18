@@ -1,7 +1,7 @@
 import { SPECTRUM, statusOf, strength } from "@/data/spectrum";
 
 /**
- * "Who can hear you": one wave per colour. Red waves are long and slow (closest
+ * "Who can see you": one wave per colour. Red waves are long and slow (closest
  * to you); violet waves are short and full of energy (the biggest opportunity).
  * Wave height is how strongly the business comes through in the sample.
  */

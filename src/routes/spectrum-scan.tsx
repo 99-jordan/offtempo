@@ -7,7 +7,7 @@ import { Prism } from "@/components/site/Prism";
 import { SpectrumWaves } from "@/components/site/SpectrumWaves";
 import { ScanForm } from "@/components/site/ScanForm";
 
-const TITLE = "Free Spectrum Scan: who can hear your business? — OffTempo";
+const TITLE = "Free Spectrum Scan: who can see your business? — OffTempo";
 const DESCRIPTION =
   "Shine your business through a prism and it splits into seven colours, from what happens inside to the biggest revenue you're not making yet. A free scan of which come through bright, faint or dark.";
 
@@ -54,7 +54,7 @@ function SpectrumScan() {
               <h1 className="mt-5 max-w-xl text-4xl font-semibold leading-[1.05] tracking-[-0.035em] text-[var(--ot-ink)] sm:text-[3.4rem]">
                 <span className="font-normal">Who can</span>
                 <br />
-                hear your business?
+                see your business?
               </h1>
               <p className="mt-6 max-w-lg text-base leading-relaxed text-black/60 sm:text-lg">
                 Shine your business through a prism and it splits into seven colours: from what
@@ -76,7 +76,7 @@ function SpectrumScan() {
           </div>
         </section>
 
-        {/* Who can hear you */}
+        {/* Who can see you */}
         <section className="border-t border-black/10">
           <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
             <div className="grid gap-6 lg:grid-cols-[1fr_1fr] lg:items-end lg:gap-16">
