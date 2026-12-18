@@ -54,7 +54,7 @@ const inputClass =
   "w-full border border-border bg-surface px-3 py-2.5 text-sm outline-none transition-colors focus:border-accent focus:ring-1 focus:ring-accent";
 
 const editorialInputClass =
-  "w-full border-0 border-b border-black/15 bg-transparent px-0 py-2.5 text-sm text-[var(--ot-ink)] outline-none transition-colors placeholder:text-black/30 focus:border-[#059669] focus:ring-0";
+  "w-full border-0 border-b border-black/15 bg-transparent px-0 py-2.5 text-sm text-[var(--ot-ink)] outline-none transition-colors placeholder:text-black/30 focus:border-[var(--ot-electric)] focus:ring-0";
 
 export function LeadForm({
   sourcePage = "/",
@@ -220,7 +220,7 @@ export function LeadForm({
         disabled={status === "sending"}
         className={
           isEditorial
-            ? "mt-8 w-full touch-manipulation border-b-2 border-[var(--ot-ink)] bg-transparent py-3 text-sm font-semibold text-[var(--ot-ink)] transition-colors hover:border-[var(--ot-blue-deep)] hover:text-[var(--ot-blue-deep)] disabled:opacity-60 sm:w-auto"
+            ? "ot-pill-cta ot-pill-cta--ink mt-8 w-full touch-manipulation px-7 py-3.5 text-sm font-semibold disabled:opacity-60 sm:w-auto"
             : "ot-pill-cta ot-pill-cta--accent mt-6 w-full touch-manipulation px-6 py-3.5 text-sm font-medium disabled:opacity-60 sm:w-auto sm:py-3"
         }
       >

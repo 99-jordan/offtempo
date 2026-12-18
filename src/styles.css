@@ -206,6 +206,12 @@
     will-change: opacity, transform;
   }
 
+  a,
+  button,
+  summary {
+    -webkit-tap-highlight-color: transparent;
+  }
+
   ::selection {
     background-color: var(--ot-blue-deep);
     color: var(--ot-cream);
@@ -217,8 +223,10 @@
     outline-offset: 2px;
   }
 
-  a:hover:not(.nav-link):not(.nav-rail__link):not(.site-header__link):not(.site-header__cta) {
-    color: var(--ot-blue-deep);
+  @media (hover: hover) and (pointer: fine) {
+    a:hover:not(.nav-link):not(.nav-rail__link):not(.site-header__link):not(.site-header__cta) {
+      color: var(--ot-blue-deep);
+    }
   }
 
   h1,
@@ -512,9 +520,9 @@
   margin: 1.1rem 0 0;
   width: 100%;
   max-width: none;
-  font-size: clamp(1.5rem, 1.85vw, 1.9375rem);
+  font-size: clamp(1.625rem, 2.5vw, 2.5rem);
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.1;
   letter-spacing: -0.042em;
   text-wrap: pretty;
 }
@@ -662,6 +670,21 @@
 
 .ot-pill-cta:hover {
   opacity: 0.92;
+}
+
+/* Press feedback: every pill button gives a quick, subtle push-in */
+.ot-pill-cta,
+.home-hero__cta,
+.site-header__cta {
+  transition-property: opacity, color, border-color, background-color, transform;
+  transition-duration: 0.2s, 0.2s, 0.2s, 0.2s, 0.16s;
+  transition-timing-function: ease, ease, ease, ease, cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.ot-pill-cta:active,
+.home-hero__cta:active,
+.site-header__cta:active {
+  transform: scale(0.97);
 }
 
 .ot-pill-cta--electric {

@@ -18,9 +18,9 @@ const LINKS = [
       pathname === "/" && navHash(hash) === "transformations",
   },
   {
-    label: "Approach",
-    to: "/approach" as const,
-    match: (pathname: string) => pathname === "/approach",
+    label: "Spectrum",
+    to: "/spectrum-scan" as const,
+    match: (pathname: string) => pathname === "/spectrum-scan",
   },
   {
     label: "Capabilities",

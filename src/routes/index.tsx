@@ -107,7 +107,7 @@ function Landing() {
             </h2>
 
             <div className="mt-16 border-t border-black/10">
-              <div className="grid gap-6 border-b border-black/10 py-12 lg:grid-cols-[4rem_1fr_auto] lg:items-end lg:gap-10 lg:py-14">
+              <div className="grid gap-6 border-b border-black/10 py-12 lg:grid-cols-[4rem_1fr_auto] lg:items-start lg:gap-10 lg:py-14">
                 <p className="text-5xl font-semibold tabular-nums leading-none text-[var(--ot-blue-deep)] sm:text-6xl">
                   01
                 </p>
@@ -128,7 +128,7 @@ function Landing() {
                 </p>
               </div>
 
-              <div className="grid gap-6 border-b border-black/10 py-12 lg:grid-cols-[4rem_1fr_auto] lg:items-end lg:gap-10 lg:py-14">
+              <div className="grid gap-6 border-b border-black/10 py-12 lg:grid-cols-[4rem_1fr_auto] lg:items-start lg:gap-10 lg:py-14">
                 <p className="text-5xl font-semibold tabular-nums leading-none text-[var(--ot-blue-deep)]/75 sm:text-6xl">
                   02
                 </p>
@@ -157,7 +157,7 @@ function Landing() {
                 </div>
               </div>
 
-              <div className="grid gap-6 border-b border-black/10 py-12 lg:grid-cols-[4rem_1fr_auto] lg:items-end lg:gap-10 lg:py-14">
+              <div className="grid gap-6 border-b border-black/10 py-12 lg:grid-cols-[4rem_1fr_auto] lg:items-start lg:gap-10 lg:py-14">
                 <p className="text-5xl font-semibold tabular-nums leading-none text-[var(--ot-blue-deep)]/45 sm:text-6xl">
                   03
                 </p>

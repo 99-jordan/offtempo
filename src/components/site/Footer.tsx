@@ -56,11 +56,6 @@ export function Footer() {
                 </a>
               </li>
               <li>
-                <a className="hover:text-foreground" href="/approach">
-                  Approach
-                </a>
-              </li>
-              <li>
                 <a className="hover:text-foreground" href="/angles">
                   Capabilities
                 </a>

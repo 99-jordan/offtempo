@@ -130,7 +130,7 @@ export function ShiftList() {
         }
 
         .shift-row {
-          opacity: 0.32;
+          opacity: 0.45;
           transition: opacity ${DUR} ${EASE};
         }
         .shift-row--active {
@@ -139,7 +139,7 @@ export function ShiftList() {
 
         @media (hover: hover) and (pointer: fine) {
           .shift-list:has(.shift-row:hover) .shift-row {
-            opacity: 0.32;
+            opacity: 0.45;
           }
           .shift-list:has(.shift-row:hover) .shift-row:hover {
             opacity: 1;
@@ -176,7 +176,7 @@ export function ShiftList() {
           font-variant-numeric: tabular-nums;
           line-height: 0.9;
           letter-spacing: -0.04em;
-          color: rgba(255, 106, 0, 0.22);
+          color: rgba(226, 54, 8, 0.22);
           transition: color ${WEIGHT_DUR} ${WEIGHT_EASE};
         }
         .shift-row--active .shift-row__index {
@@ -203,7 +203,7 @@ export function ShiftList() {
 
         @media (hover: hover) and (pointer: fine) {
           .shift-list:has(.shift-row:hover) .shift-row--active:not(:hover) .shift-row__index {
-            color: rgba(255, 106, 0, 0.22);
+            color: rgba(226, 54, 8, 0.22);
           }
           .shift-list:has(.shift-row:hover) .shift-row--active:not(:hover) .shift-row__line {
             font-weight: 500;

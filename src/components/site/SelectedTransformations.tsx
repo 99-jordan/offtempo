@@ -527,8 +527,10 @@ export function SelectedTransformations() {
             justify-content: flex-end;
           }
           .tf-card__logo {
-            width: clamp(6rem, 22vw, 8.5rem);
-            height: clamp(6rem, 22vw, 8.5rem);
+            width: auto;
+            height: auto;
+            max-width: clamp(6rem, 30vw, 9rem);
+            max-height: 4.5rem;
           }
           .tf-card__stats {
             grid-template-columns: repeat(2, minmax(0, 1fr));

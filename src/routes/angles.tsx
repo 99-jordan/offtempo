@@ -134,12 +134,6 @@ function AnglesPage() {
                 Start with an {SITE.reviewOffer}
                 <ArrowRight className="h-4 w-4" />
               </a>
-              <a
-                href="/approach"
-                className="text-base font-medium text-black/55 underline-offset-4 hover:text-[var(--ot-blue-deep)] hover:underline"
-              >
-                Read the full approach
-              </a>
             </div>
           </div>
         </section>
