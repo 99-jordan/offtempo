@@ -2001,7 +2001,14 @@
   /* Its own layer for good: the blurred light is rasterised once, so the entrance, glints and hover are compositor-only (hover raster time measured 1.5s to 23ms). */
   will-change: transform, opacity;
 }
-.prism3d__floorlight { animation: pz-fade 900ms 1500ms var(--pz-ease-out) backwards; }
+/* The floor's reflection is clipped at the floor line by a still wrapper, so the moving reflections never rise above it */
+.prism3d__floorclip { clip-path: inset(var(--floor-y, 60%) 0 0 0); }
+.prism3d__beamref { animation: pz-travel 620ms linear backwards; }
+.prism3d__rayref {
+  transform-origin: var(--exit-x) var(--mexit-y);
+  animation: pz-shoot 1000ms 850ms var(--pz-ease-out) backwards;
+  will-change: transform, opacity;
+}
 
 /* Shimmer: now and then a soft glint runs out along each colour, each on its own period so they never pulse in step. (A breathing opacity on every colour was tried and cost a third more frame time, so the glints carry it alone.) */
 .prism3d__glint {
@@ -2096,7 +2103,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   /* Gentler, not gone: the light still fades in, nothing moves */
-  .prism3d__beam, .prism3d__flare--entry, .prism3d__flare--exit, .prism3d__band { animation-name: pz-fade; }
+  .prism3d__beam, .prism3d__beamref, .prism3d__rayref, .prism3d__flare--entry, .prism3d__flare--exit, .prism3d__band { animation-name: pz-fade; }
   .prism3d__glint, .prism3d__sweep, .prism3d__sweepin { animation: none; }
   .prism3d__inner { animation: pz-fade 400ms 500ms ease backwards; }
 }
