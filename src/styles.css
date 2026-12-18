@@ -1915,7 +1915,22 @@
   -webkit-mask-image: linear-gradient(to right, transparent 0, #000 16%);
   mask-image: linear-gradient(to right, transparent 0, #000 16%);
 }
-.prism3d { display: block; width: 100%; height: 100%; }
+.prism3d {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  isolation: isolate;
+  --exit-x: 64%;
+  --exit-y: 34%;
+  --entry-x: 47%;
+  --entry-y: 36%;
+  /* Strong curves (Emil Kowalski): ease-out for arrivals, ease for hover */
+  --pz-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+.prism3d__svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.prism3d__layer { position: absolute; inset: 0; pointer-events: none; }
+.prism3d__layer > svg, .prism3d__bandin > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.prism3d__bandin { position: absolute; inset: 0; }
 .scan-hero__inner {
   position: relative;
   z-index: 1;
@@ -1954,23 +1969,43 @@
 .scan-hero__cta:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 .scan-hero__note { margin-top: 0.6rem; font-size: 0.78rem; color: rgba(255, 255, 255, 0.4); }
 
+.prism3d__ui { z-index: 2; }
 .prism3d__hit { cursor: pointer; outline: none; }
 .prism3d__hit:focus-visible { stroke: #fff; stroke-width: 2; stroke-dasharray: 4 5; }
-.prism3d__band { transition: opacity 260ms ease; }
+
+/* No blend modes on the layers: screen-blending a dozen full-size layers cost 4x the frame time in testing. On the dark ground plain alpha reads the same. */
+
+/*
+ * Entrance: one orchestrated sequence, composite-only (transform + opacity).
+ * Beam arrives, the glass flares, the light splits and fans out red first,
+ * violet last, then the floor catches it.
+ */
+.prism3d__beam { animation: pz-beam 700ms var(--pz-ease-out) backwards; }
+.prism3d__flare--entry { transform-origin: var(--entry-x) var(--entry-y); animation: pz-flare 600ms 480ms var(--pz-ease-out) backwards; }
+.prism3d__inner { animation: pz-fade 260ms 640ms var(--pz-ease-out) backwards; }
+.prism3d__flare--exit { transform-origin: var(--exit-x) var(--exit-y); animation: pz-flare 600ms 760ms var(--pz-ease-out) backwards; }
+.prism3d__band {
+  transform-origin: var(--exit-x) var(--exit-y);
+  animation: pz-fan 1100ms calc(820ms + var(--i) * 45ms) var(--pz-ease-out) backwards;
+  /* Kept as its own layer for good: the blurred light is rasterised once, then the entrance and every hover are compositor-only. Measured: hover raster time 1.5s to 23ms. */
+  will-change: transform, opacity;
+}
+.prism3d__floorlight { animation: pz-fade 900ms 1500ms var(--pz-ease-out) backwards; }
+
+@keyframes pz-beam { from { transform: translateX(-14%); opacity: 0; } }
+@keyframes pz-flare { from { transform: scale(0.6); opacity: 0; } }
+@keyframes pz-fade { from { opacity: 0; } }
+@keyframes pz-fan { from { transform: scale(0.35, 0.6) rotate(-2deg); opacity: 0; } }
+
+/* Hover: a state change seen many times a session, so short and subtle. Transitions retarget mid-way. */
+.prism3d__band { transition: opacity 180ms ease; }
+.prism3d[data-active] .prism3d__band:not([data-on]) { opacity: 0.3; }
 .prism3d__label {
   fill: #fff; font-size: 22px; font-weight: 500; letter-spacing: 0.01em;
-  opacity: 0.0; pointer-events: none; transition: opacity 260ms ease;
+  opacity: 0; pointer-events: none; transition: opacity 180ms ease;
 }
-.prism3d__fan:hover .prism3d__label, .prism3d__label[data-active="true"] { opacity: 0.85; }
-.prism3d__label[data-active="true"] { opacity: 1; font-weight: 600; }
-.prism3d__shimmer { opacity: 0; animation: pz-shimmer 4.5s 2.2s ease-in-out infinite; pointer-events: none; }
-@keyframes pz-shimmer { 0%, 100% { opacity: 0; } 50% { opacity: 0.12; } }
-.prism3d__beam { animation: pz-beam 800ms cubic-bezier(0.6, 0, 0.2, 1) backwards; }
-.prism3d__flare { animation: pz-flare 900ms 650ms ease-out both; }
-.prism3d__fan { animation: pz-fan 1500ms 850ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
-@keyframes pz-beam { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
-@keyframes pz-flare { 0% { opacity: 0; } 35% { opacity: 1; } 100% { opacity: 1; } }
-@keyframes pz-fan { from { clip-path: inset(0 0 0 30%); opacity: 0; } 30% { opacity: 1; } to { clip-path: inset(0 0 0 0); opacity: 1; } }
+.prism3d[data-active] .prism3d__label { opacity: 0.6; }
+.prism3d__label[data-on] { opacity: 1 !important; font-weight: 600; }
 
 .prism3d-readout__chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .prism3d-readout__chips button {
@@ -2010,7 +2045,8 @@
   .prism3d__label { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .prism3d__beam, .prism3d__flare, .prism3d__fan, .prism3d__shimmer { animation: none; }
+  /* Gentler, not gone: the light still fades in, nothing moves */
+  .prism3d__beam, .prism3d__flare--entry, .prism3d__flare--exit, .prism3d__band { animation-name: pz-fade; }
 }
 
 [data-status="Bright"] { color: var(--ot-ink); }
