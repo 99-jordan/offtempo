@@ -217,8 +217,10 @@
     outline-offset: 2px;
   }
 
-  a:hover:not(.nav-link):not(.nav-rail__link):not(.site-header__link):not(.site-header__cta) {
-    color: var(--ot-blue-deep);
+  @media (hover: hover) and (pointer: fine) {
+    a:hover:not(.nav-link):not(.nav-rail__link):not(.site-header__link):not(.site-header__cta) {
+      color: var(--ot-blue-deep);
+    }
   }
 
   h1,

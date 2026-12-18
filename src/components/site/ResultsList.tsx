@@ -12,6 +12,43 @@ const GREY = "#EBEBEB";
 const OBSIDIAN = OT.obsidian;
 const IN = "cubic-bezier(0.22, 0.8, 0.28, 1)";
 
+/* Card highlight rules, emitted once for mouse hover (fine pointers only, so a tap on a
+   phone doesn't leave the card stuck blue) and once for keyboard focus. */
+const cardState = (S: string) => `
+        .cap-card${S} .cap-card__line-idle,
+        .cap-card${S} .cap-card__line-hover {
+          transition: opacity 0.22s ${IN};
+        }
+
+        .cap-card${S} {
+          background-color: var(--ot-electric);
+        }
+
+        .cap-card${S} .cap-card__title {
+          color: #ffffff;
+          transition: color 0.18s ${IN};
+        }
+
+        .cap-card${S} .cap-card__line-idle {
+          opacity: 0;
+        }
+
+        .cap-card${S} .cap-card__line-hover {
+          opacity: 1;
+        }
+
+        .cap-card${S} .cap-card__products:not(.cap-card__products--spacer) {
+          visibility: visible;
+          opacity: 1;
+          transition: opacity 0.22s ${IN} 0.04s, visibility 0s;
+        }
+        @media (max-width: 960px) {
+          .cap-card${S} .cap-card__products:not(.cap-card__products--spacer) {
+            display: block;
+          }
+        }
+`;
+
 function pillarMeta(pillar?: AngleSlug) {
   if (!pillar) return null;
   return ANGLES.find((a) => a.slug === pillar) ?? null;
@@ -140,10 +177,6 @@ export function ResultsList({ items }: { items: readonly ResultItem[] }) {
           transition: opacity 0.1s ease-out;
         }
 
-        .cap-card:is(:hover, :focus-within) .cap-card__line-idle,
-        .cap-card:is(:hover, :focus-within) .cap-card__line-hover {
-          transition: opacity 0.22s ${IN};
-        }
 
         .cap-card__line-hover {
           position: absolute;
@@ -193,28 +226,11 @@ export function ResultsList({ items }: { items: readonly ResultItem[] }) {
           color: rgba(255, 255, 255, 0.92);
         }
 
-        .cap-card:is(:hover, :focus-within) {
-          background-color: var(--ot-electric);
+        @media (hover: hover) and (pointer: fine) {
+${cardState(":hover")}
         }
 
-        .cap-card:is(:hover, :focus-within) .cap-card__title {
-          color: #ffffff;
-          transition: color 0.18s ${IN};
-        }
-
-        .cap-card:is(:hover, :focus-within) .cap-card__line-idle {
-          opacity: 0;
-        }
-
-        .cap-card:is(:hover, :focus-within) .cap-card__line-hover {
-          opacity: 1;
-        }
-
-        .cap-card:is(:hover, :focus-within) .cap-card__products:not(.cap-card__products--spacer) {
-          visibility: visible;
-          opacity: 1;
-          transition: opacity 0.22s ${IN} 0.04s, visibility 0s;
-        }
+${cardState(":has(:focus-visible)")}
 
         @media (max-width: 960px) {
           .cap-card__layout {
@@ -225,7 +241,7 @@ export function ResultsList({ items }: { items: readonly ResultItem[] }) {
             display: none;
           }
 
-          .cap-card:not(:hover):not(:focus-within) .cap-card__products:not(.cap-card__products--spacer) {
+          .cap-card__products:not(.cap-card__products--spacer) {
             display: none;
           }
 
