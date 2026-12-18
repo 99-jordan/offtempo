@@ -142,6 +142,13 @@ export const PERSPECTIVE_HEROES: Record<string, PerspectiveHero> = {
     creditUrl: "https://unsplash.com/photos/1G-IeY7L7G4",
     focal: "50% 55%",
   },
+  "map-search-intent-service-pages": {
+    src: "/perspectives/hero-08-authority-not-blog.jpg",
+    alt: "Brutalist facade of repeated balconies — every page with its own place",
+    credit: "Unsplash",
+    creditUrl: "https://unsplash.com/photos/ShffXM6u-jo",
+    focal: "50% 30%",
+  },
 };
 
 export const PERSPECTIVES_COLLECTION_HERO: PerspectiveHero = {
