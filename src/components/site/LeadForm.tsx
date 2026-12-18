@@ -220,7 +220,7 @@ export function LeadForm({
         disabled={status === "sending"}
         className={
           isEditorial
-            ? "mt-8 w-full touch-manipulation border-b-2 border-[var(--ot-ink)] bg-transparent py-3 text-sm font-semibold text-[var(--ot-ink)] transition-colors hover:border-[var(--ot-blue-deep)] hover:text-[var(--ot-blue-deep)] disabled:opacity-60 sm:w-auto"
+            ? "ot-pill-cta ot-pill-cta--ink mt-8 w-full touch-manipulation px-7 py-3.5 text-sm font-semibold disabled:opacity-60 sm:w-auto"
             : "ot-pill-cta ot-pill-cta--accent mt-6 w-full touch-manipulation px-6 py-3.5 text-sm font-medium disabled:opacity-60 sm:w-auto sm:py-3"
         }
       >
