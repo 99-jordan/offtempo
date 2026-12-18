@@ -664,6 +664,21 @@
   opacity: 0.92;
 }
 
+/* Press feedback: every pill button gives a quick, subtle push-in */
+.ot-pill-cta,
+.home-hero__cta,
+.site-header__cta {
+  transition-property: opacity, color, border-color, background-color, transform;
+  transition-duration: 0.2s, 0.2s, 0.2s, 0.2s, 0.16s;
+  transition-timing-function: ease, ease, ease, ease, cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.ot-pill-cta:active,
+.home-hero__cta:active,
+.site-header__cta:active {
+  transform: scale(0.97);
+}
+
 .ot-pill-cta--electric {
   color: var(--ot-cream);
   background: var(--ot-electric);
