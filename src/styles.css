@@ -2101,3 +2101,4 @@
 .spx__key--tall { height: 16px; background: var(--ot-electric); }
 .spx__key--short { height: 7px; background: var(--ot-orange); }
 .spx__key--ghost { height: 16px; border: 1px dashed rgba(10, 22, 51, 0.5); }
+.spx__labels small { display: block; margin-top: 2px; font-size: 0.68rem; font-weight: 400; color: rgba(10, 22, 51, 0.45); }

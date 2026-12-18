@@ -13,6 +13,8 @@ export type Band = {
   measure: string;
   hits: number;
   total: number;
+  /** Plain-words line under the label, e.g. "same story everywhere" */
+  sub?: string;
   /** The light or sound word for this band, e.g. "Colour", "Tempo" */
   wave?: string;
   /** Untapped band: draw the unplayed range as an outline above the lit part. */
@@ -119,14 +121,15 @@ export function SpectrumBars({
         {bands.map((band, i) => (
           <span key={band.label} data-active={active === i}>
             {band.label}
+            {band.sub && <small>{band.sub}</small>}
           </span>
         ))}
       </div>
 
       {legend && (
         <ul className="spx__legend">
-          <li><span className="spx__key spx__key--tall" aria-hidden /> Tall: working</li>
-          <li><span className="spx__key spx__key--short" aria-hidden /> Short: slowing you down</li>
+          <li><span className="spx__key spx__key--tall" aria-hidden /> Tall: in tune</li>
+          <li><span className="spx__key spx__key--short" aria-hidden /> Short: off-beat, holding you back</li>
           <li><span className="spx__key spx__key--ghost" aria-hidden /> Dashed: money you're not making yet</li>
         </ul>
       )}
