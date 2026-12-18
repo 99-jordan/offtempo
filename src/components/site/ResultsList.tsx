@@ -8,7 +8,7 @@ export type ResultItem = {
   pillar?: AngleSlug;
 };
 
-const GREY = "#EBEBEB";
+const GREY = "#ECE8E0"; // warm grey from the cream palette (was neutral #EBEBEB)
 const OBSIDIAN = OT.obsidian;
 const IN = "cubic-bezier(0.22, 0.8, 0.28, 1)";
 
