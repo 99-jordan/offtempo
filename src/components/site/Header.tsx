@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
 import { SITE } from "@/lib/site-config";
 import { OT } from "@/lib/offtempo-palette";
 import { useSlidingPill } from "@/lib/sliding-pill";
@@ -16,11 +15,6 @@ const LINKS = [
     hash: "transformations",
     match: (pathname: string, hash: string) =>
       pathname === "/" && navHash(hash) === "transformations",
-  },
-  {
-    label: "Spectrum",
-    to: "/spectrum-scan" as const,
-    match: (pathname: string) => pathname === "/spectrum-scan",
   },
   {
     label: "Capabilities",
@@ -93,10 +87,10 @@ export function Header() {
           </div>
         </nav>
 
-        <a href={SITE.bookingLink} className="site-header__cta">
-          Book a free call
-          <ArrowRight className="h-3.5 w-3.5" aria-hidden />
-        </a>
+        {/* Glass pill with a slow spectrum ring: the way into the free Spectrum Scan */}
+        <Link to="/spectrum-scan" className="site-header__cta site-header__cta--glass">
+          <span className="site-header__cta-label">Spectrum Scan</span>
+        </Link>
       </div>
     </header>
   );

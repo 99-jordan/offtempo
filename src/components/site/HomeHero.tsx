@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Layers, Search, TrendingUp } from "lucide-react";
+import { BookCall } from "@/components/site/BookCall";
 import { SITE } from "@/lib/site-config";
 import { OT } from "@/lib/offtempo-palette";
 
@@ -62,10 +63,10 @@ export function HomeHero() {
           <p className="home-hero__lede">{HERO_LEDE}</p>
 
           <div className="home-hero__ctas">
-            <a href={SITE.bookingLink} className="home-hero__cta home-hero__cta--primary">
+            <BookCall className="home-hero__cta home-hero__cta--primary">
               Book a free call
               <ArrowRight className="h-4 w-4" aria-hidden />
-            </a>
+            </BookCall>
             <Link to="/" hash="transformations" className="home-hero__cta home-hero__cta--ghost">
               See the work
             </Link>

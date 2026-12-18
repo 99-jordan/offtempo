@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { BookCall } from "@/components/site/BookCall";
 import { ArrowRight } from "lucide-react";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
@@ -175,13 +176,10 @@ function Landing() {
             </div>
 
             <div className="mt-12 flex flex-wrap items-center gap-4">
-              <a
-                href={SITE.bookingLink}
-                className="ot-pill-cta ot-pill-cta--call gap-2 px-7 py-3.5 text-sm font-semibold"
-              >
+              <BookCall className="ot-pill-cta ot-pill-cta--call gap-2 px-7 py-3.5 text-sm font-semibold">
                 Book a free call
                 <ArrowRight className="h-4 w-4" />
-              </a>
+              </BookCall>
               <a
                 href={SITE.stripePaymentLink}
                 className="text-sm font-semibold text-[var(--ot-ink)] underline underline-offset-4 transition-colors hover:text-[var(--ot-blue-deep)]"
