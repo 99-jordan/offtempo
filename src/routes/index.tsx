@@ -197,7 +197,7 @@ function Landing() {
               >
                 Run a free Spectrum Scan
               </a>{" "}
-              and see who is hearing your business, and who isn't.
+              and see what's slowing your business down.
             </p>
           </div>
         </section>

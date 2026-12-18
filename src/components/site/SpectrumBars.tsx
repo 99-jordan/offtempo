@@ -59,9 +59,12 @@ function wavePath(bands: readonly Band[]) {
 export function SpectrumBars({
   bands,
   caption,
+  legend,
 }: {
   bands: readonly Band[];
   caption?: string;
+  /** Show the plain-words key under the bars. */
+  legend?: boolean;
 }) {
   const [active, setActive] = useState(0);
   const current = bands[active] ?? bands[0];
@@ -120,6 +123,14 @@ export function SpectrumBars({
         ))}
       </div>
 
+      {legend && (
+        <ul className="spx__legend">
+          <li><span className="spx__key spx__key--tall" aria-hidden /> Tall: working</li>
+          <li><span className="spx__key spx__key--short" aria-hidden /> Short: slowing you down</li>
+          <li><span className="spx__key spx__key--ghost" aria-hidden /> Dashed: money you're not making yet</li>
+        </ul>
+      )}
+
       <div className="spx__readout" aria-live="polite">
         <p className="spx__reading">
           <span className="spx__count">
@@ -133,8 +144,8 @@ export function SpectrumBars({
           data-status={current.hidden ? "Hidden" : bandStatus(current.hits, current.total)}
         >
           {current.hidden
-            ? `${current.total - current.hits} routes not played yet`
-            : `${current.wave ?? current.label} is ${bandStatus(current.hits, current.total).toLowerCase()}`}
+            ? `${current.total - current.hits} revenue routes not used yet`
+            : `${current.label}: ${bandStatus(current.hits, current.total).toLowerCase()}`}
         </p>
       </div>
 

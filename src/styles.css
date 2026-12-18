@@ -2087,3 +2087,17 @@
   .spectrum__count { grid-template-columns: 6.5rem 1fr; }
   .spectrum__count dd:last-child { grid-column: 2; margin-top: -0.6rem; }
 }
+
+.spx__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin-top: 16px;
+  font-size: 0.82rem;
+  color: rgba(10, 10, 12, 0.6);
+}
+.spx__legend li { display: flex; align-items: center; gap: 8px; }
+.spx__key { display: inline-block; width: 10px; border-radius: 1px; }
+.spx__key--tall { height: 16px; background: var(--ot-electric); }
+.spx__key--short { height: 7px; background: var(--ot-orange); }
+.spx__key--ghost { height: 16px; border: 1px dashed rgba(10, 22, 51, 0.5); }
