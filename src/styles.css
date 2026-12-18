@@ -1935,8 +1935,8 @@
   top: 0; bottom: 0; right: 0;
   left: 30%;
   z-index: 0;
-  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 16%);
-  mask-image: linear-gradient(to right, transparent 0, #000 16%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 18%);
+  mask-image: linear-gradient(to right, transparent 0, #000 18%);
 }
 .prism3d {
   position: relative;
@@ -2027,6 +2027,7 @@
 /* The floor's reflection is clipped at the floor line by a still wrapper, so the moving reflections never rise above it */
 .prism3d__floorclip { clip-path: inset(var(--floor-y, 60%) 0 0 0); }
 .prism3d__beamref { animation: pz-travel 620ms linear backwards; }
+.prism3d__floorglow { animation: pz-fade 700ms 860ms var(--pz-ease-out) backwards; }
 .prism3d__rayref {
   transform-origin: var(--exit-x) var(--mexit-y);
   animation: pz-shoot 1000ms 850ms var(--pz-ease-out) backwards;
@@ -2114,6 +2115,10 @@
 .prism3d-readout__status[data-status="Dark"] { color: rgba(255, 255, 255, 0.38); }
 .prism3d-readout__status[data-status="Untapped"] { color: #d6a6ff; }
 
+/* Narrower windows (or zoomed in): keep the light clear of the copy column so the beam never runs through the text */
+@media (max-width: 1279px) and (min-width: 901px) {
+  .scan-hero__art { left: 28rem; }
+}
 @media (max-width: 900px) {
   .scan-hero__inner { padding: 7.5rem 1.25rem 2rem; min-height: 0; }
   .scan-hero__art { position: relative; left: auto; height: 62vw; min-height: 260px; margin-top: -1rem; }

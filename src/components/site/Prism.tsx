@@ -383,6 +383,15 @@ export function Prism({
               <stop offset="0.22" stopColor="#fff" stopOpacity="0.45" />
               <stop offset="1" stopColor="#fff" stopOpacity="0" />
             </radialGradient>
+            <radialGradient id="pz-caustic">
+              <stop offset="0" stopColor="#fff" stopOpacity="0.5" />
+              <stop offset="1" stopColor="#fff" stopOpacity="0" />
+            </radialGradient>
+            <linearGradient id="pz-rainbow" x1="0" y1="0" x2="1" y2="0">
+              {SPECTRUM.map((b, i) => (
+                <stop key={b.key} offset={i / (SPECTRUM.length - 1)} stopColor={b.hex} />
+              ))}
+            </linearGradient>
             <linearGradient id="pz-floor" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0" stopColor="#1b2440" stopOpacity="0.85" />
               <stop offset="1" stopColor="#05070d" stopOpacity="0" />
@@ -416,11 +425,39 @@ export function Prism({
           </defs>
           <rect x="-200" y={FLOOR} width={VW + 400} height={VH - FLOOR} fill="url(#pz-floor)" />
           <rect x="-200" y={FLOOR} width={VW + 400} height="1" fill="#fff" opacity="0.07" />
-          {/* the prism's base, darker where the glass is thickest */}
+          {/* the prism stands on the floor: its contact shadow, and the base darker where the glass is thickest */}
+          <polygon
+            points={pts(B, C, add(C, [150, 26]), add(B, [70, 34]))}
+            fill="#000"
+            opacity="0.45"
+            filter="url(#pz-glow)"
+          />
           <polygon points={pts(B, C, C2, B2)} fill="#000" opacity="0.5" filter="url(#pz-soft)" />
         </svg>
 
         {/* the glossy floor mirrors the light, and the mirror image travels with it: the beam's reflection runs in with the beam, the colours' reflection shoots out with the colours */}
+        {/* light landing on the floor beside the prism: focused white under the glass and a faint rainbow, arriving with the colours */}
+        <div className="prism3d__layer prism3d__floorglow">
+          <svg {...SVG_PROPS} aria-hidden>
+            <ellipse
+              cx={(B[0] + C[0]) / 2 + 70}
+              cy={FLOOR + 14}
+              rx="70"
+              ry="7"
+              fill="url(#pz-caustic)"
+              filter="url(#pz-soft)"
+            />
+            <ellipse
+              cx={C[0] + 120}
+              cy={FLOOR + 16}
+              rx="110"
+              ry="7"
+              fill="url(#pz-rainbow)"
+              opacity="0.4"
+              filter="url(#pz-glow)"
+            />
+          </svg>
+        </div>
         <div className="prism3d__layer prism3d__floorclip">
           <div
             className="prism3d__layer prism3d__beamref"
@@ -451,6 +488,25 @@ export function Prism({
             <svg {...SVG_PROPS} aria-hidden>
               <g mask="url(#pz-reflect-mask)" opacity="0.32" filter="url(#pz-glow)">
                 <g transform={`translate(0 ${FLOOR * 2}) scale(1 -1)`}>
+                  {/* the light inside the glass shows in the floor too, filling the gap between prism and colours */}
+                  <polygon
+                    points={pts(ENTRY, RAYS[0]!.exit, RAYS[RAYS.length - 1]!.exit)}
+                    fill="#fff"
+                    opacity="0.5"
+                  />
+                  {RAYS.map((r, i) => (
+                    <line
+                      key={`in-${i}`}
+                      x1={ENTRY[0]}
+                      y1={ENTRY[1]}
+                      x2={r.exit[0]}
+                      y2={r.exit[1]}
+                      stroke={SPECTRUM[i]!.hex}
+                      strokeWidth={r.width * 1.2}
+                      opacity="0.9"
+                    />
+                  ))}
+                  <circle cx={EXIT[0]} cy={EXIT[1]} r="40" fill="url(#pz-flare)" opacity="0.6" />
                   {RAYS.map((r, i) => (
                     <line
                       key={i}
