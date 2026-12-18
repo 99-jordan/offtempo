@@ -1997,6 +1997,18 @@
   opacity: 0.45;
 }
 .spx__band[data-status="Silent"] .spx__light { min-height: 3px; }
+.spx__ghost {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 100%;
+  border: 1px dashed rgba(255, 255, 255, 0.35);
+  border-bottom: 0;
+  border-radius: 2px 2px 0 0;
+  background: repeating-linear-gradient(135deg, rgba(255,255,255,0.04) 0 6px, transparent 6px 12px);
+  animation: spx-fade 700ms 1500ms ease both;
+}
+.spx__status[data-status="Hidden"] { color: var(--ot-crimson); }
+@keyframes spx-fade { from { opacity: 0; } }
 .spx__band[data-status="Silent"] .spx__glow { opacity: 0.25; }
 .spx__columns:has(.spx__band[aria-pressed="true"]) .spx__band[aria-pressed="false"] .spx__light { opacity: 0.55; }
 .spx__columns:has(.spx__band[aria-pressed="true"]) .spx__band[aria-pressed="false"] .spx__glow { opacity: 0.18; }
@@ -2063,7 +2075,7 @@
 }
 @keyframes spx-draw { to { clip-path: inset(0 0 0 0); } }
 @media (prefers-reduced-motion: reduce) {
-  .spx__light, .spx__glow { animation: none; }
+  .spx__light, .spx__glow, .spx__ghost { animation: none; }
   .spx__wave { animation: none; clip-path: none; }
 }
 

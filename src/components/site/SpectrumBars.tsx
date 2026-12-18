@@ -13,7 +13,14 @@ export type Band = {
   measure: string;
   hits: number;
   total: number;
+  /** Untapped band: draw the unplayed range as an outline above the lit part. */
+  hidden?: boolean;
 };
+
+export function bandStatusFor(b: Band) {
+  if (b.hidden) return `${b.total - b.hits} untapped`;
+  return bandStatus(b.hits, b.total);
+}
 
 export function bandStatus(hits: number, total: number) {
   const share = total === 0 ? 0 : hits / total;
@@ -62,16 +69,16 @@ export function SpectrumBars({
     <figure className="spx">
       <div className="spx__stage">
         <div className="spx__grid" aria-hidden />
-        <div className="spx__columns">
+        <div className="spx__columns" style={{ gridTemplateColumns: `repeat(${bands.length}, minmax(0, 1fr))` }}>
           {bands.map((band, i) => {
             const s = share(band);
-            const status = bandStatus(band.hits, band.total);
+            const status = bandStatusFor(band);
             return (
               <button
                 key={band.label}
                 type="button"
                 className="spx__band"
-                data-status={status}
+                data-status={band.hidden ? "Hidden" : status}
                 aria-pressed={active === i}
                 aria-label={`${band.label}: ${band.hits} of ${band.total} ${band.measure}. ${status}.`}
                 onClick={() => setActive(i)}
@@ -85,6 +92,7 @@ export function SpectrumBars({
                   } as React.CSSProperties
                 }
               >
+                {band.hidden && <span className="spx__ghost" aria-hidden />}
                 <span className="spx__glow" aria-hidden />
                 <span className="spx__light" aria-hidden />
               </button>
@@ -102,7 +110,7 @@ export function SpectrumBars({
         <div className="spx__floor" aria-hidden />
       </div>
 
-      <div className="spx__labels" aria-hidden>
+      <div className="spx__labels" aria-hidden style={{ gridTemplateColumns: `repeat(${bands.length}, minmax(0, 1fr))` }}>
         {bands.map((band, i) => (
           <span key={band.label} data-active={active === i}>
             {band.label}
@@ -118,8 +126,13 @@ export function SpectrumBars({
           </span>
           <span className="spx__measure">{current.measure}</span>
         </p>
-        <p className="spx__status" data-status={bandStatus(current.hits, current.total)}>
-          {current.label} is {bandStatus(current.hits, current.total).toLowerCase()}
+        <p
+          className="spx__status"
+          data-status={current.hidden ? "Hidden" : bandStatus(current.hits, current.total)}
+        >
+          {current.hidden
+            ? `${current.total - current.hits} routes not played yet`
+            : `${current.label}: ${bandStatus(current.hits, current.total).toLowerCase()}`}
         </p>
       </div>
 

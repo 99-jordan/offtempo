@@ -197,7 +197,7 @@ function Landing() {
               >
                 Run a free Spectrum Scan
               </a>{" "}
-              and see whether AI recommends you to buyers.
+              and see who is hearing your business, and who isn't.
             </p>
           </div>
         </section>

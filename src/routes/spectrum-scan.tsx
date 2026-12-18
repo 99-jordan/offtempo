@@ -3,12 +3,12 @@ import { ArrowRight } from "lucide-react";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { SectionEyebrow } from "@/components/site/SectionEyebrow";
-import { SpectrumBars, bandStatus, type Band } from "@/components/site/SpectrumBars";
+import { SpectrumBars, bandStatusFor, type Band } from "@/components/site/SpectrumBars";
 import { ScanForm } from "@/components/site/ScanForm";
 
-const TITLE = "Spectrum Scan: does AI recommend you? — OffTempo";
+const TITLE = "Free Spectrum Scan: is your business on the right frequency? — OffTempo";
 const DESCRIPTION =
-  "A free check of how ChatGPT, Claude and Google's AI answer the questions your buyers ask: whether they name you, how they describe you, who they pick instead, and the first three fixes.";
+  "A free readout of how your business comes across to customers, partners, press and AI: where you're in tune, off-beat or silent, the revenue routes you're not using yet, and your first three fixes.";
 
 export const Route = createFileRoute("/spectrum-scan")({
   head: () => ({
@@ -26,16 +26,23 @@ export const Route = createFileRoute("/spectrum-scan")({
   component: SpectrumScan,
 });
 
-/** Sample result for a fictional brand: 12 buyer questions × 3 AIs × search on/off = 72 answers. */
+/** Sample result for a fictional brand. Every band is a count. */
 const SAMPLE: readonly Band[] = [
-  { label: "Presence", measure: "answers name the brand", hits: 19, total: 72 },
-  { label: "Clarity", measure: "mentions describe it correctly", hits: 13, total: 19 },
-  { label: "Reviews", measure: "mentions point to its reviews", hits: 3, total: 19 },
-  { label: "Press & awards", measure: "cited sources are press or awards about it", hits: 2, total: 46 },
-  { label: "Directories", measure: "cited sources are directories it's listed in", hits: 10, total: 46 },
-  { label: "Price", measure: "mentions give a price", hits: 0, total: 19 },
+  { label: "Customers", measure: "customer checks passed", hits: 8, total: 12 },
+  { label: "Partners", measure: "partner checks passed", hits: 1, total: 8 },
+  { label: "Press & community", measure: "press and community checks passed", hits: 3, total: 10 },
+  { label: "Search & AI", measure: "AI answers name the brand", hits: 19, total: 72 },
+  { label: "Hidden frequencies", measure: "likely revenue routes in use", hits: 1, total: 4, hidden: true },
 ];
 
+/** What each band's count is made of, in plain words. */
+const CHECKS: Record<string, string> = {
+  Customers: "Is the offer clear in ten seconds, is there a price, is proof there at the moment of choice, is the next step obvious?",
+  Partners: "Is there a reason for another business to send you work, terms they can say yes to, and a page that explains it?",
+  "Press & community": "Is there a story worth telling, coverage or awards that can be checked, and a community that talks about you?",
+  "Search & AI": "Twelve questions your buyers ask, put to ChatGPT, Claude and Google's AI, with search on and off. 72 answers, counted.",
+  "Hidden frequencies": "Revenue routes businesses like yours use: partnerships, new segments, packaging, pricing. Which are you playing?",
+};
 
 /** Hearing ranges in Hz, drawn on a log scale from 10 Hz to 200 kHz. */
 const LISTENERS = [
@@ -58,39 +65,38 @@ const RIVALS = [
 
 const FIXES = [
   [
-    "Say your price where AI can read it",
-    "Not one answer could quote a price, so the AIs sent price-led buyers to rivals that publish one. A plain “from £…” line on the site fixes that.",
+    "Open a partner route",
+    "Rivals one and two both sell through referral partners. The brand has no partner page or terms, so nobody can send it work. This is the biggest untapped frequency.",
   ],
   [
-    "Get into the two directories AI trusts for your category",
-    "Rival one is listed in both of the directories cited most often. The brand is in neither.",
+    "Say your price where people and AI can read it",
+    "Not one AI answer could quote a price, and the site makes buyers ask. A plain “from £…” line helps customers decide and lets AI recommend you on price.",
   ],
   [
     "Make “award-winning” checkable",
-    "The site says award-winning, but nothing links to the award. Name it, add the year and link to the source, so the claim can be verified.",
+    "The site says award-winning, but nothing links to the award. Name it, add the year and link to the source, so press, buyers and AI can all verify it.",
   ],
 ] as const;
 
-const LEVERS = [
-  ["Presence", "When buyers ask who to choose, are you in the answer at all?"],
-  ["Clarity", "When you are named, is the signal crisp? Is what you do described correctly?"],
-  ["Reviews", "Do the AIs lean on your reviews, or on a rival's?"],
-  ["Press & awards", "Is there coverage or recognition the machines can cite?"],
-  ["Directories", "Are you listed where the AIs go to check a category?"],
-  ["Price", "Can the AI tell a buyer what you cost?"],
+const LISTENING = [
+  ["Customers", "Do they get what you sell, why you, and what to do next?"],
+  ["Partners", "Is there a reason, and an easy way, for other businesses to send you work?"],
+  ["Press & community", "Is there a story and proof worth repeating?"],
+  ["Search & AI", "When buyers ask Google or an AI who to choose, are you in the answer?"],
+  ["Hidden frequencies", "Which revenue routes are you not playing yet?"],
 ] as const;
 
 const STEPS = [
   ["01", "You tell us", "Your website, what you sell, who buys it, and who you lose deals to. Two minutes."],
   [
     "02",
-    "We ask the machines",
-    "Twelve questions your buyers really ask, put to ChatGPT, Claude and Google's AI, with web search on and off. That's 72 answers, read and counted.",
+    "We listen from the outside",
+    "We read your business the way each listener meets it: your site, offer, brand, proof, partner pages and press. Then we put twelve buyer questions to ChatGPT, Claude and Google's AI.",
   ],
   [
     "03",
     "You get your spectrum",
-    "Each lever in tune, off-beat or silent, the counts behind it, who the AIs picked instead, the sources they cited, and your first three fixes.",
+    "Each listener marked in tune, off-beat or silent, with the counts behind it, the revenue routes you're not playing yet, and your first three fixes.",
   ],
 ] as const;
 
@@ -113,14 +119,14 @@ function SpectrumScan() {
             <div>
               <SectionEyebrow tone="purple">Free Spectrum Scan</SectionEyebrow>
               <h1 className="mt-5 max-w-xl text-4xl font-semibold leading-[1.05] tracking-[-0.035em] text-[var(--ot-ink)] sm:text-[3.4rem]">
-                <span className="font-normal">When buyers ask AI who to choose,</span>
+                <span className="font-normal">Is your business</span>
                 <br />
-                does it name you?
+                on the right frequency?
               </h1>
               <p className="mt-6 max-w-lg text-base leading-relaxed text-black/60 sm:text-lg">
-                More buyers now ask ChatGPT, Claude and Google's AI before they reach your site. We
-                ask them the questions your buyers ask, count what comes back, and show you where
-                you're in tune, off-beat or silent.
+                Customers, partners, press and AI all listen to your business, and each hears a
+                different range. The Spectrum Scan shows where you're in tune, off-beat or silent
+                with each of them, and finds the revenue routes you're not playing yet.
               </p>
               <div className="mt-9 flex flex-wrap items-center gap-4">
                 <a
@@ -135,7 +141,7 @@ function SpectrumScan() {
             </div>
             <SpectrumBars
               bands={SAMPLE}
-              caption="Sample result for a fictional brand: 12 buyer questions, 3 AIs, search on and off, 72 answers. Tap a band to read it."
+              caption="Sample result for a fictional brand. Tap a band to read it."
             />
           </div>
         </section>
@@ -148,13 +154,15 @@ function SpectrumScan() {
                 Dogs hear what we can't. So do bats. So does AI.
               </h2>
               <p className="mt-5 max-w-md text-base leading-relaxed text-black/60">
-                Every listener has its own range. AI tunes into a few frequencies: a clear account of
-                what you do, claims it can check, reviews and press it trusts, and the directories
-                it reads. Say the right thing outside that range and, to the machine, you're silent.
+                Every listener has its own range. Customers listen for a clear offer and proof.
+                Partners listen for a reason to work with you. Press and community listen for a
+                story. AI listens for facts it can check. Play outside someone's range and, to them,
+                you're silent.
               </p>
               <p className="mt-4 max-w-md text-base leading-relaxed text-black/60">
-                The Spectrum Scan measures how strong and how crisp your signal is on each of those
-                frequencies, so you know what AI hears, what it misses, and how to speak its language.
+                The scan reads two waves. Colour is how clearly your brand and offer show up. Sound
+                is how crisply your message lands with each listener. Together they show who hears
+                you, who doesn't, and what to change.
               </p>
             </div>
             <ul className="self-center">
@@ -174,8 +182,8 @@ function SpectrumScan() {
               ))}
               <li className="border-b border-black/10 py-4">
                 <div className="flex items-baseline justify-between gap-4 text-sm">
-                  <span className="font-semibold text-[var(--ot-ink)]">AI</span>
-                  <span className="text-black/50">what it can read, check and cite</span>
+                  <span className="font-semibold text-[var(--ot-ink)]">Your business</span>
+                  <span className="text-black/50">five listeners, five ranges</span>
                 </div>
                 <div className="spx-range mt-3 h-1.5" aria-hidden />
               </li>
@@ -200,15 +208,16 @@ function SpectrumScan() {
                       {band.hits} of {band.total}
                     </span>{" "}
                     {band.measure}
+                    <span className="mt-1 block text-black/45">{CHECKS[band.label]}</span>
                   </dd>
-                  <dd className="text-black/45">{bandStatus(band.hits, band.total)}</dd>
+                  <dd className="text-black/45">{bandStatusFor(band)}</dd>
                 </div>
               ))}
             </dl>
 
             <div className="mt-14 grid gap-10 border-t border-black/10 pt-10 lg:grid-cols-[1fr_1.4fr]">
               <div>
-                <h3 className="text-lg font-semibold tracking-tight">Who the AIs picked instead</h3>
+                <h3 className="text-lg font-semibold tracking-tight">Search & AI: who got recommended instead</h3>
                 <ul className="mt-5 space-y-4">
                   {RIVALS.map(([name, hits]) => (
                     <li key={name}>
@@ -255,12 +264,12 @@ function SpectrumScan() {
           </div>
         </section>
 
-        {/* What we listen for */}
+        {/* Who's listening */}
         <section className="border-t border-black/10 bg-[#F3EFE6]">
           <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
-            <SectionEyebrow tone="purple">The frequencies AI tunes into</SectionEyebrow>
-            <div className="mt-10 grid gap-px border border-black/10 bg-black/10 sm:grid-cols-2 lg:grid-cols-3">
-              {LEVERS.map(([name, q]) => (
+            <SectionEyebrow tone="purple">Who's listening</SectionEyebrow>
+            <div className="mt-10 grid gap-px border border-black/10 bg-black/10 sm:grid-cols-2 lg:grid-cols-5">
+              {LISTENING.map(([name, q]) => (
                 <div key={name} className="bg-[#F3EFE6] p-6 sm:p-7">
                   <p className="font-semibold text-[var(--ot-ink)]">{name}</p>
                   <p className="mt-2 text-sm leading-relaxed text-black/55">{q}</p>
@@ -268,8 +277,8 @@ function SpectrumScan() {
               ))}
             </div>
             <p className="mt-8 max-w-2xl text-sm leading-relaxed text-black/50">
-              <span className="font-medium text-black/70">In tune</span> means the lever shows up in
-              60% or more of what we counted. <span className="font-medium text-black/70">Off-beat</span>{" "}
+              <span className="font-medium text-black/70">In tune</span> means 60% or more of what we
+              counted for that listener came through. <span className="font-medium text-black/70">Off-beat</span>{" "}
               is 20 to 59%. <span className="font-medium text-black/70">Silent</span> is under 20%.
             </p>
           </div>
@@ -308,14 +317,15 @@ function SpectrumScan() {
             <div>
               <SectionEyebrow tone="purple">Run your scan</SectionEyebrow>
               <h2 className="mt-4 text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
-                Hear how the machines hear you.
+                Hear how your business sounds.
               </h2>
               <p className="mt-4 max-w-md text-base leading-relaxed text-black/55">
                 Free, and you don't need to book a call. Your spectrum, the counts behind it and
                 your first three fixes arrive by email within two working days.
               </p>
               <p className="mt-6 max-w-md text-sm leading-relaxed text-black/45">
-                Want the whole business looked at, not just how AI sees it? That's the{" "}
+                The free scan is a quick readout. For the full scan and a plan to act on it, there's
+                the{" "}
                 <a
                   href="/#review"
                   className="font-medium text-[var(--ot-ink)] underline underline-offset-4 hover:text-[var(--ot-blue-deep)]"
