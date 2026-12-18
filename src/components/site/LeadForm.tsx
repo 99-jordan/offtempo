@@ -206,7 +206,15 @@ export function LeadForm({
           htmlFor="consent"
           className={`text-sm${isEditorial ? " text-black/45" : " text-muted-foreground"}`}
         >
-          I agree that OffTempo may contact me about this enquiry.
+          I agree that OffTempo may contact me about this enquiry.{" "}
+          <a
+            className="underline underline-offset-2"
+            href="/legal/privacy"
+            target="_blank"
+            rel="noopener"
+          >
+            Privacy notice
+          </a>
         </label>
       </div>
       {errors.consent && (
