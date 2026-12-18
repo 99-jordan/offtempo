@@ -79,6 +79,8 @@
   --ot-rosewood: #6e2432;
   --ot-red: #b2080c;
   --ot-orange: #e23608;
+  /* "Book a free call" everywhere: the same bright orange as the work cards' numbers. Ink text, because white on this orange is too low-contrast to read comfortably. */
+  --ot-call: #ff6a00;
 
   --background: var(--ot-cream);
   --foreground: var(--ot-ink);
@@ -337,9 +339,9 @@
   padding: 0.875rem 1rem;
   font-size: 0.875rem;
   font-weight: 700;
-  color: var(--ot-cream);
+  color: var(--ot-ink);
   text-decoration: none;
-  background: var(--ot-ink);
+  background: var(--ot-call);
   transition: opacity 0.2s ease;
   white-space: nowrap;
 }
@@ -572,8 +574,8 @@
 }
 
 .home-hero__cta--primary {
-  color: var(--ot-cream);
-  background: var(--ot-electric);
+  color: var(--ot-ink);
+  background: var(--ot-call);
 }
 
 .home-hero__cta--primary:hover {
@@ -2166,3 +2168,9 @@
 @media (prefers-reduced-motion: reduce) {
   .prism__beam, .prism__inside, .prism__fan { animation: none; }
 }
+
+.ot-pill-cta--call {
+  color: var(--ot-ink);
+  background: var(--ot-call);
+}
+.ot-pill-cta--call:hover { opacity: 0.92; }

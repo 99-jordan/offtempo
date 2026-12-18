@@ -177,7 +177,7 @@ function Landing() {
             <div className="mt-12 flex flex-wrap items-center gap-4">
               <a
                 href={SITE.bookingLink}
-                className="ot-pill-cta ot-pill-cta--ink gap-2 px-7 py-3.5 text-sm font-semibold"
+                className="ot-pill-cta ot-pill-cta--call gap-2 px-7 py-3.5 text-sm font-semibold"
               >
                 Book a free call
                 <ArrowRight className="h-4 w-4" />
