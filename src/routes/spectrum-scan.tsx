@@ -6,6 +6,7 @@ import { SectionEyebrow } from "@/components/site/SectionEyebrow";
 import { useState } from "react";
 import { Prism, PrismReadout } from "@/components/site/Prism";
 import { SpectrumWaves } from "@/components/site/SpectrumWaves";
+import { ScanDialog } from "@/components/site/ScanDialog";
 import { ScanForm } from "@/components/site/ScanForm";
 
 const TITLE = "Free Spectrum Scan: who can see your business? — OffTempo";
@@ -62,10 +63,10 @@ function SpectrumHero() {
             revenue, and show which ones customers, partners and AI can actually see.
           </p>
           <div className="mt-9 flex flex-wrap items-center gap-4">
-            <a href="#scan" className="scan-hero__cta">
+            <ScanDialog className="scan-hero__cta">
               Run my free scan
               <ArrowRight className="h-4 w-4" />
-            </a>
+            </ScanDialog>
             <p className="text-sm text-white/55">No call needed. Results by email.</p>
           </div>
         </div>

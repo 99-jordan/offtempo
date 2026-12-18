@@ -2183,17 +2183,20 @@
  */
 @property --scan-a {
   syntax: "<angle>";
-  inherits: false;
+  inherits: true;
   initial-value: 0deg;
 }
+/* At rest: a clean electric-blue outline (the pill's own background shows as
+ * a 1.5px rim around the frosted label). On hover the rim crossfades to a
+ * spectrum that radiates from the cursor and follows it (--mx/--my/--scan-a are
+ * set on .glass-track by pointermove), with a soft glow outside. */
+.glass-track { display: inline-flex; --mx: 50%; --my: 50%; }
 .site-header__cta--glass {
   position: relative;
   isolation: isolate;
   color: var(--ot-ink);
-  /* near-solid frosted fill so the colour stays outside: only the ring and
-     the glow around the pill are coloured, never the inside */
-  background: transparent;
-  box-shadow: 0 6px 18px -8px rgba(10, 22, 51, 0.28);
+  background: var(--ot-electric);
+  box-shadow: 0 6px 18px -10px rgba(10, 22, 51, 0.3);
   padding: 1.5px;
   letter-spacing: -0.005em;
 }
@@ -2203,49 +2206,41 @@
   position: absolute;
   border-radius: inherit;
   pointer-events: none;
-  background: conic-gradient(from var(--scan-a), #e5243b, #ff7a1a, #ffd23f, #2fc973, #1e8cff, #5240ff, #a23bff, #e5243b);
-  animation: scan-turn 6s linear infinite;
+  background: conic-gradient(from var(--scan-a) at var(--mx) var(--my), #e5243b, #ff7a1a, #ffd23f, #2fc973, #1e8cff, #5240ff, #a23bff, #e5243b);
+  opacity: 0;
+  transition: opacity 260ms cubic-bezier(0.23, 1, 0.32, 1), transform 260ms cubic-bezier(0.23, 1, 0.32, 1);
 }
-/* the ring: a 1.5px band of spectrum around the glass */
+/* the spectrum rim, same 1.5px band as the blue one */
 .site-header__cta--glass::before {
   inset: 0;
   padding: 1.5px;
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  opacity: 0.75;
 }
-/* its glow: soft colour just outside the pill, which opens out on hover */
+/* its glow, just outside the pill */
 .site-header__cta--glass::after {
   inset: -3px;
   z-index: -1;
   filter: blur(8px);
-  opacity: 0.35;
   transform: scale(0.96);
-  transition: transform 260ms cubic-bezier(0.23, 1, 0.32, 1), opacity 260ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 .site-header__cta-label {
   position: relative;
   display: block;
   padding: calc(0.875rem - 1.5px) calc(1.15rem - 1.5px);
   border-radius: inherit;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.97), rgba(248, 245, 239, 0.94));
-  -webkit-backdrop-filter: blur(18px) saturate(180%);
-  backdrop-filter: blur(18px) saturate(180%);
+  background: linear-gradient(180deg, #fff, #f8f5ef);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -1px 0 rgba(10, 22, 51, 0.06);
 }
-@keyframes scan-turn { to { --scan-a: 360deg; } }
 @media (hover: hover) and (pointer: fine) {
   .site-header__cta--glass:hover { opacity: 1; transform: translateY(-1px); }
-  .site-header__cta--glass:hover::after { transform: scale(1.12); opacity: 0.5; }
-  .site-header__cta--glass:hover::before { opacity: 1; }
+  .site-header__cta--glass:hover::before { opacity: 0.9; }
+  .site-header__cta--glass:hover::after { opacity: 0.28; transform: scale(1.05); }
 }
 .site-header__cta--glass:focus-visible { outline: 2px solid var(--ot-electric); outline-offset: 4px; }
 @media (prefers-reduced-motion: reduce) {
-  .site-header__cta--glass::before, .site-header__cta--glass::after { animation: none; }
-}
-@media (prefers-reduced-transparency: reduce) {
-  .site-header__cta--glass .site-header__cta-label { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .site-header__cta--glass::before, .site-header__cta--glass::after { transition: opacity 120ms linear; }
 }
 
 /* Book a free call: a calendar that opens on the page */
@@ -2314,3 +2309,25 @@
 @media (max-width: 520px) {
   .bookcall__fields { grid-template-columns: 1fr; }
 }
+
+/* The header pill can be a button (Book a meeting on the Spectrum page) */
+button.site-header__cta { border: 0; font: inherit; font-size: 0.875rem; font-weight: 700; cursor: pointer; }
+
+/* Scan form in a pop-up, with speak-your-answer buttons */
+.bookcall--scan { width: min(620px, calc(100vw - 2rem)); }
+.bookcall__sub { margin-top: 0.5rem; font-size: 0.95rem; line-height: 1.5; color: rgba(10, 22, 51, 0.6); max-width: 32rem; }
+.dictate { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 0.5rem; }
+.dictate__btn {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.35rem 0.75rem; border-radius: 999px; border: 1px solid rgba(10, 22, 51, 0.14);
+  background: #fff; color: var(--ot-ink); font-size: 0.78rem; font-weight: 600; cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, transform 120ms ease;
+}
+.dictate__btn:active { transform: scale(0.97); }
+.dictate__btn:focus-visible { outline: 2px solid var(--ot-electric); outline-offset: 2px; }
+.dictate__btn.is-on { background: var(--ot-electric); border-color: var(--ot-electric); color: #fff; }
+.dictate__btn.is-on svg { animation: dictate-pulse 1.2s ease-in-out infinite; }
+@keyframes dictate-pulse { 50% { opacity: 0.35; } }
+.dictate__note { font-size: 0.78rem; color: rgba(10, 22, 51, 0.5); }
+@media (hover: hover) and (pointer: fine) { .dictate__btn:not(.is-on):hover { border-color: var(--ot-electric); color: var(--ot-electric); } }
+@media (prefers-reduced-motion: reduce) { .dictate__btn.is-on svg { animation: none; } }

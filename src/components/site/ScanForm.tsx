@@ -2,6 +2,7 @@ import { useState } from "react";
 import { z } from "zod";
 import { submitLead } from "@/lib/leads";
 import { SITE } from "@/lib/site-config";
+import { Dictate } from "@/components/site/Dictate";
 
 const websitePattern = /^(https?:\/\/)?([a-z0-9-]+\.)+[a-z]{2,}(\/[^\s]*)?$/i;
 
@@ -61,7 +62,8 @@ function Field({
   );
 }
 
-export function ScanForm() {
+export function ScanForm({ idPrefix = "" }: { idPrefix?: string } = {}) {
+  const id = (k: string) => `${idPrefix}scan_${k}`;
   const [values, setValues] = useState(EMPTY);
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
@@ -121,18 +123,18 @@ export function ScanForm() {
   return (
     <form onSubmit={onSubmit} noValidate>
       <div className="grid gap-5 sm:grid-cols-2">
-        <Field id="scan_name" label="Name" error={errors.full_name}>
+        <Field id={id("name")} label="Name" error={errors.full_name}>
           <input
-            id="scan_name"
+            id={id("name")}
             className={fieldClass}
             value={values.full_name}
             onChange={(e) => set("full_name", e.target.value)}
             autoComplete="name"
           />
         </Field>
-        <Field id="scan_email" label="Email" error={errors.email}>
+        <Field id={id("email")} label="Email" error={errors.email}>
           <input
-            id="scan_email"
+            id={id("email")}
             type="email"
             className={fieldClass}
             value={values.email}
@@ -143,9 +145,9 @@ export function ScanForm() {
       </div>
 
       <div className="mt-5">
-        <Field id="scan_website" label="Your website" error={errors.website}>
+        <Field id={id("website")} label="Your website" error={errors.website}>
           <input
-            id="scan_website"
+            id={id("website")}
             className={fieldClass}
             placeholder="yourbrand.com"
             value={values.website}
@@ -156,39 +158,41 @@ export function ScanForm() {
       </div>
 
       <div className="mt-5">
-        <Field id="scan_offer" label="What do you sell, and who buys it?" error={errors.offer}>
+        <Field id={id("offer")} label="What do you sell, and who buys it?" error={errors.offer}>
           <textarea
-            id="scan_offer"
+            id={id("offer")}
             rows={3}
             className={fieldClass}
             placeholder="e.g. Sustainable surf trips for UK beginners aged 25 to 40"
             value={values.offer}
             onChange={(e) => set("offer", e.target.value)}
           />
+          <Dictate value={values.offer} onChange={(v) => set("offer", v)} label="what you sell and who buys it" />
         </Field>
       </div>
 
       <div className="mt-5">
         <Field
-          id="scan_rivals"
+          id={id("rivals")}
           label="Who do you lose deals to?"
           hint="(optional, up to three)"
           error={errors.rivals}
         >
           <input
-            id="scan_rivals"
+            id={id("rivals")}
             className={fieldClass}
             placeholder="rivalone.com, rivaltwo.com"
             value={values.rivals}
             onChange={(e) => set("rivals", e.target.value)}
           />
+          <Dictate value={values.rivals} onChange={(v) => set("rivals", v)} label="who you lose deals to" />
         </Field>
       </div>
 
       <div aria-hidden="true" className="absolute left-[-9999px] h-0 w-0 overflow-hidden">
-        <label htmlFor="scan_hp">Leave this field empty</label>
+        <label htmlFor={id("hp")}>Leave this field empty</label>
         <input
-          id="scan_hp"
+          id={id("hp")}
           tabIndex={-1}
           autoComplete="off"
           value={honeypot}
@@ -198,13 +202,13 @@ export function ScanForm() {
 
       <div className="mt-6 flex items-start gap-3">
         <input
-          id="scan_consent"
+          id={id("consent")}
           type="checkbox"
           checked={values.consent}
           onChange={(e) => set("consent", e.target.checked)}
           className="mt-0.5 h-4 w-4 accent-[var(--ot-electric)]"
         />
-        <label htmlFor="scan_consent" className="text-sm text-black/45">
+        <label htmlFor={id("consent")} className="text-sm text-black/45">
           Email me my scan. OffTempo may follow up about it once.{" "}
           <a
             className="underline underline-offset-2"
