@@ -54,7 +54,7 @@ const inputClass =
   "w-full border border-border bg-surface px-3 py-2.5 text-sm outline-none transition-colors focus:border-accent focus:ring-1 focus:ring-accent";
 
 const editorialInputClass =
-  "w-full border-0 border-b border-black/15 bg-transparent px-0 py-2.5 text-sm text-[var(--ot-ink)] outline-none transition-colors placeholder:text-black/30 focus:border-[#059669] focus:ring-0";
+  "w-full border-0 border-b border-black/15 bg-transparent px-0 py-2.5 text-sm text-[var(--ot-ink)] outline-none transition-colors placeholder:text-black/30 focus:border-[var(--ot-electric)] focus:ring-0";
 
 export function LeadForm({
   sourcePage = "/",
