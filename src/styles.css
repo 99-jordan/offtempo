@@ -1983,16 +1983,22 @@
  * now and then a soft glint runs out along each line.
  * Composite-only (transform + opacity); the shimmer pauses off screen.
  */
+/* One continuous run of light: the beam travels at a steady pace, slows a touch in the glass, and the colours shoot out the moment it reaches the far face. */
 .prism3d__beam {
-  animation: pz-travel 760ms var(--pz-ease-out) backwards;
+  animation: pz-travel 620ms linear backwards;
 }
-.prism3d__flare--entry { transform-origin: var(--entry-x) var(--entry-y); animation: pz-flare 520ms 560ms var(--pz-ease-out) backwards; }
-.prism3d__inner { animation: pz-fade 320ms 640ms var(--pz-ease-out) backwards; }
-.prism3d__flare--exit { transform-origin: var(--exit-x) var(--exit-y); animation: pz-flare 520ms 820ms var(--pz-ease-out) backwards; }
+.prism3d__flare--entry { transform-origin: var(--entry-x) var(--entry-y); animation: pz-flare 520ms 600ms var(--pz-ease-out) backwards; }
+.prism3d__sweep, .prism3d__sweepin { position: absolute; inset: 0; }
+.prism3d__sweep {
+  overflow: hidden;
+  animation: pz-sweep 240ms 620ms linear backwards;
+}
+.prism3d__sweepin { animation: pz-sweep-in 240ms 620ms linear backwards; }
+.prism3d__flare--exit { transform-origin: var(--exit-x) var(--exit-y); animation: pz-flare 520ms 840ms var(--pz-ease-out) backwards; }
 .prism3d__band {
   transform-origin: var(--exit-x) var(--exit-y);
-  animation: pz-shoot 1000ms calc(860ms + var(--i) * 40ms) var(--pz-ease-out) backwards;
-  /* Its own layer for good: the blurred light is rasterised once, so the entrance, shimmer and hover are compositor-only (hover raster time measured 1.5s to 23ms). */
+  animation: pz-shoot 1000ms calc(850ms + var(--i) * 20ms) var(--pz-ease-out) backwards;
+  /* Its own layer for good: the blurred light is rasterised once, so the entrance, glints and hover are compositor-only (hover raster time measured 1.5s to 23ms). */
   will-change: transform, opacity;
 }
 .prism3d__floorlight { animation: pz-fade 900ms 1500ms var(--pz-ease-out) backwards; }
@@ -2022,6 +2028,17 @@
 .prism3d[data-paused] .prism3d__glint { animation-play-state: paused; }
 
 @keyframes pz-travel { from { transform: translate(calc(var(--dx) * var(--k, 1) * 1px), calc(var(--dy) * var(--k, 1) * 1px)); } }
+/* The window's right edge runs from the entry point to the exit point (then lets go: nothing lies beyond it inside the glass); its content counter-moves so it stays put */
+@keyframes pz-sweep {
+  0% { transform: translateX(calc(var(--entry-x) - 100%)); }
+  99.9% { transform: translateX(calc(var(--exit-x) - 100%)); }
+  100% { transform: none; }
+}
+@keyframes pz-sweep-in {
+  0% { transform: translateX(calc(100% - var(--entry-x))); }
+  99.9% { transform: translateX(calc(100% - var(--exit-x))); }
+  100% { transform: none; }
+}
 @keyframes pz-flare { from { transform: scale(0.6); opacity: 0; } }
 @keyframes pz-fade { from { opacity: 0; } }
 @keyframes pz-shoot { from { transform: scale(0.08); opacity: 0; } 30% { opacity: 1; } }
@@ -2038,7 +2055,7 @@
   fill: #fff; font-size: 22px; font-weight: 500; letter-spacing: 0.01em;
   opacity: 0; pointer-events: none; transition: opacity 180ms ease;
 }
-.prism3d__label[data-on] { opacity: 1 !important; font-weight: 600; paint-order: stroke; stroke: rgba(5, 8, 20, 0.55); stroke-width: 4px; }
+.prism3d__label[data-on] { opacity: 1 !important; font-weight: 600; }
 
 .prism3d-readout__chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .prism3d-readout__chips button {
@@ -2080,7 +2097,8 @@
 @media (prefers-reduced-motion: reduce) {
   /* Gentler, not gone: the light still fades in, nothing moves */
   .prism3d__beam, .prism3d__flare--entry, .prism3d__flare--exit, .prism3d__band { animation-name: pz-fade; }
-  .prism3d__glint { animation: none; }
+  .prism3d__glint, .prism3d__sweep, .prism3d__sweepin { animation: none; }
+  .prism3d__inner { animation: pz-fade 400ms 500ms ease backwards; }
 }
 
 [data-status="Bright"] { color: var(--ot-ink); }
