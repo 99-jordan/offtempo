@@ -3,7 +3,8 @@ import { ArrowRight } from "lucide-react";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { SectionEyebrow } from "@/components/site/SectionEyebrow";
-import { Prism } from "@/components/site/Prism";
+import { useState } from "react";
+import { Prism, PrismReadout } from "@/components/site/Prism";
 import { SpectrumWaves } from "@/components/site/SpectrumWaves";
 import { ScanForm } from "@/components/site/ScanForm";
 
@@ -41,40 +42,48 @@ const STEPS = [
   ],
 ] as const;
 
+function SpectrumHero() {
+  const [active, setActive] = useState<number | null>(null);
+  return (
+    <section className="scan-hero">
+      <div className="scan-hero__art" aria-hidden={false}>
+        <Prism active={active} onActive={setActive} />
+      </div>
+      <div className="scan-hero__inner">
+        <div className="scan-hero__copy">
+          <p className="scan-hero__eyebrow">Free Spectrum Scan</p>
+          <h1 className="scan-hero__title">
+            <span>Who can</span>
+            <br />
+            see your business?
+          </h1>
+          <p className="scan-hero__lede">
+            We check seven parts of your business, from your own team out to your biggest untapped
+            revenue, and show which ones customers, partners and AI can actually see.
+          </p>
+          <div className="mt-9 flex flex-wrap items-center gap-4">
+            <a href="#scan" className="scan-hero__cta">
+              Run my free scan
+              <ArrowRight className="h-4 w-4" />
+            </a>
+            <p className="text-sm text-white/55">No call needed. Results by email.</p>
+          </div>
+        </div>
+        <div className="scan-hero__readout">
+          <PrismReadout active={active} onActive={setActive} />
+          <p className="scan-hero__note">Sample result for a fictional brand. Hover or tap a colour to read it.</p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function SpectrumScan() {
   return (
     <div className="min-h-screen bg-[var(--ot-cream)]">
       <Header />
       <main>
-        {/* Hero */}
-        <section className="relative overflow-hidden">
-          <div className="relative mx-auto grid max-w-6xl gap-12 px-5 pb-16 pt-32 sm:px-8 sm:pb-24 sm:pt-40 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-14">
-            <div>
-              <SectionEyebrow tone="purple">Free Spectrum Scan</SectionEyebrow>
-              <h1 className="mt-5 max-w-xl text-4xl font-semibold leading-[1.05] tracking-[-0.035em] text-[var(--ot-ink)] sm:text-[3.4rem]">
-                <span className="font-normal">Who can</span>
-                <br />
-                see your business?
-              </h1>
-              <p className="mt-6 max-w-lg text-base leading-relaxed text-black/60 sm:text-lg">
-                Shine your business through a prism and it splits into seven colours: from what
-                happens inside, out to the biggest revenue you're not making yet. The scan shows
-                which come through bright, which are faint, and which are dark.
-              </p>
-              <div className="mt-9 flex flex-wrap items-center gap-4">
-                <a
-                  href="#scan"
-                  className="ot-pill-cta ot-pill-cta--ink gap-2 px-7 py-3.5 text-sm font-semibold"
-                >
-                  Run my free scan
-                  <ArrowRight className="h-4 w-4" />
-                </a>
-                <p className="text-sm text-black/45">No call needed. Results by email.</p>
-              </div>
-            </div>
-            <Prism caption="Sample result for a fictional brand. Tap a colour to read it." />
-          </div>
-        </section>
+        <SpectrumHero />
 
         {/* Who can see you */}
         <section className="border-t border-black/10">
@@ -84,9 +93,9 @@ function SpectrumScan() {
                 Seven colours. Seven audiences.
               </h2>
               <p className="max-w-lg text-base leading-relaxed text-black/60">
-                Red light has long, slow waves: that's what's closest to you, the inside of the
-                business. Violet has the shortest waves and carries the most energy, just like your
-                biggest untapped revenue. Each wave below is as tall as that colour comes through.
+                Red is closest to you: the inside of the business. Violet carries the most energy:
+                your biggest untapped revenue. Each wave is as tall as that part of the business
+                comes through.
               </p>
             </div>
             <div className="mt-12">
