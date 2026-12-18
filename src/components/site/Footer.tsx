@@ -1,4 +1,5 @@
 import { SITE } from "@/lib/site-config";
+import { LEGAL, LEGAL_DOCS } from "@/lib/legal-config";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -87,13 +88,34 @@ export function Footer() {
         </div>
 
         <div className="mt-12 border-t border-border pt-6">
-          <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground">
-            {SITE.name} does not guarantee revenue, rankings, lead volume or specific commercial
-            outcomes. Recommendations are grounded in available evidence and professional judgement;
-            outcomes depend on the business, market and execution environment.
-          </p>
-          <p className="mt-4 text-sm text-muted-foreground">
-            © {year} {SITE.name}. All rights reserved.
+          <nav
+            aria-label="Legal"
+            className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted-foreground"
+          >
+            {LEGAL_DOCS.slice(1).map((d) => (
+              <a key={d.href} className="hover:text-foreground" href={d.href}>
+                {d.label}
+              </a>
+            ))}
+          </nav>
+          <p className="mt-4 max-w-3xl text-sm leading-relaxed text-muted-foreground">
+            © {year} {LEGAL.entityName || SITE.name}. All rights reserved.
+            {LEGAL.entityName ? (
+              <>
+                {" "}
+                {SITE.name} is a trading name of {LEGAL.entityName}
+                {LEGAL.companyNumber
+                  ? `, registered in ${LEGAL.registeredIn}, company number ${LEGAL.companyNumber}`
+                  : ""}
+                {LEGAL.address
+                  ? `. ${LEGAL.entityType === "company" ? "Registered office" : "Address"}: ${LEGAL.address}`
+                  : ""}
+                .
+              </>
+            ) : null}{" "}
+            <a className="underline underline-offset-4 hover:text-foreground" href="/legal">
+              Company and legal information
+            </a>
           </p>
         </div>
       </div>

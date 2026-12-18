@@ -19,9 +19,22 @@ export function ApproachFooter() {
         </nav>
       </div>
       <p className="ap-footer__legal">
-        {SITE.name} does not guarantee revenue, rankings, lead volume or specific commercial
-        outcomes. Recommendations rest on available evidence and professional judgement. © 2026{" "}
-        {SITE.name}.
+        © 2026 {SITE.name}.{" "}
+        <a className="underline underline-offset-2 hover:text-white" href="/legal/terms-of-business">
+          Terms of business
+        </a>{" "}
+        ·{" "}
+        <a className="underline underline-offset-2 hover:text-white" href="/legal/privacy">
+          Privacy
+        </a>{" "}
+        ·{" "}
+        <a className="underline underline-offset-2 hover:text-white" href="/legal/cookies">
+          Cookies
+        </a>{" "}
+        ·{" "}
+        <a className="underline underline-offset-2 hover:text-white" href="/legal">
+          Legal
+        </a>
       </p>
     </footer>
   );

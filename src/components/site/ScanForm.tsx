@@ -205,7 +205,15 @@ export function ScanForm() {
           className="mt-0.5 h-4 w-4 accent-[var(--ot-electric)]"
         />
         <label htmlFor="scan_consent" className="text-sm text-black/45">
-          Email me my scan. OffTempo may follow up about it once.
+          Email me my scan. OffTempo may follow up about it once.{" "}
+          <a
+            className="underline underline-offset-2"
+            href="/legal/privacy"
+            target="_blank"
+            rel="noopener"
+          >
+            Privacy notice
+          </a>
         </label>
       </div>
       {errors.consent && (
