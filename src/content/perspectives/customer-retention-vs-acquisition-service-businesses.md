@@ -1,7 +1,3 @@
-# The Case for Keeping Customers Instead of Constantly Finding New Ones
-
-*New business gets the attention. The commercial value of the work that comes afterwards is much easier to overlook.*
-
 Every Monday, a small consultancy reviews its pipeline. There are enquiries to chase, proposals awaiting decisions, and a particularly promising lead that might become its biggest project of the quarter.
 
 The same meeting may never mention the customer whose contract ends in six weeks. Everyone assumes the work is going well, until the renewal doesn't happen.

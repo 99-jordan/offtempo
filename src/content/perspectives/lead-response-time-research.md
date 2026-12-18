@@ -1,7 +1,3 @@
-# What the Research Actually Says About Lead Response Time
-
-*The five-minute rule has a real source. It also has limitations that rarely survive the sales pitch.*
-
 A potential client sends a detailed enquiry at 4:47pm on Friday. They need help, they have a budget, and they have taken the time to explain the problem.
 
 An automated email arrives immediately: *Thanks for getting in touch. Someone will respond shortly.*
