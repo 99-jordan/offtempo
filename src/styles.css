@@ -2003,7 +2003,7 @@
  * the white beam runs along its own line into the glass, the glass catches,
  * and the seven colours shoot out along theirs (uniform scale from the exit
  * point keeps every line on its true angle). After that the light only lives:
- * each line breathes a little, and now and then a soft glint runs out along it.
+ * now and then a soft glint runs out along each line.
  * Composite-only (transform + opacity); the shimmer pauses off screen.
  */
 .prism3d__beam {
@@ -2020,11 +2020,7 @@
 }
 .prism3d__floorlight { animation: pz-fade 900ms 1500ms var(--pz-ease-out) backwards; }
 
-/* Shimmer: slow and small, each colour on its own period so they never pulse in step */
-.prism3d__bandin {
-  will-change: opacity;
-  animation: pz-breathe calc(4200ms + var(--i) * 530ms) calc(2000ms + var(--i) * 170ms) ease-in-out infinite alternate;
-}
+/* Shimmer: now and then a soft glint runs out along each colour, each on its own period so they never pulse in step. (A breathing opacity on every colour was tried and cost a third more frame time, so the glints carry it alone.) */
 .prism3d__glint {
   /* placed in picture units (--ex, --ey) scaled by --k, so it sits exactly on its line */
   --u: calc(var(--k, 1) * 1px);
@@ -2042,18 +2038,16 @@
   opacity: 0;
   pointer-events: none;
   will-change: transform, opacity;
-  animation: pz-glint calc(7000ms + var(--i) * 610ms) calc(2300ms + var(--i) * 900ms) cubic-bezier(0.25, 0.1, 0.25, 1) infinite;
+  animation: pz-glint calc(5600ms + var(--i) * 530ms) calc(2200ms + var(--i) * 700ms) cubic-bezier(0.25, 0.1, 0.25, 1) infinite;
 }
 .prism3d__glintwrap { position: absolute; inset: 0; transition: opacity 180ms ease; }
 .prism3d[data-active] .prism3d__glintwrap:not([data-on]) { opacity: 0; }
-.prism3d[data-paused] .prism3d__bandin,
 .prism3d[data-paused] .prism3d__glint { animation-play-state: paused; }
 
 @keyframes pz-travel { from { transform: translate(calc(var(--dx) * var(--k, 1) * 1px), calc(var(--dy) * var(--k, 1) * 1px)); } }
 @keyframes pz-flare { from { transform: scale(0.6); opacity: 0; } }
 @keyframes pz-fade { from { opacity: 0; } }
 @keyframes pz-shoot { from { transform: scale(0.08); opacity: 0; } 30% { opacity: 1; } }
-@keyframes pz-breathe { from { opacity: 1; } to { opacity: 0.8; } }
 @keyframes pz-glint {
   0% { transform: rotate(var(--a)) translateX(0); opacity: 0; }
   6% { opacity: calc(0.75 * var(--g)); }
@@ -2109,7 +2103,7 @@
 @media (prefers-reduced-motion: reduce) {
   /* Gentler, not gone: the light still fades in, nothing moves */
   .prism3d__beam, .prism3d__flare--entry, .prism3d__flare--exit, .prism3d__band { animation-name: pz-fade; }
-  .prism3d__bandin, .prism3d__glint { animation: none; }
+  .prism3d__glint { animation: none; }
 }
 
 [data-status="Bright"] { color: var(--ot-ink); }

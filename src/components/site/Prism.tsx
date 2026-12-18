@@ -3,12 +3,12 @@ import { SPECTRUM, statusOf, strength, type SpectrumBand } from "@/data/spectrum
 
 /**
  * Spectrum Scan hero visual. A beam of white light (the business) travels in
- * a straight line into a glass prism, bends as it enters, and comes out the
- * far face as seven colours. Each colour is traced with Snell's law, so it
- * leaves on its own straight line at its own angle: red bends least, violet
- * most. The prism hangs point-down, which is what sends the colours upward,
- * so the biggest untapped revenue (violet) rises highest. Dispersion is
- * exaggerated so the seven lines can be read. Hover, focus or tap a colour.
+ * a straight line into a glass prism standing on the floor, bends as it
+ * enters, and comes out the far face as seven colours. Each colour is traced
+ * with Snell's law, so it leaves on its own straight line at its own angle:
+ * red bends least and rides highest, violet bends most. Red is the widest
+ * beam, violet the finest. Dispersion is exaggerated so the seven can be
+ * read. Hover, focus or tap a colour.
  */
 
 const VW = 1600;
@@ -23,18 +23,18 @@ const unit = (p: P): P => mul(p, 1 / Math.hypot(p[0], p[1]));
 const lerp = (p: P, q: P, t: number): P => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t];
 const pts = (...ps: P[]) => ps.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ");
 
-// Prism, point down: front face TL TR V, back face offset by D (three-quarter view from above)
-const TL: P = [285, 178];
-const TR: P = [545, 178];
-const V: P = [415, 500];
+// Prism, point up, standing on the floor: front face A B C, back face offset by D (three-quarter view)
+const A: P = [410, 150];
+const B: P = [280, 478];
+const C: P = [540, 478];
 const D: P = [96, -42];
-const TL2 = add(TL, D);
-const TR2 = add(TR, D);
-const V2 = add(V, D);
-const FLOOR = 600;
+const A2 = add(A, D);
+const B2 = add(B, D);
+const C2 = add(C, D);
+const FLOOR = 478;
 
-const BEAM_FROM: P = [-60, 200];
-const ENTRY = lerp(TL, V, 0.4);
+const BEAM_FROM: P = [-60, 450];
+const ENTRY = lerp(A, B, 0.5);
 const BEAM_DIR = unit(sub(ENTRY, BEAM_FROM));
 const BEAM_LEN = Math.hypot(ENTRY[0] - BEAM_FROM[0], ENTRY[1] - BEAM_FROM[1]);
 
@@ -56,21 +56,23 @@ const outward = (a: P, b: P, side: number): P => {
   const n: P = [e[1], -e[0]];
   return n[0] * side < 0 ? mul(n, -1) : n;
 };
-const N_LEFT = outward(TL, V, -1);
-const N_RIGHT = outward(TR, V, 1);
+const N_LEFT = outward(A, B, -1);
+const N_RIGHT = outward(A, C, 1);
 
 // Refractive index per colour, red to violet (spread exaggerated so the lines separate)
-const N_RED = 1.3;
-const N_VIOLET = 1.75;
-const FAR = 2400;
+const N_RED = 1.28;
+const N_VIOLET = 1.6;
+const FAR = 1500;
 
 const RAYS = SPECTRUM.map((_, i) => {
   const n = N_RED + ((N_VIOLET - N_RED) * i) / (SPECTRUM.length - 1);
   const inside = refract(BEAM_DIR, N_LEFT, 1 / n);
-  const exit = cross(ENTRY, inside, TR, V);
+  const exit = cross(ENTRY, inside, A, C);
   const dir = refract(inside, mul(N_RIGHT, -1), n);
   const far = add(exit, mul(dir, FAR));
-  return { exit, dir, far, angle: (Math.atan2(dir[1], dir[0]) * 180) / Math.PI };
+  // red the widest beam, violet the finest
+  const width = 8 - i * 1.05;
+  return { exit, dir, far, width, angle: (Math.atan2(dir[1], dir[0]) * 180) / Math.PI };
 });
 const EXIT = lerp(RAYS[0]!.exit, RAYS[RAYS.length - 1]!.exit, 0.5);
 
@@ -125,11 +127,20 @@ const RayLayer = memo(function RayLayer({ i, on }: { i: number; on: boolean }) {
     >
       <div className="prism3d__bandin">
         <svg {...SVG_PROPS} aria-hidden>
+          <defs>
+            <clipPath id={`pz-air-${i}`}>
+              <rect x="-200" y="-600" width={VW + 1400} height={FLOOR + 600} />
+            </clipPath>
+          </defs>
+          <g clipPath={`url(#pz-air-${i})`}>
           {/* bloom: the light's soft glow in the air */}
-          <line x1={r.exit[0]} y1={r.exit[1]} x2={r.far[0]} y2={r.far[1]} stroke={`url(#pz-ray-${b.key})`} strokeWidth="22" opacity={g * 0.34} filter="url(#pz-glow)" />
+          <line x1={r.exit[0]} y1={r.exit[1]} x2={r.far[0]} y2={r.far[1]} stroke={`url(#pz-ray-${b.key})`} strokeWidth={r.width * 4.5} opacity={g * 0.32} filter="url(#pz-glow)" />
           {/* the line itself */}
-          <line x1={r.exit[0]} y1={r.exit[1]} x2={r.far[0]} y2={r.far[1]} stroke={`url(#pz-ray-${b.key})`} strokeWidth="5" opacity={g * 0.5} filter="url(#pz-soft)" />
-          <line x1={r.exit[0]} y1={r.exit[1]} x2={r.far[0]} y2={r.far[1]} stroke={`url(#pz-core-${b.key})`} strokeWidth="1.6" opacity={0.55 + g * 0.45} strokeLinecap="round" />
+          <line x1={r.exit[0]} y1={r.exit[1]} x2={r.far[0]} y2={r.far[1]} stroke={`url(#pz-ray-${b.key})`} strokeWidth={r.width * 1.9} opacity={g * 0.55} filter="url(#pz-soft)" />
+          <line x1={r.exit[0]} y1={r.exit[1]} x2={r.far[0]} y2={r.far[1]} stroke={`url(#pz-core-${b.key})`} strokeWidth={r.width} opacity={0.55 + g * 0.45} />
+          {/* hot centre of the beam */}
+          <line x1={r.exit[0]} y1={r.exit[1]} x2={r.far[0]} y2={r.far[1]} stroke={`url(#pz-hot-${b.key})`} strokeWidth={Math.max(0.8, r.width * 0.3)} opacity={0.5 + g * 0.4} />
+          </g>
         </svg>
       </div>
     </div>
@@ -214,10 +225,10 @@ export function Prism({
             <filter id="pz-glow-xl" x="-50%" y="-50%" width="200%" height="200%">
               <feGaussianBlur stdDeviation="30" />
             </filter>
-            <filter id="pz-glow" x="-50%" y="-50%" width="200%" height="200%">
+            <filter id="pz-glow" filterUnits="userSpaceOnUse" x="-80" y="-120" width="1760" height="1140">
               <feGaussianBlur stdDeviation="9" />
             </filter>
-            <filter id="pz-soft" x="-20%" y="-20%" width="140%" height="140%">
+            <filter id="pz-soft" filterUnits="userSpaceOnUse" x="-80" y="-120" width="1760" height="1140">
               <feGaussianBlur stdDeviation="2.2" />
             </filter>
             {SPECTRUM.map((b, i) => {
@@ -232,6 +243,11 @@ export function Prism({
                     <stop offset="1" stopColor={b.hex} stopOpacity="0.35" />
                   </linearGradient>
                   {/* the core runs white-hot out of the glass, then takes its colour */}
+                  <linearGradient id={`pz-hot-${b.key}`} {...line} x2={end[0]} y2={end[1]}>
+                    <stop offset="0" stopColor="#fff" />
+                    <stop offset="0.4" stopColor={`color-mix(in srgb, ${b.hex} 45%, #fff)`} stopOpacity="0.8" />
+                    <stop offset="1" stopColor={`color-mix(in srgb, ${b.hex} 70%, #fff)`} stopOpacity="0.2" />
+                  </linearGradient>
                   <linearGradient id={`pz-core-${b.key}`} {...line} x2={end[0]} y2={end[1]}>
                     <stop offset="0" stopColor="#fff" />
                     <stop offset="0.06" stopColor={`color-mix(in srgb, ${b.hex} 55%, #fff)`} />
@@ -246,18 +262,35 @@ export function Prism({
               <stop offset="0.35" stopColor="#fff" stopOpacity="0.75" />
               <stop offset="1" stopColor="#fff" stopOpacity="1" />
             </linearGradient>
-            <linearGradient id="pz-front" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stopColor="#dff3ff" stopOpacity="0.26" />
-              <stop offset="0.5" stopColor="#bfe3ff" stopOpacity="0.06" />
-              <stop offset="1" stopColor="#8fc9ff" stopOpacity="0.16" />
+            {/* glass: clear in the middle, brighter toward the edges (Fresnel), darker where it is thickest */}
+            <linearGradient id="pz-front" gradientUnits="userSpaceOnUse" x1={B[0]} y1={A[1]} x2={C[0]} y2={B[1]}>
+              <stop offset="0" stopColor="#e6f4ff" stopOpacity="0.2" />
+              <stop offset="0.35" stopColor="#b9dcff" stopOpacity="0.05" />
+              <stop offset="0.7" stopColor="#9cc8ff" stopOpacity="0.07" />
+              <stop offset="1" stopColor="#d4ecff" stopOpacity="0.2" />
             </linearGradient>
-            <linearGradient id="pz-side" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stopColor="#cfe9ff" stopOpacity="0.14" />
-              <stop offset="1" stopColor="#7fb6ff" stopOpacity="0.04" />
+            <linearGradient id="pz-depth" gradientUnits="userSpaceOnUse" x1="0" y1={A[1]} x2="0" y2={B[1]}>
+              <stop offset="0" stopColor="#0b1a33" stopOpacity="0" />
+              <stop offset="1" stopColor="#06101f" stopOpacity="0.45" />
             </linearGradient>
-            <linearGradient id="pz-top" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0" stopColor="#e8f6ff" stopOpacity="0.32" />
-              <stop offset="1" stopColor="#9fd2ff" stopOpacity="0.14" />
+            <linearGradient id="pz-side" gradientUnits="userSpaceOnUse" x1={A[0]} y1={A[1]} x2={C2[0]} y2={C2[1]}>
+              <stop offset="0" stopColor="#d8eeff" stopOpacity="0.16" />
+              <stop offset="0.5" stopColor="#8fbfff" stopOpacity="0.04" />
+              <stop offset="1" stopColor="#c6e4ff" stopOpacity="0.12" />
+            </linearGradient>
+            <linearGradient id="pz-streak" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stopColor="#fff" stopOpacity="0" />
+              <stop offset="0.5" stopColor="#fff" stopOpacity="0.5" />
+              <stop offset="1" stopColor="#fff" stopOpacity="0" />
+            </linearGradient>
+            <radialGradient id="pz-caustic">
+              <stop offset="0" stopColor="#fff" stopOpacity="0.5" />
+              <stop offset="1" stopColor="#fff" stopOpacity="0" />
+            </radialGradient>
+            <linearGradient id="pz-rainbow" x1="0" y1="0" x2="1" y2="0">
+              {SPECTRUM.map((b, i) => (
+                <stop key={b.key} offset={i / (SPECTRUM.length - 1)} stopColor={b.hex} />
+              ))}
             </linearGradient>
             <radialGradient id="pz-flare">
               <stop offset="0" stopColor="#fff" stopOpacity="1" />
@@ -276,7 +309,10 @@ export function Prism({
               <rect x="-200" y={FLOOR} width={VW + 400} height={VH - FLOOR} fill="url(#pz-reflect-fade)" />
             </mask>
             <clipPath id="pz-front-clip">
-              <polygon points={pts(TL, TR, V)} />
+              <polygon points={pts(A, B, C)} />
+            </clipPath>
+            <clipPath id="pz-side-clip">
+              <polygon points={pts(A, C, C2, A2)} />
             </clipPath>
             <clipPath id="pz-below-floor">
               <rect x="-200" y={FLOOR} width={VW + 400} height={VH} />
@@ -284,8 +320,11 @@ export function Prism({
           </defs>
           <rect x="-200" y={FLOOR} width={VW + 400} height={VH - FLOOR} fill="url(#pz-floor)" />
           <rect x="-200" y={FLOOR} width={VW + 400} height="1" fill="#fff" opacity="0.07" />
-          {/* the prism floats; its shadow sits soft on the floor */}
-          <ellipse cx={V[0] + 40} cy={FLOOR + 8} rx="170" ry="13" fill="#000" opacity="0.5" filter="url(#pz-glow)" />
+          {/* the prism stands on the floor: contact shadow, the glass's own focused light, and a faint rainbow where stray light lands */}
+          <polygon points={pts(B, C, add(C, [150, 26]), add(B, [70, 34]))} fill="#000" opacity="0.45" filter="url(#pz-glow)" />
+          <polygon points={pts(B, C, C2, B2)} fill="#000" opacity="0.5" filter="url(#pz-soft)" />
+          <ellipse cx={(B[0] + C[0]) / 2 + 70} cy={FLOOR + 14} rx="70" ry="7" fill="url(#pz-caustic)" filter="url(#pz-soft)" />
+          <ellipse cx={C[0] + 120} cy={FLOOR + 16} rx="90" ry="6" fill="url(#pz-rainbow)" opacity="0.28" filter="url(#pz-glow)" />
         </svg>
 
         {/* a faint mirror image of the lines in the glossy floor */}
@@ -294,7 +333,7 @@ export function Prism({
             <g clipPath="url(#pz-below-floor)" mask="url(#pz-reflect-mask)" opacity="0.22" filter="url(#pz-glow)">
               <g transform={`translate(0 ${FLOOR * 2}) scale(1 -1)`}>
                 {RAYS.map((r, i) => (
-                  <line key={i} x1={r.exit[0]} y1={r.exit[1]} x2={r.far[0]} y2={r.far[1]} stroke={SPECTRUM[i]!.hex} strokeWidth="6" opacity={glowFor(SPECTRUM[i]!)} />
+                  <line key={i} x1={r.exit[0]} y1={r.exit[1]} x2={r.far[0]} y2={r.far[1]} stroke={SPECTRUM[i]!.hex} strokeWidth={r.width * 1.4} opacity={glowFor(SPECTRUM[i]!)} />
                 ))}
                 <line x1={BEAM_FROM[0]} y1={BEAM_FROM[1]} x2={ENTRY[0]} y2={ENTRY[1]} stroke="#fff" strokeWidth="6" opacity="0.6" />
               </g>
@@ -305,11 +344,23 @@ export function Prism({
         {/* the incoming beam: one straight line of white light */}
         <div className="prism3d__layer prism3d__beam" style={{ "--dx": -BEAM_DIR[0] * BEAM_LEN, "--dy": -BEAM_DIR[1] * BEAM_LEN } as React.CSSProperties}>
           <svg {...SVG_PROPS} aria-hidden>
-            <line x1={BEAM_FROM[0]} y1={BEAM_FROM[1]} x2={ENTRY[0]} y2={ENTRY[1]} stroke="url(#pz-beam)" strokeWidth="24" opacity="0.2" filter="url(#pz-glow)" />
-            <line x1={BEAM_FROM[0]} y1={BEAM_FROM[1]} x2={ENTRY[0]} y2={ENTRY[1]} stroke="url(#pz-beam)" strokeWidth="5" opacity="0.55" filter="url(#pz-soft)" />
-            <line x1={BEAM_FROM[0]} y1={BEAM_FROM[1]} x2={ENTRY[0]} y2={ENTRY[1]} stroke="url(#pz-beam)" strokeWidth="1.8" strokeLinecap="round" />
+            <line x1={BEAM_FROM[0]} y1={BEAM_FROM[1]} x2={ENTRY[0]} y2={ENTRY[1]} stroke="url(#pz-beam)" strokeWidth="36" opacity="0.2" filter="url(#pz-glow)" />
+            <line x1={BEAM_FROM[0]} y1={BEAM_FROM[1]} x2={ENTRY[0]} y2={ENTRY[1]} stroke="url(#pz-beam)" strokeWidth="16" opacity="0.5" filter="url(#pz-soft)" />
+            <line x1={BEAM_FROM[0]} y1={BEAM_FROM[1]} x2={ENTRY[0]} y2={ENTRY[1]} stroke="url(#pz-beam)" strokeWidth="8.5" />
+            <line x1={BEAM_FROM[0]} y1={BEAM_FROM[1]} x2={ENTRY[0]} y2={ENTRY[1]} stroke="#fff" strokeWidth="3" opacity="0.9" />
           </svg>
         </div>
+        {/* the far side of the glass sits behind the colours, which leave through its front edge */}
+        <svg {...SVG_PROPS} aria-hidden>
+          {/* edges at the back, seen through the glass */}
+          <polyline points={pts(B, B2, A2)} fill="none" stroke="#cfe6ff" strokeOpacity="0.16" strokeWidth="1" />
+          <line x1={B2[0]} y1={B2[1]} x2={C2[0]} y2={C2[1]} stroke="#cfe6ff" strokeOpacity="0.12" strokeWidth="1" />
+          <polygon points={pts(A, C, C2, A2)} fill="url(#pz-side)" />
+          <g clipPath="url(#pz-side-clip)">
+            <polygon points={pts(lerp(A, A2, 0.42), lerp(A, A2, 0.62), lerp(C, C2, 0.62), lerp(C, C2, 0.42))} fill="url(#pz-streak)" opacity="0.22" />
+          </g>
+          <polyline points={pts(A, A2, C2, C)} fill="none" stroke="#fff" strokeOpacity="0.45" strokeWidth="1.2" strokeLinejoin="round" />
+        </svg>
       </>
     ),
     [],
@@ -322,9 +373,12 @@ export function Prism({
         <div className="prism3d__layer prism3d__inner">
           <svg {...SVG_PROPS} aria-hidden>
             <g clipPath="url(#pz-front-clip)">
-              <polygon points={pts(ENTRY, RAYS[0]!.exit, RAYS[RAYS.length - 1]!.exit)} fill="#fff" opacity="0.1" filter="url(#pz-soft)" />
+              <polygon points={pts(ENTRY, RAYS[0]!.exit, RAYS[RAYS.length - 1]!.exit)} fill="#fff" opacity="0.14" filter="url(#pz-soft)" />
+              <ellipse cx={(ENTRY[0] + EXIT[0]) / 2} cy={(ENTRY[1] + EXIT[1]) / 2} rx={Math.hypot(EXIT[0] - ENTRY[0], EXIT[1] - ENTRY[1]) / 2} ry="16" transform={`rotate(${(Math.atan2(EXIT[1] - ENTRY[1], EXIT[0] - ENTRY[0]) * 180) / Math.PI} ${(ENTRY[0] + EXIT[0]) / 2} ${(ENTRY[1] + EXIT[1]) / 2})`} fill="#dff1ff" opacity="0.1" filter="url(#pz-glow)" />
+              {/* a faint internal reflection off the far face, down to the base */}
+              <line x1={EXIT[0]} y1={EXIT[1]} x2={lerp(B, C, 0.7)[0]} y2={B[1]} stroke="#fff" strokeWidth="2" opacity="0.08" />
               {RAYS.map((r, i) => (
-                <line key={i} x1={ENTRY[0]} y1={ENTRY[1]} x2={r.exit[0]} y2={r.exit[1]} stroke={SPECTRUM[i]!.hex} strokeWidth="1.4" opacity="0.75" />
+                <line key={i} x1={ENTRY[0]} y1={ENTRY[1]} x2={r.exit[0]} y2={r.exit[1]} stroke={SPECTRUM[i]!.hex} strokeWidth={r.width * 0.6} opacity="0.7" />
               ))}
             </g>
           </svg>
@@ -332,17 +386,23 @@ export function Prism({
 
         {/* the prism, in glass: static */}
         <svg {...SVG_PROPS} aria-hidden>
-          <line x1={TL2[0]} y1={TL2[1]} x2={V2[0]} y2={V2[1]} stroke="#fff" strokeOpacity="0.12" strokeWidth="1" />
-          <polygon points={pts(TR, V, V2, TR2)} fill="url(#pz-side)" />
-          <polygon points={pts(TL, TR, TR2, TL2)} fill="url(#pz-top)" />
-          <polygon points={pts(TL, TR, V)} fill="url(#pz-front)" />
+          <polygon points={pts(A, B, C)} fill="url(#pz-front)" />
+          <polygon points={pts(A, B, C)} fill="url(#pz-depth)" />
+          {/* bevel: a thin bright band just inside each front edge */}
+          <polygon points={pts(lerp(A, lerp(B, C, 0.5), 0.035), lerp(B, lerp(A, C, 0.5), 0.03), lerp(C, lerp(A, B, 0.5), 0.03))} fill="none" stroke="#fff" strokeOpacity="0.12" strokeWidth="2.5" strokeLinejoin="round" />
+          {/* specular streaks: a soft vertical reflection on each face */}
           <g clipPath="url(#pz-front-clip)">
-            <polygon points={pts([TL[0] + 30, TL[1]], [TL[0] + 52, TL[1]], [V[0] + 6, V[1]], [V[0] - 4, V[1]])} fill="#fff" opacity="0.12" />
+            <polygon points={pts([A[0] - 52, A[1]], [A[0] - 26, A[1]], [B[0] + 84, B[1]], [B[0] + 40, B[1]])} fill="url(#pz-streak)" opacity="0.35" />
+            <polygon points={pts([A[0] + 22, A[1]], [A[0] + 30, A[1]], [C[0] - 70, C[1]], [C[0] - 86, C[1]])} fill="url(#pz-streak)" opacity="0.18" />
           </g>
-          <polyline points={pts(TL, TL2, TR2, TR)} fill="none" stroke="#fff" strokeOpacity="0.5" strokeWidth="1.3" strokeLinejoin="round" />
-          <polyline points={pts(TR2, V2, V)} fill="none" stroke="#fff" strokeOpacity="0.4" strokeWidth="1.2" strokeLinejoin="round" />
-          <polygon points={pts(TL, TR, V)} fill="none" stroke="#fff" strokeOpacity="0.85" strokeWidth="1.8" strokeLinejoin="round" />
-          <line x1={TL[0]} y1={TL[1]} x2={TR[0]} y2={TR[1]} stroke="#fff" strokeWidth="3" opacity="0.3" filter="url(#pz-soft)" />
+          {/* rims: crisp edges with a hint of colour fringing, as thick glass gives */}
+          <polygon points={pts(A, B, C)} fill="none" stroke="#7fe3ff" strokeOpacity="0.35" strokeWidth="1.2" strokeLinejoin="round" transform="translate(-1 0)" />
+          <polygon points={pts(A, B, C)} fill="none" stroke="#ffb08a" strokeOpacity="0.3" strokeWidth="1.2" strokeLinejoin="round" transform="translate(1 0)" />
+          <polygon points={pts(A, B, C)} fill="none" stroke="#fff" strokeOpacity="0.85" strokeWidth="1.5" strokeLinejoin="round" />
+          {/* light catching the top ridge and the near base edge */}
+          <line x1={A[0]} y1={A[1]} x2={A2[0]} y2={A2[1]} stroke="#fff" strokeWidth="3" opacity="0.55" filter="url(#pz-soft)" />
+          <line x1={B[0]} y1={B[1]} x2={C[0]} y2={C[1]} stroke="#cfe8ff" strokeWidth="2.5" opacity="0.35" filter="url(#pz-soft)" />
+          <circle cx={A[0]} cy={A[1]} r="10" fill="url(#pz-flare)" opacity="0.6" />
         </svg>
 
         {/* where the light meets the glass, and where the colours leave it */}
@@ -412,7 +472,7 @@ export function Prism({
               x={l.x}
               y={l.y}
               transform={`rotate(${l.angle} ${l.x} ${l.y})`}
-              dy="-9"
+              dy={-(RAYS[i]!.width / 2 + 9)}
               textAnchor="end"
               className="prism3d__label"
               data-on={active === i ? "" : undefined}
