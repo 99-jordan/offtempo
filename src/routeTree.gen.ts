@@ -15,6 +15,7 @@ import { Route as ApproachRouteImport } from './routes/approach'
 import { Route as PerspectivesRouteImport } from './routes/perspectives'
 import { Route as ProposalRouteImport } from './routes/proposal'
 import { Route as SampleAuditRouteImport } from './routes/sample-audit'
+import { Route as SpectrumScanRouteImport } from './routes/spectrum-scan'
 import { Route as PerspectivesIndexRouteImport } from './routes/perspectives.index'
 import { Route as PerspectivesSlugRouteImport } from './routes/perspectives.$slug'
 import { Route as PerspectivesSlugIndexRouteImport } from './routes/perspectives.$slug.index'
@@ -50,6 +51,11 @@ const SampleAuditRoute = SampleAuditRouteImport.update({
   path: '/sample-audit',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SpectrumScanRoute = SpectrumScanRouteImport.update({
+  id: '/spectrum-scan',
+  path: '/spectrum-scan',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PerspectivesIndexRoute = PerspectivesIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -78,6 +84,7 @@ export interface FileRoutesByFullPath {
   '/perspectives': typeof PerspectivesRouteWithChildren
   '/proposal': typeof ProposalRoute
   '/sample-audit': typeof SampleAuditRoute
+  '/spectrum-scan': typeof SpectrumScanRoute
   '/perspectives/$slug': typeof PerspectivesSlugRouteWithChildren
   '/perspectives/': typeof PerspectivesIndexRoute
   '/perspectives/$slug/next': typeof PerspectivesSlugNextRoute
@@ -89,6 +96,7 @@ export interface FileRoutesByTo {
   '/approach': typeof ApproachRoute
   '/proposal': typeof ProposalRoute
   '/sample-audit': typeof SampleAuditRoute
+  '/spectrum-scan': typeof SpectrumScanRoute
   '/perspectives': typeof PerspectivesIndexRoute
   '/perspectives/$slug/next': typeof PerspectivesSlugNextRoute
   '/perspectives/$slug': typeof PerspectivesSlugIndexRoute
@@ -101,6 +109,7 @@ export interface FileRoutesById {
   '/perspectives': typeof PerspectivesRouteWithChildren
   '/proposal': typeof ProposalRoute
   '/sample-audit': typeof SampleAuditRoute
+  '/spectrum-scan': typeof SpectrumScanRoute
   '/perspectives/$slug': typeof PerspectivesSlugRouteWithChildren
   '/perspectives/': typeof PerspectivesIndexRoute
   '/perspectives/$slug/next': typeof PerspectivesSlugNextRoute
@@ -115,6 +124,7 @@ export interface FileRouteTypes {
     | '/perspectives'
     | '/proposal'
     | '/sample-audit'
+    | '/spectrum-scan'
     | '/perspectives/$slug'
     | '/perspectives/'
     | '/perspectives/$slug/next'
@@ -126,6 +136,7 @@ export interface FileRouteTypes {
     | '/approach'
     | '/proposal'
     | '/sample-audit'
+    | '/spectrum-scan'
     | '/perspectives'
     | '/perspectives/$slug/next'
     | '/perspectives/$slug'
@@ -137,6 +148,7 @@ export interface FileRouteTypes {
     | '/perspectives'
     | '/proposal'
     | '/sample-audit'
+    | '/spectrum-scan'
     | '/perspectives/$slug'
     | '/perspectives/'
     | '/perspectives/$slug/next'
@@ -150,6 +162,7 @@ export interface RootRouteChildren {
   PerspectivesRoute: typeof PerspectivesRouteWithChildren
   ProposalRoute: typeof ProposalRoute
   SampleAuditRoute: typeof SampleAuditRoute
+  SpectrumScanRoute: typeof SpectrumScanRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -194,6 +207,13 @@ declare module '@tanstack/react-router' {
       path: '/sample-audit'
       fullPath: '/sample-audit'
       preLoaderRoute: typeof SampleAuditRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/spectrum-scan': {
+      id: '/spectrum-scan'
+      path: '/spectrum-scan'
+      fullPath: '/spectrum-scan'
+      preLoaderRoute: typeof SpectrumScanRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/perspectives/': {
@@ -261,6 +281,7 @@ const rootRouteChildren: RootRouteChildren = {
   PerspectivesRoute: PerspectivesRouteWithChildren,
   ProposalRoute: ProposalRoute,
   SampleAuditRoute: SampleAuditRoute,
+  SpectrumScanRoute: SpectrumScanRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
