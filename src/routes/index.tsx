@@ -189,6 +189,16 @@ function Landing() {
                 Or start the {SITE.reviewOffer} now ({SITE.price})
               </a>
             </div>
+            <p className="mt-6 text-sm text-black/50">
+              Not ready to talk?{" "}
+              <a
+                href="/spectrum-scan"
+                className="font-medium text-[var(--ot-ink)] underline underline-offset-4 transition-colors hover:text-[var(--ot-blue-deep)]"
+              >
+                Run a free Spectrum Scan
+              </a>{" "}
+              and see whether AI recommends you to buyers.
+            </p>
           </div>
         </section>
 
