@@ -25,7 +25,6 @@ What we do: find revenue routes nobody else spotted, connect ideas, partners and
 ## Pages
 
 - [Home](https://offtempo.com/)
-- [Approach](https://offtempo.com/approach)
 - [Spectrum Scan](https://offtempo.com/spectrum-scan): a free scan that splits a business into seven colours, from red (inside) to violet (the biggest untapped revenue), and shows which come through bright, faint or dark.
 - [Sample Review](https://offtempo.com/sample-audit): a fictional example of the £495 Review.
 - [Insights](https://offtempo.com/perspectives): essays on positioning, demand, sales and AI search.
