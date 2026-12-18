@@ -2061,7 +2061,7 @@
   fill: #fff; font-size: 22px; font-weight: 500; letter-spacing: 0.01em;
   opacity: 0; pointer-events: none; transition: opacity 180ms ease;
 }
-.prism3d__label[data-on] { opacity: 1 !important; font-weight: 600; }
+.prism3d__label[data-on] { opacity: 1 !important; font-weight: 600; paint-order: stroke; stroke: rgba(5, 8, 20, 0.55); stroke-width: 4px; }
 
 .prism3d-readout__chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .prism3d-readout__chips button {
