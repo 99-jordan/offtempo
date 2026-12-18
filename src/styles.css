@@ -206,6 +206,12 @@
     will-change: opacity, transform;
   }
 
+  a,
+  button,
+  summary {
+    -webkit-tap-highlight-color: transparent;
+  }
+
   ::selection {
     background-color: var(--ot-blue-deep);
     color: var(--ot-cream);
