@@ -13,6 +13,8 @@ export type Band = {
   measure: string;
   hits: number;
   total: number;
+  /** The light or sound word for this band, e.g. "Colour", "Tempo" */
+  wave?: string;
   /** Untapped band: draw the unplayed range as an outline above the lit part. */
   hidden?: boolean;
 };
@@ -132,7 +134,7 @@ export function SpectrumBars({
         >
           {current.hidden
             ? `${current.total - current.hits} routes not played yet`
-            : `${current.label}: ${bandStatus(current.hits, current.total).toLowerCase()}`}
+            : `${current.wave ?? current.label} is ${bandStatus(current.hits, current.total).toLowerCase()}`}
         </p>
       </div>
 

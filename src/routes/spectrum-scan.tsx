@@ -8,7 +8,7 @@ import { ScanForm } from "@/components/site/ScanForm";
 
 const TITLE = "Free Spectrum Scan: is your business on the right frequency? — OffTempo";
 const DESCRIPTION =
-  "A free readout of how your business comes across to customers, partners, press and AI: where you're in tune, off-beat or silent, the revenue routes you're not using yet, and your first three fixes.";
+  "A free first look at your business from the outside: brand, marketing, sales and search read as light and sound, where you're in tune, off-beat or silent, and the revenue routes you're not playing yet.";
 
 export const Route = createFileRoute("/spectrum-scan")({
   head: () => ({
@@ -26,22 +26,27 @@ export const Route = createFileRoute("/spectrum-scan")({
   component: SpectrumScan,
 });
 
-/** Sample result for a fictional brand. Every band is a count. */
+/** Sample result for a fictional brand. One band per thing OffTempo builds, plus the routes not played yet. */
 const SAMPLE: readonly Band[] = [
-  { label: "Customers", measure: "customer checks passed", hits: 8, total: 12 },
-  { label: "Partners", measure: "partner checks passed", hits: 1, total: 8 },
-  { label: "Press & community", measure: "press and community checks passed", hits: 3, total: 10 },
-  { label: "Search & AI", measure: "AI answers name the brand", hits: 19, total: 72 },
+  { label: "Brand & positioning", wave: "Colour", measure: "brand and positioning checks passed", hits: 8, total: 12 },
+  { label: "Marketing engine", wave: "Volume", measure: "marketing checks passed", hits: 4, total: 10 },
+  { label: "Sales & pipeline", wave: "Tempo", measure: "sales and pipeline checks passed", hits: 1, total: 8 },
+  { label: "Digital & AI search", wave: "Range", measure: "AI answers name the brand", hits: 19, total: 72 },
   { label: "Hidden frequencies", measure: "likely revenue routes in use", hits: 1, total: 4, hidden: true },
 ];
 
 /** What each band's count is made of, in plain words. */
 const CHECKS: Record<string, string> = {
-  Customers: "Is the offer clear in ten seconds, is there a price, is proof there at the moment of choice, is the next step obvious?",
-  Partners: "Is there a reason for another business to send you work, terms they can say yes to, and a page that explains it?",
-  "Press & community": "Is there a story worth telling, coverage or awards that can be checked, and a community that talks about you?",
-  "Search & AI": "Twelve questions your buyers ask, put to ChatGPT, Claude and Google's AI, with search on and off. 72 answers, counted.",
-  "Hidden frequencies": "Revenue routes businesses like yours use: partnerships, new segments, packaging, pricing. Which are you playing?",
+  "Brand & positioning":
+    "Can a stranger tell what you sell, who it's for and why you, in ten seconds? Does the brand look as good as the work?",
+  "Marketing engine":
+    "Are you reaching buyers on a steady rhythm, on the channels they use, with something worth their attention?",
+  "Sales & pipeline":
+    "Does interest turn into conversations and deals: a clear way to enquire, follow-up that happens, a price, a proposal?",
+  "Digital & AI search":
+    "Can Google and AI find you, understand you and recommend you? Twelve buyer questions to ChatGPT, Claude and Google's AI, with search on and off: 72 answers, counted.",
+  "Hidden frequencies":
+    "Routes businesses like yours make money from: partners, new audiences, packaging, pricing, pairings. Which are you playing?",
 };
 
 /** Hearing ranges in Hz, drawn on a log scale from 10 Hz to 200 kHz. */
@@ -66,24 +71,33 @@ const RIVALS = [
 const FIXES = [
   [
     "Open a partner route",
-    "Rivals one and two both sell through referral partners. The brand has no partner page or terms, so nobody can send it work. This is the biggest untapped frequency.",
+    "Rivals one and two both sell through partners who bring them customers. The brand has no partner offer or terms, so nobody can send it work. This is the biggest untapped frequency.",
   ],
   [
-    "Say your price where people and AI can read it",
-    "Not one AI answer could quote a price, and the site makes buyers ask. A plain “from £…” line helps customers decide and lets AI recommend you on price.",
+    "Put follow-up on a rhythm",
+    "Enquiries get one reply and then nothing. A simple follow-up sequence and a stated price would turn more of the interest the brand already has into sales.",
   ],
   [
     "Make “award-winning” checkable",
-    "The site says award-winning, but nothing links to the award. Name it, add the year and link to the source, so press, buyers and AI can all verify it.",
+    "The site says award-winning, but nothing links to the award. Name it, add the year and link to the source, so buyers, press and AI can all verify it.",
   ],
 ] as const;
 
-const LISTENING = [
-  ["Customers", "Do they get what you sell, why you, and what to do next?"],
-  ["Partners", "Is there a reason, and an easy way, for other businesses to send you work?"],
-  ["Press & community", "Is there a story and proof worth repeating?"],
-  ["Search & AI", "When buyers ask Google or an AI who to choose, are you in the answer?"],
-  ["Hidden frequencies", "Which revenue routes are you not playing yet?"],
+/** What the scan reads: the four things OffTempo builds, in light and sound, plus the routes not played yet. */
+const BANDS = [
+  ["Colour", "Brand & positioning", "How clear, vivid and distinct the brand and offer look, or how muted and generic."],
+  ["Volume", "Marketing engine", "How far and how steadily your message carries to the people who should hear it."],
+  ["Tempo", "Sales & pipeline", "How quickly and reliably interest becomes a conversation, then a sale."],
+  ["Range", "Digital & AI search", "Whether Google and AI tools can find you, understand you and recommend you."],
+  ["Hidden frequencies", "Revenue routes", "The partners, audiences and income streams nobody is tuned into yet."],
+] as const;
+
+/** Salt Atlas, read band by band. Facts as on the homepage card; no revenue figures. */
+const SALT_ATLAS = [
+  ["Hidden frequencies", "A surf travel marketplace with no supply. The route nobody had played was partners: sustainable surf operators around the world, signed one by one."],
+  ["Brand & positioning", "Built the commercial models and redesigned the site so travellers and partners could see exactly what Salt Atlas offers."],
+  ["Marketing engine", "Co-led the marketing: the site, Meta campaigns and social."],
+  ["Sales & pipeline", "Built the partner sales system: timed follow-ups, media permissions and commission structures."],
 ] as const;
 
 const STEPS = [
@@ -91,12 +105,12 @@ const STEPS = [
   [
     "02",
     "We listen from the outside",
-    "We read your business the way each listener meets it: your site, offer, brand, proof, partner pages and press. Then we put twelve buyer questions to ChatGPT, Claude and Google's AI.",
+    "We read your business the way a buyer or partner meets it: brand, offer, marketing, the path from enquiry to sale, and how Google and AI describe you. Then we look for the routes you're not playing.",
   ],
   [
     "03",
     "You get your spectrum",
-    "Each listener marked in tune, off-beat or silent, with the counts behind it, the revenue routes you're not playing yet, and your first three fixes.",
+    "Each band marked in tune, off-beat or silent, with the counts behind it, the two or three untapped routes most worth chasing, and your first three fixes.",
   ],
 ] as const;
 
@@ -124,9 +138,9 @@ function SpectrumScan() {
                 on the right frequency?
               </h1>
               <p className="mt-6 max-w-lg text-base leading-relaxed text-black/60 sm:text-lg">
-                Customers, partners, press and AI all listen to your business, and each hears a
-                different range. The Spectrum Scan shows where you're in tune, off-beat or silent
-                with each of them, and finds the revenue routes you're not playing yet.
+                We find the opportunity you can't see from inside. The Spectrum Scan is the free
+                first look: your brand, marketing, sales and search, read as light and sound, plus
+                the revenue routes you're not playing yet.
               </p>
               <div className="mt-9 flex flex-wrap items-center gap-4">
                 <a
@@ -154,15 +168,13 @@ function SpectrumScan() {
                 Dogs hear what we can't. So do bats. So does AI.
               </h2>
               <p className="mt-5 max-w-md text-base leading-relaxed text-black/60">
-                Every listener has its own range. Customers listen for a clear offer and proof.
-                Partners listen for a reason to work with you. Press and community listen for a
-                story. AI listens for facts it can check. Play outside someone's range and, to them,
-                you're silent.
+                Every listener has its own range. Customers listen for a clear offer. Partners listen
+                for a reason to work with you. AI listens for facts it can check. A business can
+                sound great from inside and still be silent to the people it needs.
               </p>
               <p className="mt-4 max-w-md text-base leading-relaxed text-black/60">
-                The scan reads two waves. Colour is how clearly your brand and offer show up. Sound
-                is how crisply your message lands with each listener. Together they show who hears
-                you, who doesn't, and what to change.
+                The scan listens from the outside, across the four things OffTempo builds, and for
+                the frequencies nobody is playing yet. Those are usually where the next revenue is.
               </p>
             </div>
             <ul className="self-center">
@@ -183,7 +195,7 @@ function SpectrumScan() {
               <li className="border-b border-black/10 py-4">
                 <div className="flex items-baseline justify-between gap-4 text-sm">
                   <span className="font-semibold text-[var(--ot-ink)]">Your business</span>
-                  <span className="text-black/50">five listeners, five ranges</span>
+                  <span className="text-black/50">brand, marketing, sales, search, and what's unplayed</span>
                 </div>
                 <div className="spx-range mt-3 h-1.5" aria-hidden />
               </li>
@@ -217,7 +229,7 @@ function SpectrumScan() {
 
             <div className="mt-14 grid gap-10 border-t border-black/10 pt-10 lg:grid-cols-[1fr_1.4fr]">
               <div>
-                <h3 className="text-lg font-semibold tracking-tight">Search & AI: who got recommended instead</h3>
+                <h3 className="text-lg font-semibold tracking-tight">Digital & AI search: who got recommended instead</h3>
                 <ul className="mt-5 space-y-4">
                   {RIVALS.map(([name, hits]) => (
                     <li key={name}>
@@ -264,23 +276,58 @@ function SpectrumScan() {
           </div>
         </section>
 
-        {/* Who's listening */}
+        {/* What the scan reads */}
         <section className="border-t border-black/10 bg-[#F3EFE6]">
           <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
-            <SectionEyebrow tone="purple">Who's listening</SectionEyebrow>
+            <SectionEyebrow tone="purple">What the scan reads</SectionEyebrow>
+            <h2 className="mt-4 max-w-2xl text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
+              The four things we build, in light and sound. And the routes nobody's playing.
+            </h2>
             <div className="mt-10 grid gap-px border border-black/10 bg-black/10 sm:grid-cols-2 lg:grid-cols-5">
-              {LISTENING.map(([name, q]) => (
-                <div key={name} className="bg-[#F3EFE6] p-6 sm:p-7">
-                  <p className="font-semibold text-[var(--ot-ink)]">{name}</p>
-                  <p className="mt-2 text-sm leading-relaxed text-black/55">{q}</p>
+              {BANDS.map(([wave, name, q]) => (
+                <div key={wave} className="bg-[#F3EFE6] p-6 sm:p-7">
+                  <p className="text-2xl font-semibold tracking-tight text-[var(--ot-ink)]">{wave}</p>
+                  <p className="mt-1 text-sm font-medium text-black/60">{name}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-black/55">{q}</p>
                 </div>
               ))}
             </div>
             <p className="mt-8 max-w-2xl text-sm leading-relaxed text-black/50">
               <span className="font-medium text-black/70">In tune</span> means 60% or more of what we
-              counted for that listener came through. <span className="font-medium text-black/70">Off-beat</span>{" "}
+              counted for that band came through. <span className="font-medium text-black/70">Off-beat</span>{" "}
               is 20 to 59%. <span className="font-medium text-black/70">Silent</span> is under 20%.
             </p>
+          </div>
+        </section>
+
+        {/* Salt Atlas */}
+        <section className="border-t border-black/10">
+          <div className="mx-auto grid max-w-6xl gap-12 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+            <div>
+              <SectionEyebrow>The scan in practice</SectionEyebrow>
+              <h2 className="mt-4 text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
+                Salt Atlas: the frequency nobody was playing.
+              </h2>
+              <p className="mt-5 max-w-md text-base leading-relaxed text-black/60">
+                Jordan joined Salt Atlas as a founding member, found where it could make money, then
+                built everything behind it. In five weeks it reached 45 partners, six figures in booking
+                enquiries and its first commission.
+              </p>
+              <a
+                href="/#transformations"
+                className="mt-6 inline-block text-sm font-semibold text-[var(--ot-ink)] underline underline-offset-4 hover:text-[var(--ot-blue-deep)]"
+              >
+                See the work
+              </a>
+            </div>
+            <ul className="border-t border-black/10">
+              {SALT_ATLAS.map(([band, body]) => (
+                <li key={band} className="grid gap-2 border-b border-black/10 py-5 sm:grid-cols-[11rem_1fr] sm:gap-6">
+                  <p className="text-sm font-semibold text-[var(--ot-ink)]">{band}</p>
+                  <p className="text-sm leading-relaxed text-black/60">{body}</p>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
@@ -324,8 +371,8 @@ function SpectrumScan() {
                 your first three fixes arrive by email within two working days.
               </p>
               <p className="mt-6 max-w-md text-sm leading-relaxed text-black/45">
-                The free scan is a quick readout. For the full scan and a plan to act on it, there's
-                the{" "}
+                The free scan is a quick readout. The full scan, with a plan to retune the business,
+                is the{" "}
                 <a
                   href="/#review"
                   className="font-medium text-[var(--ot-ink)] underline underline-offset-4 hover:text-[var(--ot-blue-deep)]"
