@@ -260,6 +260,14 @@ function Privacy() {
           buyer if our business is sold, in which case the buyer must keep using it in line with
           this notice.
         </p>
+        <p>
+          <strong>Voice dictation.</strong> Some form fields have a Speak button. It uses your
+          browser’s built-in speech recognition, not a service we run. If you choose to use it, your
+          browser asks for microphone permission and sends the audio to its own provider (for
+          example Google in Chrome or Apple in Safari) to turn it into text, under that provider’s
+          privacy terms. We never receive or store the recording, only the text that appears in the
+          field and that you choose to submit. If you prefer, type instead.
+        </p>
       </Section>
 
       <Section n="8" title="International transfers">
