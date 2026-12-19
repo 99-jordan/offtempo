@@ -2345,3 +2345,11 @@ button.site-header__cta { border: 0; font: inherit; font-size: 0.875rem; font-we
 .dictate__note { font-size: 0.78rem; color: rgba(10, 22, 51, 0.5); }
 @media (hover: hover) and (pointer: fine) { .dictate__btn:not(.is-on):hover { border-color: var(--ot-electric); color: var(--ot-electric); } }
 @media (prefers-reduced-motion: reduce) { .dictate__btn.is-on svg { animation: none; } }
+
+/* Homepage offer rows: the recommended tier sits on a faint electric-blue wash */
+.home-offer--best {
+  background-color: color-mix(in srgb, var(--ot-electric) 5%, transparent);
+  border-top: 1px solid color-mix(in srgb, var(--ot-electric) 35%, transparent);
+  border-bottom-color: color-mix(in srgb, var(--ot-electric) 35%, transparent);
+  margin-top: -1px;
+}

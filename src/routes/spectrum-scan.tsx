@@ -149,13 +149,13 @@ function SpectrumScan() {
                 your first three fixes arrive by email within two working days.
               </p>
               <p className="mt-6 max-w-md text-sm leading-relaxed text-black/45">
-                The free scan is a quick readout. The full scan, with a plan to brighten the dark colours,
-                is the{" "}
+                The free scan is a quick readout. Finding the revenue hiding in the dark colours, and
+                modelling each route, is{" "}
                 <a
                   href="/#review"
                   className="font-medium text-[var(--ot-ink)] underline underline-offset-4 hover:text-[var(--ot-blue-deep)]"
                 >
-                  OffTempo Review
+                  Blind Spot
                 </a>
                 .
               </p>

@@ -50,6 +50,70 @@ export const Route = createFileRoute("/")({
   component: Landing,
 });
 
+type OfferRow = {
+  name: string;
+  promise: string;
+  includes: readonly string[];
+  guarantee?: string;
+  price: string;
+  priceNote?: string;
+  best?: boolean;
+};
+
+const OFFER_ROWS: readonly OfferRow[] = [
+  {
+    name: "Spectrum Scan",
+    promise: "See which parts of your business buyers can't see yet.",
+    includes: [
+      "A readout of your product, offer, marketing and sales, bright to dark",
+      "Where two stages pull against each other",
+      "How many revenue routes we spotted",
+      `Then a ${SITE.callOffer.toLowerCase()} to talk it through`,
+    ],
+    price: "Free",
+  },
+  {
+    name: SITE.reviewOffer,
+    promise: "We find the revenue you can't see from inside.",
+    includes: [
+      "Every stage of your pipeline reviewed against the others",
+      "The revenue routes hiding in the gaps, each one modelled: who pays, the price, the margin, the size of the prize",
+      "A 90-day plan you can run yourself",
+      `The full fee comes off ${SITE.transformationOffer} if you move up within 30 days`,
+    ],
+    guarantee: "If we don't find a route worth more than the fee, you get your money back.",
+    price: SITE.price,
+    priceNote: "One-off, 2 to 3 weeks",
+  },
+  {
+    name: SITE.transformationOffer,
+    promise: "We build your strongest route, from product to sales.",
+    includes: [
+      `${SITE.reviewOffer} included`,
+      "A project charter before you start: what we deliver, the targets we work towards, what's out of scope",
+      "Built end to end across product, offer, marketing and sales",
+      "Your Spectrum Scan fixes, launch assets and 30 days of aftercare",
+    ],
+    guarantee:
+      "Month one is paid. After that, stop if you don't believe in it. Everything in the charter is delivered by day 90, or we keep working free until it is.",
+    price: SITE.buildPrice,
+    priceNote: "A month, for 90 days",
+    best: true,
+  },
+  {
+    name: SITE.partnerOffer,
+    promise: "We keep watch over every pipeline and keep the edges sharp.",
+    includes: [
+      "A monthly review of every pipeline, stage against stage, with a scorecard",
+      "One new revenue route every quarter",
+      "Optional share of the revenue from routes we build, in place of part of the fee",
+      "Pause any time after the first 90 days",
+    ],
+    price: SITE.partnerPrice,
+    priceNote: "A month",
+  },
+];
+
 function Landing() {
   return (
     <div className="home-editorial min-h-screen bg-[var(--ot-cream)] text-[var(--ot-ink)]">
@@ -104,76 +168,59 @@ function Landing() {
           <div className="relative mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28 lg:py-32">
             <SectionEyebrow tone="purple">Start here</SectionEyebrow>
             <h2 className="mt-4 max-w-xl text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
-              Three clear steps.
+              Start free. Build from there.
             </h2>
 
             <div className="mt-16 border-t border-black/10">
-              <div className="grid gap-6 border-b border-black/10 py-12 lg:grid-cols-[4rem_1fr_auto] lg:items-start lg:gap-10 lg:py-14">
-                <p className="text-5xl font-semibold tabular-nums leading-none text-[var(--ot-blue-deep)] sm:text-6xl">
-                  01
-                </p>
-                <div>
-                  <h3 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-                    {SITE.callOffer}
-                  </h3>
-                  <p className="mt-3 max-w-lg text-base font-medium leading-relaxed text-black/60">
-                    Tell us what you're starting. We'll tell you honestly whether we can help.
-                  </p>
-                  <p className="mt-2 max-w-lg text-base leading-relaxed text-black/50">
-                    No pitch deck, no obligation. If a Review isn't the right next step, we'll say
-                    so.
-                  </p>
-                </div>
-                <p className="text-4xl font-semibold tracking-tight sm:text-5xl lg:text-right">
-                  Free
-                </p>
-              </div>
-
-              <div className="grid gap-6 border-b border-black/10 py-12 lg:grid-cols-[4rem_1fr_auto] lg:items-start lg:gap-10 lg:py-14">
-                <p className="text-5xl font-semibold tabular-nums leading-none text-[var(--ot-blue-deep)]/75 sm:text-6xl">
-                  02
-                </p>
-                <div>
-                  <h3 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-                    {SITE.reviewOffer}
-                  </h3>
-                  <p className="mt-3 max-w-lg text-base font-medium leading-relaxed text-black/60">
-                    Find the opportunity before you spend on the build.
-                  </p>
-                  <ul className="mt-3 max-w-lg list-disc space-y-1 pl-5 text-base leading-relaxed text-black/50">
-                    <li>A close look at the offer, brand, proof, reach and sales journey</li>
-                    <li>Your Momentum Index score, so you can track progress</li>
-                    <li>Priority opportunities, including revenue routes you may be missing</li>
-                    <li>A recommended path: what to do first, and what to leave</li>
-                  </ul>
-                </div>
-                <div className="lg:text-right">
-                  <p className="text-4xl font-semibold tracking-tight sm:text-5xl">{SITE.price}</p>
-                  <a
-                    href="/sample-audit"
-                    className="mt-3 inline-block text-sm font-medium text-black/55 underline underline-offset-4 transition-colors hover:text-[var(--ot-blue-deep)]"
+              {OFFER_ROWS.map((row, i) => (
+                <div
+                  key={row.name}
+                  className={`grid gap-6 border-b border-black/10 py-12 lg:grid-cols-[4rem_1fr_auto] lg:items-start lg:gap-10 lg:py-14${
+                    row.best ? " home-offer--best -mx-5 px-5 sm:-mx-8 sm:px-8" : ""
+                  }`}
+                >
+                  <p
+                    className="text-5xl font-semibold tabular-nums leading-none text-[var(--ot-blue-deep)] sm:text-6xl"
+                    style={{ opacity: [1, 0.85, 0.7, 0.5][i] }}
                   >
-                    See a sample Review
-                  </a>
-                </div>
-              </div>
-
-              <div className="grid gap-6 border-b border-black/10 py-12 lg:grid-cols-[4rem_1fr_auto] lg:items-start lg:gap-10 lg:py-14">
-                <p className="text-5xl font-semibold tabular-nums leading-none text-[var(--ot-blue-deep)]/45 sm:text-6xl">
-                  03
-                </p>
-                <div>
-                  <h3 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-                    {SITE.transformationOffer}
-                  </h3>
-                  <p className="mt-3 max-w-lg text-base leading-relaxed text-black/50">
-                    We build what the Review found: the offer, the partners, the site and the sales
-                    system. Scoped to what matters, not a menu of services.
+                    {String(i + 1).padStart(2, "0")}
                   </p>
+                  <div>
+                    {row.best ? (
+                      <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--ot-electric)]">
+                        Best value
+                      </p>
+                    ) : null}
+                    <h3 className="text-2xl font-semibold tracking-tight sm:text-3xl">{row.name}</h3>
+                    <p className="mt-3 max-w-lg text-base font-medium leading-relaxed text-black/60">
+                      {row.promise}
+                    </p>
+                    <ul className="mt-3 max-w-lg list-disc space-y-1 pl-5 text-base leading-relaxed text-black/50">
+                      {row.includes.map((line) => (
+                        <li key={line}>{line}</li>
+                      ))}
+                    </ul>
+                    {SITE.showGuarantees && row.guarantee ? (
+                      <p className="mt-4 max-w-lg text-sm font-medium leading-relaxed text-[var(--ot-ink)]">
+                        {row.guarantee}
+                      </p>
+                    ) : null}
+                  </div>
+                  <div className="lg:text-right">
+                    <p className="text-4xl font-semibold tracking-tight sm:text-5xl">{row.price}</p>
+                    {row.priceNote ? (
+                      <p className="mt-2 text-sm font-medium text-black/50">{row.priceNote}</p>
+                    ) : null}
+                  </div>
                 </div>
-                <p className="text-lg font-medium text-black/45 lg:text-right">By proposal</p>
-              </div>
+              ))}
             </div>
+
+            <p className="mt-8 max-w-2xl text-base leading-relaxed text-black/60">
+              <span className="font-semibold text-[var(--ot-ink)]">Founding places.</span> Our first{" "}
+              {SITE.foundingPlaces} clients pay a lower fee in exchange for a share of the revenue we
+              build together. {SITE.foundingPlaces} places, then they're gone.
+            </p>
 
             <div className="mt-12 flex flex-wrap items-center gap-4">
               <BookCall className="ot-pill-cta ot-pill-cta--call gap-2 px-7 py-3.5 text-sm font-semibold">
@@ -181,22 +228,12 @@ function Landing() {
                 <ArrowRight className="h-4 w-4" />
               </BookCall>
               <a
-                href={SITE.stripePaymentLink}
+                href="/spectrum-scan"
                 className="text-sm font-semibold text-[var(--ot-ink)] underline underline-offset-4 transition-colors hover:text-[var(--ot-blue-deep)]"
               >
-                Or start the {SITE.reviewOffer} now ({SITE.price})
+                Or run a free Spectrum Scan
               </a>
             </div>
-            <p className="mt-6 text-sm text-black/50">
-              Not ready to talk?{" "}
-              <a
-                href="/spectrum-scan"
-                className="font-medium text-[var(--ot-ink)] underline underline-offset-4 transition-colors hover:text-[var(--ot-blue-deep)]"
-              >
-                Run a free Spectrum Scan
-              </a>{" "}
-              and find out who can really see your business.
-            </p>
           </div>
         </section>
 

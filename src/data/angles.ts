@@ -60,14 +60,16 @@ export const ANGLES: readonly AnglePage[] = [
       "Clarify the offer, positioning, messaging and brand so customers quickly understand what you do, who it's for and why they should choose you.",
     keyDeliverable:
       "A sharper commercial identity that connects your brand, offer and customer experience.",
-    productName: "Brand & Commercial Positioning",
+    productName: "Product & Offer",
     headline: { before: "Make the value", emphasis: "unmistakable." },
-    productTagline: "Make the value of the business unmistakable.",
+    productTagline: "Make what you sell easy to choose.",
     productIntro:
       "We clarify what you're selling, who it's for, how it should be positioned and how that translates into the way the company looks, sounds and communicates.",
     includes: [
-      "Brand positioning",
+      "Revenue routes",
+      "Pricing & commercial models",
       "Offer architecture",
+      "Brand positioning",
       "Messaging",
       "Brand identity",
       "Customer proposition",
@@ -86,9 +88,9 @@ export const ANGLES: readonly AnglePage[] = [
     changeBody:
       "Create a modern marketing system that brings the right people into the business through content, outreach, search, partnerships and targeted campaigns.",
     keyDeliverable: "A repeatable acquisition engine rather than disconnected marketing activity.",
-    productName: "Modern Marketing Engine",
+    productName: "Marketing Engine",
     headline: { before: "Build", emphasis: "consistent demand." },
-    productTagline: "Build a system for creating attention — not random marketing activity.",
+    productTagline: "Attention that leads somewhere.",
     productIntro:
       "We design the channels, campaigns and content processes that consistently put the business in front of the right people.",
     includesNote:
@@ -111,16 +113,16 @@ export const ANGLES: readonly AnglePage[] = [
   },
   {
     slug: "revenue",
-    number: "03",
+    number: "04",
     navLabel: "Revenue",
     changeTitle: "Turn interest into revenue",
     changeBody:
       "Build the sales journey behind the marketing — lead capture, qualification, CRM, follow-up, pipeline stages, automation and ownership.",
     keyDeliverable:
       "A visible, organised sales pipeline that stops opportunities disappearing between enquiry and sale.",
-    productName: "Sales & Pipeline System",
+    productName: "Sales System",
     headline: { before: "Turn interest into", emphasis: "revenue." },
-    productTagline: "Turn leads into a process you can actually see and improve.",
+    productTagline: "Turn interest into revenue you can see.",
     productIntro:
       "We build the infrastructure between someone showing interest and becoming a customer.",
     includesNote:
@@ -144,16 +146,16 @@ export const ANGLES: readonly AnglePage[] = [
   },
   {
     slug: "discovery",
-    number: "04",
+    number: "03",
     navLabel: "Discovery",
     changeTitle: "Build for how customers discover businesses now",
     changeBody:
       "Improve the website, search architecture, content and technical structure so the business can be understood by people, Google and AI-powered discovery platforms.",
     keyDeliverable:
       "A modern digital presence built for conversion, SEO, AI search and future discoverability.",
-    productName: "Digital Growth & AI Search",
+    productName: "Search & AI Discovery",
     headline: { before: "Built for", emphasis: "how discovery works now." },
-    productTagline: "Build a digital presence for how people discover and evaluate businesses now.",
+    productTagline: "Be found wherever buyers look now.",
     productIntro:
       "We improve the website and the infrastructure behind it so the business can be understood by customers, search engines and AI systems.",
     includesNote:
@@ -189,13 +191,13 @@ export const ANGLE_SLUGS = ANGLES.map((angle) => angle.slug);
 export const WAYS_TO_WORK = [
   {
     name: SITE.reviewOffer,
-    title: "Find where momentum is being lost.",
-    body: "A fixed-scope diagnosis across offer, marketing, sales, systems and how the business shows up — evidence-led, not a tactics audit.",
+    title: "Find the revenue you can't see.",
+    body: "We review your product, offer, marketing and sales against each other, then find and model the revenue routes hiding in the gaps.",
   },
   {
     name: SITE.transformationOffer,
-    title: "Fix the connected problems.",
-    body: "Implementation scoped by the Review — when positioning, marketing, sales and digital experience need to move together.",
+    title: "Build it, product to sales.",
+    body: "90 days to build your strongest route end to end, with a charter that sets what we deliver and the targets we work towards.",
   },
   {
     name: "OffTempo Sprint",

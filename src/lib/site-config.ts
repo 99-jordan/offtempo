@@ -17,19 +17,27 @@ export const SITE = {
    * saved to `enquiries`, for Jordan to confirm by email.
    */
   calcom: { username: "", eventSlug: "free-call" },
-  stripePaymentLink: "/#start", // Stripe payment link for the £495 Review
+  stripePaymentLink: "/#start", // Stripe payment link for Blind Spot (£1,500)
   linkedIn: "", // e.g. "https://www.linkedin.com/in/..."
   callOffer: "Free 30-minute call",
-  price: "£495",
+  price: "£1,500",
   category: "Creative Commercial Studio",
   tagline: "We find the opportunity you can’t see from inside. Then we build it.",
-  audience: "For founders at the start of something: a new startup, a new chapter, a new market.",
+  audience:
+    "For founders who know there's more in the business. We find the revenue hiding between your product, offer, marketing and sales.",
   method: "The OffTempo Approach",
   methodShorthand:
     "Diagnose where momentum is lost, focus on what matters, build what moves the business forward, connect systems and teams, improve from evidence.",
   layers: ["Diagnose", "Focus", "Build", "Connect", "Improve"] as const,
-  reviewOffer: "OffTempo Review",
-  transformationOffer: "OffTempo Transformation",
+  reviewOffer: "Blind Spot",
+  transformationOffer: "Full Spectrum",
+  partnerOffer: "Lighthouse",
+  buildPrice: "£1,950",
+  partnerPrice: "£2,500",
+  /** Founding Partner deal: lower fee, bigger share, for the first clients. */
+  foundingPlaces: 3,
+  /** Show the Blind Spot refund and Full Spectrum terms on the homepage (Jordan, 19 Dec). */
+  showGuarantees: true,
   /** Echo wordmark — your export (RGBA, do not re-process) */
   logoEcho: "/offtempo-wordmark-echo.png",
   logo: "/offtempo-wordmark-echo.png",

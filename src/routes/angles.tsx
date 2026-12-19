@@ -131,7 +131,7 @@ function AnglesPage() {
                 href="/#review"
                 className="ot-pill-cta ot-pill-cta--ink gap-2 px-7 py-3.5 text-base font-semibold"
               >
-                Start with an {SITE.reviewOffer}
+                Start with {SITE.reviewOffer}
                 <ArrowRight className="h-4 w-4" />
               </a>
             </div>

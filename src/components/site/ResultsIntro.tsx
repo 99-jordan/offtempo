@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 const EASE = "cubic-bezier(0.16, 1, 0.3, 1)";
 
 const RESULTS_SUPPORT =
-  "Targeted, practical work across the key areas that unlock durable growth for founder-led businesses.";
+  "Most businesses fix one stage at a time. We look at how your product, offer, marketing and sales work together, and build what's missing between them.";
 
 export function ResultsIntro() {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -45,8 +45,8 @@ export function ResultsIntro() {
           </p>
 
           <h2 className="results-intro__headline results-intro__reveal results-intro__reveal--1">
-            <span className="results-intro__line results-intro__thin">Different problems</span>
-            <span className="results-intro__line results-intro__thick">need different tools.</span>
+            <span className="results-intro__line results-intro__thin">One pipeline,</span>
+            <span className="results-intro__line results-intro__thick">product to sales.</span>
           </h2>
         </div>
 

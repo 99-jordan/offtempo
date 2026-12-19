@@ -42,7 +42,7 @@ export function Footer() {
             ) : (
               <p className="mt-2">
                 <a className="underline underline-offset-4 hover:text-accent" href="/#start">
-                  Request an {SITE.reviewOffer}
+                  Book a free call
                 </a>
               </p>
             )}

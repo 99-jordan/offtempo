@@ -27,9 +27,9 @@ export const PERSPECTIVE_CTAS: Record<string, PerspectiveCta> = {
       headline: "Become easier to recognise online",
       subhead: "Close the gap between the work you've built and how you're understood.",
       body:
-        "The OffTempo Review maps how your business is represented, understood and chosen — then names the highest-leverage changes, not a shopping list of tactics.",
+        "Blind Spot maps how your business is represented, understood and chosen — then names the highest-leverage changes, not a shopping list of tactics.",
       detail:
-        "You'll receive a Momentum Index, three priority opportunities and a recommended path. Fixed scope. Evidence-led.",
+        "You'll get the revenue routes hiding in your pipeline, each one modelled, and a 90-day plan. Fixed scope. Evidence-led.",
     },
   },
   "being-found-is-no-longer-the-same-as-being-understood": {
@@ -37,7 +37,7 @@ export const PERSPECTIVE_CTAS: Record<string, PerspectiveCta> = {
     page: {
       headline: "Be found accurately — not just often",
       body:
-        "The Review maps how people and systems currently describe your business, where information diverges, and what to fix first.",
+        "Blind Spot maps how people and systems currently describe your business, where information diverges, and what to fix first.",
       detail: "Being mentioned for the wrong reasons is not a win.",
     },
   },
@@ -47,7 +47,7 @@ export const PERSPECTIVE_CTAS: Record<string, PerspectiveCta> = {
     page: {
       headline: "Turn reputation into proof people can use",
       body:
-        "The Review shows whether your best evidence — cases, outcomes, specialist work — is visible when someone is deciding, not buried on a forgotten page.",
+        "Blind Spot shows whether your best evidence — cases, outcomes, specialist work — is visible when someone is deciding, not buried on a forgotten page.",
       detail: "Proof belongs at the point of decision.",
     },
   },
@@ -56,7 +56,7 @@ export const PERSPECTIVE_CTAS: Record<string, PerspectiveCta> = {
     page: {
       headline: "Find the prescription before the project",
       body:
-        "The Review is the diagnosis: what the site and surrounding surfaces are failing to do for the business you run today.",
+        "Blind Spot is the diagnosis: what the site and surrounding surfaces are failing to do for the business you run today.",
       detail:
         "Sometimes the answer is copy and structure. Sometimes it is a rebuild. You should know which before you sign a build contract.",
     },
@@ -67,7 +67,7 @@ export const PERSPECTIVE_CTAS: Record<string, PerspectiveCta> = {
     page: {
       headline: "Support the referral with a presence that validates it",
       body:
-        "The Review shows what a referred prospect will find when they look you up — and what to align so confidence survives that search.",
+        "Blind Spot shows what a referred prospect will find when they look you up — and what to align so confidence survives that search.",
       detail: "Built for businesses whose work is better than their public story.",
     },
   },
@@ -76,7 +76,7 @@ export const PERSPECTIVE_CTAS: Record<string, PerspectiveCta> = {
     page: {
       headline: "Separate traffic from qualified demand",
       body:
-        "The Review traces where interest is created, where it leaks, and whether the problem is reach, relevance or conversion.",
+        "Blind Spot traces where interest is created, where it leaks, and whether the problem is reach, relevance or conversion.",
       detail: "Stop paying to amplify the wrong issue.",
     },
   },
@@ -86,7 +86,7 @@ export const PERSPECTIVE_CTAS: Record<string, PerspectiveCta> = {
     page: {
       headline: "Fix the last step — and the steps before it",
       body:
-        "The Review includes the enquiry journey: whether the next action is obvious, what friction exists, and what you need to measure to improve it.",
+        "Blind Spot includes the enquiry journey: whether the next action is obvious, what friction exists, and what you need to measure to improve it.",
       detail: "Qualified enquiries beat a louder inbox.",
     },
   },
@@ -96,7 +96,7 @@ export const PERSPECTIVE_CTAS: Record<string, PerspectiveCta> = {
     page: {
       headline: "Authority is retrieved, not declared",
       body:
-        "The Review assesses position and proof together: whether the market can understand what you stand for, and whether your strongest thinking is visible anywhere useful.",
+        "Blind Spot assesses position and proof together: whether the market can understand what you stand for, and whether your strongest thinking is visible anywhere useful.",
       detail: "Start with what the internet actually says about you today.",
     },
   },
@@ -105,7 +105,7 @@ export const PERSPECTIVE_CTAS: Record<string, PerspectiveCta> = {
     page: {
       headline: "Challenge assumptions before you scale spend",
       body:
-        "The Review examines how your business is positioned and chosen today — so the next investment targets the real gap, not a familiar habit.",
+        "Blind Spot examines how your business is positioned and chosen today — so the next investment targets the real gap, not a familiar habit.",
       detail: "Fixed scope. Evidence-led. No obligation to proceed to transformation work.",
     },
   },
@@ -127,7 +127,7 @@ export const PERSPECTIVE_CTAS: Record<string, PerspectiveCta> = {
       body:
         "An independent diagnosis of positioning, representation, discovery and choice — before you fund another round of activity.",
       detail:
-        "Includes a Momentum Index, priority opportunities and a recommended transformation path.",
+        "Includes the revenue routes we find, each one modelled, and a 90-day plan.",
     },
   },
   "seo-vs-aeo-vs-geo-what-actually-matters-in-2026": {
@@ -136,7 +136,7 @@ export const PERSPECTIVE_CTAS: Record<string, PerspectiveCta> = {
     page: {
       headline: "Build a search and knowledge footprint worth citing",
       body:
-        "The Review maps how you're discovered, described and compared across search and AI surfaces — then prioritises what to fix first.",
+        "Blind Spot maps how you're discovered, described and compared across search and AI surfaces — then prioritises what to fix first.",
       detail: "Digital Growth & AI Search — diagnosis before tactics.",
     },
   },
@@ -155,7 +155,7 @@ export const PERSPECTIVE_CTAS: Record<string, PerspectiveCta> = {
     page: {
       headline: "Become easier to remember — and easier to buy",
       body:
-        "The Review connects positioning, proof and presence to the buying situations you need to own.",
+        "Blind Spot connects positioning, proof and presence to the buying situations you need to own.",
       detail: "Brand & Commercial Positioning — before the shortlist is set.",
     },
   },
@@ -165,7 +165,7 @@ export const PERSPECTIVE_CTAS: Record<string, PerspectiveCta> = {
     page: {
       headline: "Make relevance obvious",
       body:
-        "The Review pressure-tests who you serve, what you’re for and how you’re different — before you rewrite another line of marketing.",
+        "Blind Spot pressure-tests who you serve, what you’re for and how you’re different — before you rewrite another line of marketing.",
       detail: "Brand & Positioning — decisions first, language second.",
     },
   },
@@ -183,7 +183,7 @@ export const PERSPECTIVE_CTAS: Record<string, PerspectiveCta> = {
     page: {
       headline: "Find where the path breaks",
       body:
-        "The Review diagnoses mobile friction, unclear services and form barriers — the leaks a redesign alone won’t fix.",
+        "Blind Spot diagnoses mobile friction, unclear services and form barriers — the leaks a redesign alone won’t fix.",
       detail: "Digital Growth & AI Search — conversion before campaigns.",
     },
   },
@@ -202,7 +202,7 @@ export const PERSPECTIVE_CTAS: Record<string, PerspectiveCta> = {
     page: {
       headline: "Build a marketing rhythm that survives delivery",
       body:
-        "The Review maps where ideas stall, where expertise never reaches the market, and what to fix before you add another calendar.",
+        "Blind Spot maps where ideas stall, where expertise never reaches the market, and what to fix before you add another calendar.",
       detail: "Marketing Engine — continuity before volume.",
     },
   },
@@ -220,7 +220,7 @@ export const PERSPECTIVE_CTAS: Record<string, PerspectiveCta> = {
     page: {
       headline: "Find barriers before they become complaints",
       body:
-        "The Review includes whether critical journeys work for keyboard, assistive tech and real user needs — not just visual polish.",
+        "Blind Spot includes whether critical journeys work for keyboard, assistive tech and real user needs — not just visual polish.",
       detail: "Digital Growth — usable journeys, not vanity scores.",
     },
   },
@@ -229,7 +229,7 @@ export const PERSPECTIVE_CTAS: Record<string, PerspectiveCta> = {
     page: {
       headline: "See the economics of who you already serve",
       body:
-        "The Review connects pipeline obsession with relationship value — so growth decisions aren't driven by the loudest funnel metric.",
+        "Blind Spot connects pipeline obsession with relationship value — so growth decisions aren't driven by the loudest funnel metric.",
       detail: "Strategy — retention and acquisition in the same picture.",
     },
   },
@@ -238,7 +238,7 @@ export const PERSPECTIVE_CTAS: Record<string, PerspectiveCta> = {
     page: {
       headline: "Make email part of a system",
       body:
-        "The Review covers consent, relevance, handoffs and follow-up so email supports pipeline instead of filling inboxes.",
+        "Blind Spot covers consent, relevance, handoffs and follow-up so email supports pipeline instead of filling inboxes.",
       detail: "Marketing Engine — permission-aware distribution.",
     },
   },
@@ -247,7 +247,7 @@ export const PERSPECTIVE_CTAS: Record<string, PerspectiveCta> = {
     page: {
       headline: "Set a response promise you can keep",
       body:
-        "The Review maps capture, ownership and follow-through so enquiries don't die in the gap between automation and human action.",
+        "Blind Spot maps capture, ownership and follow-through so enquiries don't die in the gap between automation and human action.",
       detail: "Sales & Pipeline — evidence-led response design.",
     },
   },
@@ -256,7 +256,7 @@ export const PERSPECTIVE_CTAS: Record<string, PerspectiveCta> = {
     page: {
       headline: "Give every page one clear job",
       body:
-        "The Review maps the questions buyers ask to the pages that should answer them, so your site stops competing with itself and starts helping people decide.",
+        "Blind Spot maps the questions buyers ask to the pages that should answer them, so your site stops competing with itself and starts helping people decide.",
       detail: "Digital Growth & AI Search — intent-led site structure.",
     },
   },

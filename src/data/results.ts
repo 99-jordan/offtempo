@@ -4,28 +4,28 @@ import type { ResultItem } from "@/components/site/ResultsList";
 /** Homepage “What we change” — links to /angles */
 export const RESULTS: readonly ResultItem[] = [
   {
-    title: "Make the business easier to understand",
+    title: "Product & Offer",
     tagline:
-      "Clarify the offer, positioning and brand so customers quickly understand what you do, who it's for and why they should choose you.",
+      "Shape what you sell, and how you price and package it, around what people will actually pay for.",
     pillar: "understand",
   },
   {
-    title: "Build consistent demand",
+    title: "Marketing Engine",
     tagline:
-      "Create a marketing system that brings the right people in through content, outreach, search, partnerships and campaigns.",
+      "Put the right offer in front of the right people, on purpose: content, outreach, partnerships and campaigns.",
     pillar: "demand",
   },
   {
-    title: "Turn interest into revenue",
+    title: "Search & AI Discovery",
     tagline:
-      "Build the sales journey behind the marketing — capture, qualification, CRM, follow-up, pipeline and ownership.",
-    pillar: "revenue",
+      "Make sure people, Google and AI tools can find you, understand you and recommend you.",
+    pillar: "discovery",
   },
   {
-    title: "Build for how customers discover businesses now",
+    title: "Sales System",
     tagline:
-      "Improve website, search and structure so the business is understood by people, Google and AI-powered discovery.",
-    pillar: "discovery",
+      "Turn interest into sales with a pipeline you can see: capture, follow-up, CRM and ownership.",
+    pillar: "revenue",
   },
 ] as const satisfies readonly ResultItem[];
 
