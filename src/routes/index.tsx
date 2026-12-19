@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { BookCall } from "@/components/site/BookCall";
 import { ArrowRight } from "lucide-react";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
@@ -107,7 +108,7 @@ function Landing() {
             </h2>
 
             <div className="mt-16 border-t border-black/10">
-              <div className="grid gap-6 border-b border-black/10 py-12 lg:grid-cols-[4rem_1fr_auto] lg:items-end lg:gap-10 lg:py-14">
+              <div className="grid gap-6 border-b border-black/10 py-12 lg:grid-cols-[4rem_1fr_auto] lg:items-start lg:gap-10 lg:py-14">
                 <p className="text-5xl font-semibold tabular-nums leading-none text-[var(--ot-blue-deep)] sm:text-6xl">
                   01
                 </p>
@@ -128,7 +129,7 @@ function Landing() {
                 </p>
               </div>
 
-              <div className="grid gap-6 border-b border-black/10 py-12 lg:grid-cols-[4rem_1fr_auto] lg:items-end lg:gap-10 lg:py-14">
+              <div className="grid gap-6 border-b border-black/10 py-12 lg:grid-cols-[4rem_1fr_auto] lg:items-start lg:gap-10 lg:py-14">
                 <p className="text-5xl font-semibold tabular-nums leading-none text-[var(--ot-blue-deep)]/75 sm:text-6xl">
                   02
                 </p>
@@ -157,7 +158,7 @@ function Landing() {
                 </div>
               </div>
 
-              <div className="grid gap-6 border-b border-black/10 py-12 lg:grid-cols-[4rem_1fr_auto] lg:items-end lg:gap-10 lg:py-14">
+              <div className="grid gap-6 border-b border-black/10 py-12 lg:grid-cols-[4rem_1fr_auto] lg:items-start lg:gap-10 lg:py-14">
                 <p className="text-5xl font-semibold tabular-nums leading-none text-[var(--ot-blue-deep)]/45 sm:text-6xl">
                   03
                 </p>
@@ -175,13 +176,10 @@ function Landing() {
             </div>
 
             <div className="mt-12 flex flex-wrap items-center gap-4">
-              <a
-                href={SITE.bookingLink}
-                className="ot-pill-cta ot-pill-cta--ink gap-2 px-7 py-3.5 text-sm font-semibold"
-              >
+              <BookCall className="ot-pill-cta ot-pill-cta--call gap-2 px-7 py-3.5 text-sm font-semibold">
                 Book a free call
                 <ArrowRight className="h-4 w-4" />
-              </a>
+              </BookCall>
               <a
                 href={SITE.stripePaymentLink}
                 className="text-sm font-semibold text-[var(--ot-ink)] underline underline-offset-4 transition-colors hover:text-[var(--ot-blue-deep)]"
@@ -189,6 +187,16 @@ function Landing() {
                 Or start the {SITE.reviewOffer} now ({SITE.price})
               </a>
             </div>
+            <p className="mt-6 text-sm text-black/50">
+              Not ready to talk?{" "}
+              <a
+                href="/spectrum-scan"
+                className="font-medium text-[var(--ot-ink)] underline underline-offset-4 transition-colors hover:text-[var(--ot-blue-deep)]"
+              >
+                Run a free Spectrum Scan
+              </a>{" "}
+              and find out who can really see your business.
+            </p>
           </div>
         </section>
 

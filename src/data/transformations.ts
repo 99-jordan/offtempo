@@ -270,34 +270,4 @@ export const TRANSFORMATIONS: readonly TransformationCase[] = [
       },
     ],
   },
-  {
-    id: "florentis-ai",
-    name: "Florentis AI",
-    initials: "FA",
-    category: "Positioning / AI / Consulting",
-    logo: "/client-logos/florentis.png",
-    fromClause: "From a broad, generic AI consultancy",
-    toClause: "to a focused proposition with a clearer reason to choose it.",
-    body: "I helped Florentis rethink how it presented its consultancy — narrowing the offer, clarifying positioning and rebuilding the digital experience around what it could genuinely deliver. Generic AI language gave way to clearer customer-facing value.",
-    evidence: [
-      {
-        status: "OFFER REFOCUSED",
-        detail: "Broad capability turned into clearer commercial services.",
-      },
-      {
-        status: "PRESENCE REBUILT",
-        detail: "Messaging and experience aligned to the new direction.",
-      },
-      {
-        status: "CATEGORY CLARITY",
-        detail: "Generic AI language replaced by clearer customer value.",
-      },
-    ],
-    stats: [
-      { value: "1", label: "Consultancy proposition refocused" },
-      { value: "1", label: "Digital experience rebuilt" },
-      { value: "Simplified", label: "Complex AI capabilities into clear commercial services" },
-      { value: "Strengthened", label: "Brand positioning, messaging and customer value" },
-    ],
-  },
 ] as const;

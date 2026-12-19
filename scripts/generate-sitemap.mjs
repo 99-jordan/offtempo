@@ -3,7 +3,19 @@
 import { readFileSync, writeFileSync } from "node:fs";
 
 const ORIGIN = (process.env.VITE_SITE_URL || "https://offtempo.com").replace(/\/$/, "");
-const STATIC = ["/", "/approach", "/angles", "/perspectives", "/sample-audit"];
+const STATIC = [
+  "/",
+  "/angles",
+  "/spectrum-scan",
+  "/perspectives",
+  "/sample-audit",
+  "/legal",
+  "/legal/website-terms",
+  "/legal/privacy",
+  "/legal/cookies",
+  "/legal/terms-of-business",
+  "/legal/revenue-share",
+];
 
 const articles = [];
 for (const file of ["src/data/perspectives.ts", "src/data/perspective-seo-cluster.ts"]) {

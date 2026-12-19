@@ -251,6 +251,15 @@ export const PERSPECTIVE_CTAS: Record<string, PerspectiveCta> = {
       detail: "Sales & Pipeline — evidence-led response design.",
     },
   },
+  "map-search-intent-service-pages": {
+    teaser: "First, understand the decision. Then choose the destination. Only then write.",
+    page: {
+      headline: "Give every page one clear job",
+      body:
+        "The Review maps the questions buyers ask to the pages that should answer them, so your site stops competing with itself and starts helping people decide.",
+      detail: "Digital Growth & AI Search — intent-led site structure.",
+    },
+  },
 };
 
 export function getPerspectiveCta(slug: string): PerspectiveCta | undefined {

@@ -1,9 +1,21 @@
 import { useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
 import { SITE } from "@/lib/site-config";
 import { OT } from "@/lib/offtempo-palette";
 import { useSlidingPill } from "@/lib/sliding-pill";
+import { BookCall } from "@/components/site/BookCall";
+
+/** Spectrum follows the cursor on the header pill: position and a turn with x. */
+function trackGlass(e: React.PointerEvent<HTMLElement>) {
+  if (e.pointerType !== "mouse") return;
+  const el = e.currentTarget;
+  const r = el.getBoundingClientRect();
+  const x = ((e.clientX - r.left) / r.width) * 100;
+  const y = ((e.clientY - r.top) / r.height) * 100;
+  el.style.setProperty("--mx", `${x.toFixed(1)}%`);
+  el.style.setProperty("--my", `${y.toFixed(1)}%`);
+  el.style.setProperty("--scan-a", `${(x * 1.8).toFixed(0)}deg`);
+}
 
 function navHash(hash: string) {
   return hash.replace(/^#/, "").toLowerCase();
@@ -16,11 +28,6 @@ const LINKS = [
     hash: "transformations",
     match: (pathname: string, hash: string) =>
       pathname === "/" && navHash(hash) === "transformations",
-  },
-  {
-    label: "Approach",
-    to: "/approach" as const,
-    match: (pathname: string) => pathname === "/approach",
   },
   {
     label: "Capabilities",
@@ -93,10 +100,18 @@ export function Header() {
           </div>
         </nav>
 
-        <a href={SITE.bookingLink} className="site-header__cta">
-          Book a free call
-          <ArrowRight className="h-3.5 w-3.5" aria-hidden />
-        </a>
+        {/* Glass pill with a slow spectrum ring: the way into the free Spectrum Scan */}
+        <span className="glass-track" onPointerMove={trackGlass}>
+          {pathname === "/spectrum-scan" ? (
+            <BookCall className="site-header__cta site-header__cta--glass">
+              <span className="site-header__cta-label">Book a meeting</span>
+            </BookCall>
+          ) : (
+            <Link to="/spectrum-scan" className="site-header__cta site-header__cta--glass">
+              <span className="site-header__cta-label">Spectrum Scan</span>
+            </Link>
+          )}
+        </span>
       </div>
     </header>
   );

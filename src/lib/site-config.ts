@@ -9,6 +9,14 @@ export const SITE = {
    */
   contactEmail: "", // e.g. "hello@offtempo.com"
   bookingLink: "/#start", // calendar link for the free 30-minute call
+  /**
+   * The on-page booking calendar reads real free times from Cal.com, which is
+   * connected to Jordan's Google Calendar: bookings land in Google Calendar
+   * with a Meet link and an email invite. Set the Cal.com username (and the
+   * event's slug) to switch it on. Until then the calendar takes requests,
+   * saved to `enquiries`, for Jordan to confirm by email.
+   */
+  calcom: { username: "", eventSlug: "free-call" },
   stripePaymentLink: "/#start", // Stripe payment link for the £495 Review
   linkedIn: "", // e.g. "https://www.linkedin.com/in/..."
   callOffer: "Free 30-minute call",
