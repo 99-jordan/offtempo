@@ -252,8 +252,17 @@
   padding: max(0.85rem, env(safe-area-inset-top)) clamp(1.15rem, 3vw, 2rem) 0.65rem;
 }
 
+/* CTA sits a clear gap to the right of the centred nav, not out at the page edge */
 .site-header__bar > .glass-track {
-  justify-self: end;
+  justify-self: start;
+  margin-left: clamp(2rem, 5vw, 5rem);
+}
+
+@media (max-width: 767px) {
+  .site-header__bar > .glass-track {
+    justify-self: end;
+    margin-left: 0;
+  }
 }
 
 .site-header__mark {
