@@ -242,13 +242,18 @@
 /* Floating site header */
 .site-header__bar {
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  /* equal side columns so the nav pill sits on the page centre, whatever the width of the logo and the CTA */
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
   gap: clamp(0.875rem, 2vw, 1.25rem);
   width: 100%;
   max-width: min(96vw, 82.5rem);
   margin-inline: auto;
   padding: max(0.85rem, env(safe-area-inset-top)) clamp(1.15rem, 3vw, 2rem) 0.65rem;
+}
+
+.site-header__bar > .glass-track {
+  justify-self: end;
 }
 
 .site-header__mark {
