@@ -63,7 +63,7 @@ export function Footer() {
               </li>
               <li>
                 <a className="hover:text-foreground" href="/spectrum-scan">
-                  Free Spectrum Scan
+                  The Spectrum Scan
                 </a>
               </li>
               <li>

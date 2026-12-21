@@ -1,6 +1,6 @@
 /**
- * Spectrum Scan: seven colours, from the inside of the business (red, long slow
- * waves) out to the biggest untapped revenue (violet, short high-energy waves).
+ * Spectrum Scan: seven colours. Red to indigo runs from product to sale; violet is
+ * the biggest untapped revenue. The team is reviewed inside every colour.
  * Sample figures are for a fictional brand and are labelled as such on the page.
  */
 
@@ -25,9 +25,9 @@ export const SPECTRUM: readonly SpectrumBand[] = [
     key: "red",
     colour: "Red",
     hex: "#E5243B",
-    name: "Inside",
-    question: "Do you and your team tell one clear story, and could the business handle more work tomorrow?",
-    measure: "inside checks passed",
+    name: "Product",
+    question: "Does what you sell match what people want, and can the team deliver more of it tomorrow?",
+    measure: "product checks passed",
     hits: 7,
     total: 10,
   },
@@ -35,9 +35,9 @@ export const SPECTRUM: readonly SpectrumBand[] = [
     key: "orange",
     colour: "Orange",
     hex: "#FF7A1A",
-    name: "Offer & brand",
-    question: "Is it clear what you sell, who it's for and why it's worth paying for?",
-    measure: "offer and brand checks passed",
+    name: "Offer",
+    question: "Is it clear what you sell, who it's for, what it costs and why it's worth paying for?",
+    measure: "offer checks passed",
     hits: 8,
     total: 12,
   },
@@ -45,9 +45,9 @@ export const SPECTRUM: readonly SpectrumBand[] = [
     key: "yellow",
     colour: "Yellow",
     hex: "#FFD23F",
-    name: "Customers",
-    question: "Do buyers get it, trust it and act, or does interest drop away before the sale?",
-    measure: "customer checks passed",
+    name: "Marketing",
+    question: "Are the right people hearing about you, on purpose, through content, outreach and campaigns?",
+    measure: "marketing checks passed",
     hits: 5,
     total: 12,
   },
@@ -75,9 +75,9 @@ export const SPECTRUM: readonly SpectrumBand[] = [
     key: "indigo",
     colour: "Indigo",
     hex: "#5240FF",
-    name: "Press & community",
-    question: "Is there coverage, recognition and word of mouth that others can repeat and check?",
-    measure: "press and community checks passed",
+    name: "Sales",
+    question: "When someone's interested, is there a clear way to buy, and does anyone follow up?",
+    measure: "sales checks passed",
     hits: 1,
     total: 10,
   },

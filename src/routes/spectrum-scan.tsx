@@ -6,12 +6,12 @@ import { SectionEyebrow } from "@/components/site/SectionEyebrow";
 import { useState } from "react";
 import { Prism, PrismReadout } from "@/components/site/Prism";
 import { SpectrumWaves } from "@/components/site/SpectrumWaves";
-import { ScanDialog } from "@/components/site/ScanDialog";
-import { ScanForm } from "@/components/site/ScanForm";
+import { BookCall } from "@/components/site/BookCall";
+import { SITE } from "@/lib/site-config";
 
-const TITLE = "Free Spectrum Scan: who can see your business? — OffTempo";
+const TITLE = "The Spectrum Scan: who can see your business? — OffTempo";
 const DESCRIPTION =
-  "Shine your business through a prism and it splits into seven colours, from what happens inside to the biggest revenue you're not making yet. A free scan of which come through bright, faint or dark.";
+  "Shine a business through a prism and it splits into seven colours, from product through to the sale and the revenue you're not making yet. The Spectrum Scan is how we find what's dark, then build it.";
 
 export const Route = createFileRoute("/spectrum-scan")({
   head: () => ({
@@ -30,16 +30,20 @@ export const Route = createFileRoute("/spectrum-scan")({
 });
 
 const STEPS = [
-  ["01", "You tell us", "Your website, what you sell, and who you lose deals to. Two minutes."],
+  [
+    "01",
+    "We talk",
+    "A free 30-minute call about your business: what you sell, who buys it and where it's stuck.",
+  ],
   [
     "02",
     "We shine a light through it",
-    "We look at your business the way each audience meets it, and ask ChatGPT, Claude and Google's AI the questions your buyers ask. Every colour is a count, not a hunch.",
+    "In Blind Spot we run the full scan across all seven colours, ask ChatGPT, Claude and Google's AI the questions your buyers ask, and model the revenue routes hiding in the dark.",
   ],
   [
     "03",
-    "You get your spectrum",
-    "All seven colours marked bright, faint or dark, the counts behind them, the violet routes most worth chasing, and your first three fixes.",
+    "We light it up",
+    "Full Spectrum builds your strongest route from product to sales. Lighthouse keeps every colour lit.",
   ],
 ] as const;
 
@@ -52,22 +56,22 @@ function SpectrumHero() {
       </div>
       <div className="scan-hero__inner">
         <div className="scan-hero__copy">
-          <p className="scan-hero__eyebrow">Free Spectrum Scan</p>
+          <p className="scan-hero__eyebrow">The Spectrum Scan</p>
           <h1 className="scan-hero__title">
             <span>Who can</span>
             <br />
             see your business?
           </h1>
           <p className="scan-hero__lede">
-            We check seven parts of your business, from your own team out to your biggest untapped
-            revenue, and show which ones customers, partners and AI can actually see.
+            We look at your business from product through to the sale, the team behind each part,
+            and the revenue you're not making yet. Then we build what's missing.
           </p>
           <div className="mt-9 flex flex-wrap items-center gap-4">
-            <ScanDialog className="scan-hero__cta">
-              Run my free scan
+            <BookCall className="scan-hero__cta">
+              Book a free call
               <ArrowRight className="h-4 w-4" />
-            </ScanDialog>
-            <p className="text-sm text-white/55">No call needed. Results by email.</p>
+            </BookCall>
+            <p className="text-sm text-white/55">30 minutes. No pitch deck, no obligation.</p>
           </div>
         </div>
         <div className="scan-hero__readout">
@@ -91,12 +95,13 @@ function SpectrumScan() {
           <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
             <div className="grid gap-6 lg:grid-cols-[1fr_1fr] lg:items-end lg:gap-16">
               <h2 className="max-w-md text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
-                Seven colours. Seven audiences.
+                Product to sale, and the money beyond it.
               </h2>
               <p className="max-w-lg text-base leading-relaxed text-black/60">
-                Red is closest to you: the inside of the business. Violet carries the most energy:
-                your biggest untapped revenue. Each wave is as tall as that part of the business
-                comes through.
+                Red to indigo runs from your product through to the sale. Violet carries the most energy:
+                your biggest untapped revenue. In every colour we also look at the team: who owns it,
+                and how its problems are actually getting fixed. Each wave is as tall as that part of
+                the business comes through.
               </p>
             </div>
             <div className="mt-12">
@@ -138,29 +143,27 @@ function SpectrumScan() {
             aria-hidden
             className="pointer-events-none absolute left-[60%] top-0 h-[460px] w-[460px] rounded-full bg-[var(--ot-electric)]/[0.06] blur-3xl"
           />
-          <div className="relative mx-auto grid max-w-6xl gap-12 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-[1fr_1.2fr]">
-            <div>
-              <SectionEyebrow tone="purple">Run your scan</SectionEyebrow>
-              <h2 className="mt-4 text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
-                See your full spectrum.
-              </h2>
-              <p className="mt-4 max-w-md text-base leading-relaxed text-black/55">
-                Free, and you don't need to book a call. Your spectrum, the counts behind it and
-                your first three fixes arrive by email within two working days.
-              </p>
-              <p className="mt-6 max-w-md text-sm leading-relaxed text-black/45">
-                The free scan is a quick readout. Finding the revenue hiding in the dark colours, and
-                modelling each route, is{" "}
-                <a
-                  href="/#review"
-                  className="font-medium text-[var(--ot-ink)] underline underline-offset-4 hover:text-[var(--ot-blue-deep)]"
-                >
-                  Blind Spot
-                </a>
-                .
-              </p>
+          <div className="relative mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
+            <SectionEyebrow tone="purple">Start here</SectionEyebrow>
+            <h2 className="mt-4 text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
+              See your full spectrum.
+            </h2>
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-black/55">
+              The full scan is part of Blind Spot ({SITE.price}), and the full fee comes off Full
+              Spectrum if you carry on. It starts with a free 30-minute call.
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <BookCall className="ot-pill-cta ot-pill-cta--call gap-2 px-7 py-3.5 text-sm font-semibold">
+                Book a free call
+                <ArrowRight className="h-4 w-4" />
+              </BookCall>
+              <a
+                href="/#review"
+                className="text-sm font-semibold text-[var(--ot-ink)] underline underline-offset-4 transition-colors hover:text-[var(--ot-blue-deep)]"
+              >
+                See what each step includes
+              </a>
             </div>
-            <ScanForm />
           </div>
         </section>
       </main>

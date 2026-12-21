@@ -100,7 +100,7 @@ export function Header() {
           </div>
         </nav>
 
-        {/* Glass pill with a slow spectrum ring: the way into the free Spectrum Scan */}
+        {/* Glass pill with a slow spectrum ring: the way into the Spectrum Scan page */}
         <span className="glass-track" onPointerMove={trackGlass}>
           {pathname === "/spectrum-scan" ? (
             <BookCall className="site-header__cta site-header__cta--glass">

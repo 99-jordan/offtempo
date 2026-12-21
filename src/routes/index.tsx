@@ -62,13 +62,12 @@ type OfferRow = {
 
 const OFFER_ROWS: readonly OfferRow[] = [
   {
-    name: "Spectrum Scan",
-    promise: "See which parts of your business buyers can't see yet.",
+    name: "Intro call",
+    promise: "30 minutes on your business: what you sell, who buys it and where it's stuck.",
     includes: [
-      "A readout of your product, offer, marketing and sales, bright to dark",
-      "Where two stages pull against each other",
-      "How many revenue routes we spotted",
-      `Then a ${SITE.callOffer.toLowerCase()} to talk it through`,
+      "An honest view of whether we can help",
+      "Which step fits, if any",
+      "No pitch deck, no obligation",
     ],
     price: "Free",
   },
@@ -76,6 +75,7 @@ const OFFER_ROWS: readonly OfferRow[] = [
     name: SITE.reviewOffer,
     promise: "We find the revenue you can't see from inside.",
     includes: [
+      "The full Spectrum Scan: product through to the sale, the team behind it, and the revenue you're missing",
       "Every stage of your pipeline reviewed against the others",
       "The revenue routes hiding in the gaps, each one modelled: who pays, the price, the margin, the size of the prize",
       "A 90-day plan you can run yourself",
@@ -231,7 +231,7 @@ function Landing() {
                 href="/spectrum-scan"
                 className="text-sm font-semibold text-[var(--ot-ink)] underline underline-offset-4 transition-colors hover:text-[var(--ot-blue-deep)]"
               >
-                Or run a free Spectrum Scan
+                See how the Spectrum Scan works
               </a>
             </div>
           </div>

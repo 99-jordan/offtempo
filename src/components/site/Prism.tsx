@@ -799,7 +799,7 @@ export function Prism({
       className="prism3d"
       data-active={active === null ? undefined : ""}
       role="group"
-      aria-label="Sample Spectrum Scan: white light through a prism, split into seven colours from Inside to Untapped revenue"
+      aria-label="Sample Spectrum Scan: white light through a prism, split into seven colours from Product to Sales, then Untapped revenue"
     >
       {back}
       {SPECTRUM.map((b, i) => (
