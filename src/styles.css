@@ -2132,12 +2132,13 @@
 .prism3d-readout__status[data-status="Untapped"] { color: #d6a6ff; }
 
 /* Narrower windows (or zoomed in): keep the light clear of the copy column so the beam never runs through the text */
-@media (max-width: 1279px) and (min-width: 901px) {
+@media (max-width: 1279px) and (min-width: 1101px) {
   .scan-hero__art { left: 28rem; }
 }
-@media (max-width: 900px) {
+/* Below that (a laptop zoomed to 150% or more, tablets, phones) the picture sits under the copy at full width, so the prism and its colours are never cropped */
+@media (max-width: 1100px) {
   .scan-hero__inner { padding: 7.5rem 1.25rem 2rem; min-height: 0; }
-  .scan-hero__art { position: relative; left: auto; height: 62vw; min-height: 260px; margin-top: -1rem; }
+  .scan-hero__art { position: relative; left: auto; height: clamp(260px, 52vw, 34rem); margin-top: -1rem; }
   .scan-hero { display: flex; flex-direction: column; }
   .scan-hero__inner { display: contents; }
   .scan-hero__copy { order: 0; padding: 7.5rem 1.25rem 0; }

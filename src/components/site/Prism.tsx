@@ -37,6 +37,9 @@ const BEAM_FROM: P = [-60, 450];
 const ENTRY = lerp(A, B, 0.5);
 const BEAM_DIR = unit(sub(ENTRY, BEAM_FROM));
 const BEAM_LEN = Math.hypot(ENTRY[0] - BEAM_FROM[0], ENTRY[1] - BEAM_FROM[1]);
+/** The beam is drawn a little past the glass and clipped on the face's own line, so it ends exactly on the glass */
+const BEAM_END = add(ENTRY, mul(BEAM_DIR, 40));
+const BEAM_CLIP = [[-400, -400] as P, lerp(A, B, -3), lerp(A, B, 4), [-400, 1400] as P];
 
 /** Bend unit direction d through a surface with normal n (facing the light), eta = n1 / n2 */
 function refract(d: P, n: P, eta: number): P {
@@ -373,14 +376,15 @@ export function Prism({
               <stop offset="0.5" stopColor="#8fbfff" stopOpacity="0.04" />
               <stop offset="1" stopColor="#c6e4ff" stopOpacity="0.12" />
             </linearGradient>
-            <linearGradient id="pz-streak" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0" stopColor="#fff" stopOpacity="0" />
-              <stop offset="0.5" stopColor="#fff" stopOpacity="0.5" />
-              <stop offset="1" stopColor="#fff" stopOpacity="0" />
-            </linearGradient>
             <radialGradient id="pz-flare">
               <stop offset="0" stopColor="#fff" stopOpacity="1" />
               <stop offset="0.22" stopColor="#fff" stopOpacity="0.45" />
+              <stop offset="1" stopColor="#fff" stopOpacity="0" />
+            </radialGradient>
+            {/* where the beam lands on the glass: one soft round glow, no hard core */}
+            <radialGradient id="pz-land">
+              <stop offset="0" stopColor="#fff" stopOpacity="0.55" />
+              <stop offset="0.35" stopColor="#fff" stopOpacity="0.22" />
               <stop offset="1" stopColor="#fff" stopOpacity="0" />
             </radialGradient>
             <radialGradient id="pz-caustic">
@@ -416,6 +420,9 @@ export function Prism({
                 fill="url(#pz-reflect-fade)"
               />
             </mask>
+            <clipPath id="pz-beam-clip" clipPathUnits="userSpaceOnUse">
+              <polygon points={pts(...BEAM_CLIP)} />
+            </clipPath>
             <clipPath id="pz-front-clip">
               <polygon points={pts(A, B, C)} />
             </clipPath>
@@ -536,11 +543,12 @@ export function Prism({
           }
         >
           <svg {...SVG_PROPS} aria-hidden>
+            <g clipPath="url(#pz-beam-clip)">
             <line
               x1={BEAM_FROM[0]}
               y1={BEAM_FROM[1]}
-              x2={ENTRY[0]}
-              y2={ENTRY[1]}
+              x2={BEAM_END[0]}
+              y2={BEAM_END[1]}
               stroke="url(#pz-beam)"
               strokeWidth="36"
               opacity="0.2"
@@ -549,8 +557,8 @@ export function Prism({
             <line
               x1={BEAM_FROM[0]}
               y1={BEAM_FROM[1]}
-              x2={ENTRY[0]}
-              y2={ENTRY[1]}
+              x2={BEAM_END[0]}
+              y2={BEAM_END[1]}
               stroke="url(#pz-beam)"
               strokeWidth="16"
               opacity="0.5"
@@ -559,20 +567,21 @@ export function Prism({
             <line
               x1={BEAM_FROM[0]}
               y1={BEAM_FROM[1]}
-              x2={ENTRY[0]}
-              y2={ENTRY[1]}
+              x2={BEAM_END[0]}
+              y2={BEAM_END[1]}
               stroke="url(#pz-beam)"
               strokeWidth="8.5"
             />
             <line
               x1={BEAM_FROM[0]}
               y1={BEAM_FROM[1]}
-              x2={ENTRY[0]}
-              y2={ENTRY[1]}
+              x2={BEAM_END[0]}
+              y2={BEAM_END[1]}
               stroke="#fff"
               strokeWidth="3"
               opacity="0.9"
             />
+            </g>
           </svg>
         </div>
         {/* the far side of the glass sits behind the colours, which leave through its front edge */}
@@ -595,18 +604,6 @@ export function Prism({
             strokeWidth="1"
           />
           <polygon points={pts(A, C, C2, A2)} fill="url(#pz-side)" />
-          <g clipPath="url(#pz-side-clip)">
-            <polygon
-              points={pts(
-                lerp(A, A2, 0.42),
-                lerp(A, A2, 0.62),
-                lerp(C, C2, 0.62),
-                lerp(C, C2, 0.42),
-              )}
-              fill="url(#pz-streak)"
-              opacity="0.22"
-            />
-          </g>
           <polyline
             points={pts(A, A2, C2, C)}
             fill="none"
@@ -646,16 +643,6 @@ export function Prism({
                     fill="#dff1ff"
                     opacity="0.1"
                     filter="url(#pz-glow)"
-                  />
-                  {/* a faint internal reflection off the far face, down to the base */}
-                  <line
-                    x1={EXIT[0]}
-                    y1={EXIT[1]}
-                    x2={lerp(B, C, 0.7)[0]}
-                    y2={B[1]}
-                    stroke="#fff"
-                    strokeWidth="2"
-                    opacity="0.08"
                   />
                   {RAYS.map((r, i) => (
                     <g key={i}>
@@ -703,29 +690,6 @@ export function Prism({
             strokeWidth="2.5"
             strokeLinejoin="round"
           />
-          {/* specular streaks: a soft vertical reflection on each face */}
-          <g clipPath="url(#pz-front-clip)">
-            <polygon
-              points={pts(
-                [A[0] - 52, A[1]],
-                [A[0] - 26, A[1]],
-                [B[0] + 84, B[1]],
-                [B[0] + 40, B[1]],
-              )}
-              fill="url(#pz-streak)"
-              opacity="0.35"
-            />
-            <polygon
-              points={pts(
-                [A[0] + 22, A[1]],
-                [A[0] + 30, A[1]],
-                [C[0] - 70, C[1]],
-                [C[0] - 86, C[1]],
-              )}
-              fill="url(#pz-streak)"
-              opacity="0.18"
-            />
-          </g>
           {/* rims: crisp edges with a hint of colour fringing, as thick glass gives */}
           <polygon
             points={pts(A, B, C)}
@@ -780,7 +744,7 @@ export function Prism({
         {/* where the light meets the glass, and where the colours leave it */}
         <div className="prism3d__layer prism3d__flare prism3d__flare--entry">
           <svg {...SVG_PROPS} aria-hidden>
-            <circle cx={ENTRY[0]} cy={ENTRY[1]} r="38" fill="url(#pz-flare)" opacity="0.5" />
+            <circle cx={ENTRY[0]} cy={ENTRY[1]} r="30" fill="url(#pz-land)" />
           </svg>
         </div>
         <div className="prism3d__layer prism3d__flare prism3d__flare--exit">
