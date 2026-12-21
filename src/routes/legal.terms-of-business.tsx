@@ -149,7 +149,7 @@ function TermsOfBusiness() {
         </Clause>
         <Clause n="3.2">
           <p>
-            Free calls, Spectrum Scans and other free material we provide before an Order are
+            Free intro calls and other free material we provide before an Order are
             covered by our{" "}
             <a className={link} href="/legal/website-terms">
               website terms of use

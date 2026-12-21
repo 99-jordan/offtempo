@@ -18,7 +18,7 @@ const DOCS = [
   [
     "/legal/website-terms",
     "Website terms of use",
-    "The rules for using this website and its free content, including the Spectrum Scan.",
+    "The rules for using this website, its free content and the free intro call.",
   ],
   [
     "/legal/privacy",
@@ -108,7 +108,7 @@ function LegalIndex() {
 
       <Section title="Which terms apply to you">
         <p>
-          If you only browse the website or request a free Spectrum Scan, the website terms of use,
+          If you only browse the website or book a free intro call, the website terms of use,
           privacy notice and cookie policy apply. If you buy a service from us, the terms of
           business apply, together with your order or proposal. If part of our fee is a share of
           revenue or commission, the revenue share terms apply as well.

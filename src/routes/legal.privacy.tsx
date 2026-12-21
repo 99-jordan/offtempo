@@ -89,7 +89,7 @@ function Privacy() {
         <List
           items={[
             "people who visit this website;",
-            "people who send us an enquiry or request a free Spectrum Scan;",
+            "people who send us an enquiry or book a call;",
             "founders, staff and advisers of our clients and of businesses we work with;",
             "people at businesses we contact about our services (business prospects); and",
             "people who work for our suppliers and partners.",
@@ -115,7 +115,7 @@ function Privacy() {
               "Name, job title, business name, business email, phone number.",
             ],
             [
-              "Enquiry and scan details",
+              "Enquiry and call details",
               "Your website, what you sell, the competitors you name, and anything you write in a form or email.",
             ],
             [
@@ -165,7 +165,7 @@ function Privacy() {
           head={["Purpose", "Lawful basis"]}
           rows={[
             [
-              "Replying to enquiries and preparing and sending a Spectrum Scan.",
+              "Replying to enquiries and arranging and holding calls.",
               "Taking steps at your request before entering into a contract (Art. 6(1)(b)), or, where you act for a company, our legitimate interest in responding to business enquiries (Art. 6(1)(f)).",
             ],
             [
@@ -177,7 +177,7 @@ function Privacy() {
               "Compliance with a legal obligation (Art. 6(1)(c)).",
             ],
             [
-              "Contacting businesses we reasonably think may benefit from our services, and following up once on a scan you requested.",
+              "Contacting businesses we reasonably think may benefit from our services, and following up after a call or enquiry.",
               "Our legitimate interest in direct marketing to businesses (Art. 6(1)(f)), always subject to your right to object. See section 6.",
             ],
             [
@@ -238,7 +238,7 @@ function Privacy() {
             [
               "Supabase, Inc.",
               <>
-                Stores enquiries and scan requests in a database hosted in{" "}
+                Stores enquiries and call requests in a database hosted in{" "}
                 <Fill k="dataHostRegion" />.
               </>,
             ],
@@ -260,14 +260,6 @@ function Privacy() {
           buyer if our business is sold, in which case the buyer must keep using it in line with
           this notice.
         </p>
-        <p>
-          <strong>Voice dictation.</strong> Some form fields have a Speak button. It uses your
-          browser’s built-in speech recognition, not a service we run. If you choose to use it, your
-          browser asks for microphone permission and sends the audio to its own provider (for
-          example Google in Chrome or Apple in Safari) to turn it into text, under that provider’s
-          privacy terms. We never receive or store the recording, only the text that appears in the
-          field and that you choose to submit. If you prefer, type instead.
-        </p>
       </Section>
 
       <Section n="8" title="International transfers">
@@ -286,7 +278,7 @@ function Privacy() {
           head={["Data", "How long"]}
           rows={[
             [
-              "Enquiries and scan requests that do not lead to work",
+              "Enquiries and call requests that do not lead to work",
               "24 months from our last contact, then deleted.",
             ],
             [
