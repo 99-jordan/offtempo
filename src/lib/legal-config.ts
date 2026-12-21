@@ -14,8 +14,9 @@ import { SITE } from "@/lib/site-config";
  *   office address shown at Companies House.
  */
 export const LEGAL = {
-  entityType: "" as "" | "sole-trader" | "company",
-  entityName: "", // e.g. "OffTempo Ltd" or "Jordan Yussuf"
+  // Jordan, 21 Dec 2026: sole trader for now; switch to "company" if a Ltd is registered.
+  entityType: "sole-trader" as "" | "sole-trader" | "company",
+  entityName: "Jordan Yussuf", // e.g. "OffTempo Ltd" or "Jordan Yussuf"
   tradingName: SITE.name,
   companyNumber: "", // Companies House number, companies only
   registeredIn: "England and Wales",
