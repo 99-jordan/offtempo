@@ -38,11 +38,12 @@ export const SITE = {
   foundingPlaces: 3,
   /** Show the Blind Spot refund and Full Spectrum terms on the homepage (Jordan, 19 Dec). */
   showGuarantees: true,
-  /** Echo wordmark — your export (RGBA, do not re-process) */
-  logoEcho: "/offtempo-wordmark-echo.png",
-  logo: "/offtempo-wordmark-echo.png",
-  /** O mark — your export (RGBA, nav + light UI) */
-  mark: "/offtempo-mark.png",
-  markDark: "/offtempo-mark.png",
+  /** Logo kit v2 (Jordan, 23 Dec), full kit in /public/brand. "-light" = for light backgrounds. */
+  logoEcho: "/brand/offtempo-wordmark-echo-light.svg",
+  logo: "/brand/offtempo-wordmark-ink.svg",
+  logoEchoDark: "/brand/offtempo-wordmark-echo-dark.svg",
+  /** O mark: echo version on light UI, echo-dark on navy */
+  mark: "/brand/offtempo-icon-echo-light.svg",
+  markDark: "/brand/offtempo-icon-echo-dark.svg",
   heroVisual: "/offtempo-hero-visual.jpg",
 } as const;
