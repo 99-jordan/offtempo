@@ -286,6 +286,11 @@
   height: 2rem;
   object-fit: contain;
 }
+.site-header__mark-stack { position: relative; display: inline-block; width: 2rem; height: 2rem; }
+.site-header__mark-stack .site-header__mark-img { position: absolute; inset: 0; transition: opacity 200ms ease; }
+.site-header__mark-img--dark { opacity: 0; }
+.site-header__mark-stack.is-dark .site-header__mark-img--light { opacity: 0; }
+.site-header__mark-stack.is-dark .site-header__mark-img--dark { opacity: 1; }
 
 .site-header__nav {
   justify-self: center;

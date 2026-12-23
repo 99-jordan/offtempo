@@ -50,7 +50,7 @@ const STEPS = [
 function SpectrumHero() {
   const [active, setActive] = useState<number | null>(null);
   return (
-    <section className="scan-hero">
+    <section className="scan-hero" data-dark-band>
       <div className="scan-hero__art" aria-hidden={false}>
         <Prism active={active} onActive={setActive} />
       </div>

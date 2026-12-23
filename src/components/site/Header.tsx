@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { SITE } from "@/lib/site-config";
 import { OT } from "@/lib/offtempo-palette";
@@ -15,6 +15,29 @@ function trackGlass(e: React.PointerEvent<HTMLElement>) {
   el.style.setProperty("--mx", `${x.toFixed(1)}%`);
   el.style.setProperty("--my", `${y.toFixed(1)}%`);
   el.style.setProperty("--scan-a", `${(x * 1.8).toFixed(0)}deg`);
+}
+
+/** True while a dark band (marked data-dark-band) is under the top of the viewport. */
+function useOverDarkBand(pathname: string) {
+  const [dark, setDark] = useState(false);
+  useEffect(() => {
+    const bands = Array.from(document.querySelectorAll<HTMLElement>("[data-dark-band]"));
+    if (!bands.length) {
+      setDark(false);
+      return;
+    }
+    const over = new Set<Element>();
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) (e.isIntersecting ? over.add(e.target) : over.delete(e.target));
+        setDark(over.size > 0);
+      },
+      { rootMargin: "0px 0px -92% 0px" },
+    );
+    bands.forEach((b) => io.observe(b));
+    return () => io.disconnect();
+  }, [pathname]);
+  return dark;
 }
 
 function navHash(hash: string) {
@@ -51,12 +74,17 @@ export function Header() {
   const restIndex = activeIndex === -1 ? null : activeIndex;
   const targetIndex = hoverIndex ?? restIndex;
   const { holderRef, itemRefs, switchStyle } = useSlidingPill(targetIndex);
+  const onDark = useOverDarkBand(pathname);
 
   return (
     <header className="site-header pointer-events-none fixed inset-x-0 top-0 z-50">
       <div className="site-header__bar pointer-events-auto">
         <Link to="/" aria-label={`${SITE.name} home`} className="site-header__mark">
-          <img src={SITE.mark} alt="" width={32} height={32} className="site-header__mark-img" />
+          {/* negative (cream) mark while the header sits over a dark band; crossfades */}
+          <span className={`site-header__mark-stack${onDark ? " is-dark" : ""}`}>
+            <img src={SITE.mark} alt="" width={32} height={32} className="site-header__mark-img site-header__mark-img--light" />
+            <img src={SITE.markDark} alt="" width={32} height={32} className="site-header__mark-img site-header__mark-img--dark" />
+          </span>
         </Link>
 
         <nav aria-label="Primary" className="site-header__nav">
