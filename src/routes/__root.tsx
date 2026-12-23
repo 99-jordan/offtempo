@@ -7,7 +7,7 @@ import {
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { type ReactNode } from "react";
 
 import "@fontsource/instrument-sans/400.css";
 import "@fontsource/instrument-sans/500.css";
@@ -16,7 +16,6 @@ import "@fontsource/instrument-sans/700.css";
 import appCss from "../styles.css?url";
 import { SITE } from "@/lib/site-config";
 import { absoluteUrl } from "@/lib/canonical-url";
-import { watchSelectionTint } from "@/lib/selection-tint";
 import { SmoothScroll } from "@/components/site/SmoothScroll";
 
 function NotFoundComponent() {
@@ -126,7 +125,6 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
-  useEffect(watchSelectionTint, []);
 
   return (
     <QueryClientProvider client={queryClient}>
