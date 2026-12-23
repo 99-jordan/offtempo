@@ -9,6 +9,9 @@ import {
 } from "@/data/angles";
 import { useSlidingPill } from "@/lib/sliding-pill";
 
+/** Tabs follow the pipeline, in the same order and names as the homepage cards. */
+const TABS = [...ANGLES].sort((a, b) => a.number.localeCompare(b.number));
+
 import { OT } from "@/lib/offtempo-palette";
 const BLUE = OT.blueDeep;
 const EASE = "cubic-bezier(0.4, 0, 0.2, 1)";
@@ -176,8 +179,8 @@ export function AnglesStudio() {
     return () => window.removeEventListener("hashchange", onHashChange);
   }, []);
 
-  const angle = ANGLES.find((item) => item.slug === active) ?? ANGLES[0];
-  const activeIndex = ANGLES.findIndex((item) => item.slug === active);
+  const angle = TABS.find((item) => item.slug === active) ?? TABS[0];
+  const activeIndex = TABS.findIndex((item) => item.slug === active);
   const targetIndex = hoverIndex ?? (activeIndex === -1 ? 0 : activeIndex);
   const { holderRef, itemRefs, switchStyle } = useSlidingPill(targetIndex);
 
@@ -205,7 +208,7 @@ export function AnglesStudio() {
         }}
       >
         <div aria-hidden className="studio-switch" style={switchStyle} />
-        {ANGLES.map((item, i) => {
+        {TABS.map((item, i) => {
           const lit = targetIndex === i;
           return (
             <button
@@ -223,7 +226,7 @@ export function AnglesStudio() {
               onFocus={() => setHoverIndex(i)}
               className={`studio-pill${lit ? " is-lit" : ""}`}
             >
-              {item.navLabel ?? item.title}
+              {item.productName}
             </button>
           );
         })}
