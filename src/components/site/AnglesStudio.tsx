@@ -14,96 +14,110 @@ const BLUE = OT.blueDeep;
 const EASE = "cubic-bezier(0.4, 0, 0.2, 1)";
 
 const SECTIONS: { id: AccordionId; title: string }[] = [
-  { id: "change", title: "What we change" },
-  { id: "product", title: "The product" },
-  { id: "includes", title: "What's included" },
-  { id: "outcome", title: "The outcome" },
+  { id: "problem", title: "The problem we solve" },
+  { id: "approach", title: "Our approach" },
+  { id: "edge", title: "How we give you an edge" },
+  { id: "process", title: "Our process" },
 ];
 
-function MixedHeadline({
-  before,
-  emphasis,
-  after,
-}: {
-  before?: string;
-  emphasis: string;
-  after?: string;
-}) {
+/** Two-weight headline: a light line, then the point in bold, large. */
+function MixedHeadline({ before, emphasis, after }: { before?: string; emphasis: string; after?: string }) {
   return (
-    <h2 className="max-w-[16ch] text-[2.15rem] font-normal leading-[1.08] tracking-tight sm:text-5xl lg:text-[3.35rem]">
-      {before ? `${before} ` : null}
-      <span className="font-semibold">{emphasis}</span>
-      {after ? <> {after}</> : null}
+    <h2 className="angles-h">
+      {before ? <span className="angles-h__light">{before}</span> : null}
+      <span className="angles-h__bold">
+        {emphasis}
+        {after ? <> {after}</> : null}
+      </span>
     </h2>
   );
 }
 
 function AccordionBody({ angle, id }: { angle: AnglePage; id: AccordionId }) {
-  if (id === "change") {
+  const p = angle.panel;
+  if (id === "problem") {
     return (
       <>
-        <p className="text-[0.95rem] font-semibold leading-snug tracking-tight">{angle.changeTitle}</p>
-        <p className="mt-3 text-base leading-relaxed text-black/55">{angle.changeBody}</p>
-        <p className="ot-type-caption mt-4 font-semibold uppercase tracking-[0.12em] text-black/40">
-          Key deliverable
+        <p className="angles-lead">
+          <strong>{p.problemLead}</strong> {p.problemBody}
         </p>
-        <p className="mt-2 text-base leading-relaxed text-black/55">{angle.keyDeliverable}</p>
-      </>
-    );
-  }
-  if (id === "product") {
-    return (
-      <>
-        <p className="text-[0.95rem] font-semibold leading-snug tracking-tight">{angle.productName}</p>
-        <p className="mt-2 text-base font-medium text-black/60">{angle.productTagline}</p>
-        <p className="mt-3 text-base leading-relaxed text-black/55">{angle.productIntro}</p>
-      </>
-    );
-  }
-  if (id === "includes") {
-    return (
-      <>
-        <ul className="space-y-1.5">
-          {angle.includes.map((item) => (
-            <li key={item} className="text-base leading-relaxed text-black/55">
-              {item}
-            </li>
+        <p className="mt-6 text-base font-semibold tracking-tight">{p.signsIntro}</p>
+        <ul className="angles-dots mt-3">
+          {p.signs.map((t) => (
+            <li key={t}>{t}</li>
           ))}
         </ul>
-        {angle.includesNote ? (
-          <p className="mt-4 text-base font-medium leading-relaxed text-black/50">{angle.includesNote}</p>
+      </>
+    );
+  }
+  if (id === "approach") {
+    return (
+      <>
+        {p.approach.map((t, i) => (
+          <p key={t} className={i === 0 ? "angles-lead" : "mt-4 text-base leading-relaxed text-black/60"}>
+            {t}
+          </p>
+        ))}
+      </>
+    );
+  }
+  if (id === "edge") {
+    return (
+      <>
+        <ul className="angles-dots">
+          {p.edge.map((t) => (
+            <li key={t}>{t}</li>
+          ))}
+        </ul>
+        {p.edgeSource ? (
+          <p className="mt-4 text-xs text-black/40">
+            <a href={p.edgeSource.href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-[var(--ot-ink)]">
+              {p.edgeSource.label}
+            </a>
+          </p>
         ) : null}
       </>
     );
   }
-  return <p className="text-base leading-relaxed text-black/55">{angle.outcome}</p>;
+  return (
+    <ol className="angles-steps">
+      {p.process.map((s, i) => (
+        <li key={s.step}>
+          <span className="angles-steps__n">{String(i + 1).padStart(2, "0")}</span>
+          <span>
+            <span className="font-semibold text-[var(--ot-ink)]">{s.step}.</span> {s.body}
+          </span>
+        </li>
+      ))}
+    </ol>
+  );
 }
 
 function PillarAccordion({ angle }: { angle: AnglePage }) {
-  const [open, setOpen] = useState<AccordionId | null>("change");
+  const [open, setOpen] = useState<AccordionId | null>("problem");
   const baseId = useId();
 
   useEffect(() => {
-    setOpen("change");
+    setOpen("problem");
   }, [angle.slug]);
 
+  const openIndex = SECTIONS.findIndex((x) => x.id === open);
+
   return (
-    <div className="flex flex-col">
-      {SECTIONS.map((section, index) => {
+    <div className="angles-acc">
+      {/* where you are in the four sections, like a scroll bar */}
+      <span aria-hidden className="angles-track">
+        <span
+          className="angles-track__thumb"
+          style={{ transform: `translateY(${Math.max(openIndex, 0) * 100}%)`, opacity: openIndex < 0 ? 0 : 1 }}
+        />
+      </span>
+      {SECTIONS.map((section) => {
         const isOpen = open === section.id;
         const panelId = `${baseId}-${section.id}`;
         const buttonId = `${panelId}-btn`;
         return (
-          <div
-            key={section.id}
-            className={`relative ${index === 0 ? "" : "border-t border-black/10"}`}
-          >
-            {isOpen ? (
-              <span
-                aria-hidden
-                className="absolute bottom-3 right-0 top-3 w-px bg-[var(--ot-blue-deep)]"
-              />
-            ) : null}
+          <div key={section.id} className="angles-acc__item">
             <h3>
               <button
                 type="button"
@@ -113,14 +127,10 @@ function PillarAccordion({ angle }: { angle: AnglePage }) {
                 onClick={() => setOpen(isOpen ? null : section.id)}
                 className={`angles-acc-btn${isOpen ? " is-open" : ""}`}
               >
-                <span className="angles-acc-label">
-                  <span className="angles-acc-label__regular">{section.title}</span>
-                  <span className="angles-acc-label__bold" aria-hidden>
-                    {section.title}
-                  </span>
-                </span>
+                <span className="angles-acc-label">{section.title}</span>
                 <span className="angles-acc-icon" aria-hidden>
-                  {isOpen ? "−" : "+"}
+                  <span />
+                  <span />
                 </span>
               </button>
             </h3>
@@ -132,7 +142,7 @@ function PillarAccordion({ angle }: { angle: AnglePage }) {
               className={`angles-acc-panel${isOpen ? " is-open" : ""}`}
             >
               <div className="overflow-hidden">
-                <div className="py-1 pr-6 pb-6">
+                <div className="angles-acc-inner">
                   <AccordionBody angle={angle} id={section.id} />
                 </div>
               </div>
@@ -180,7 +190,7 @@ export function AnglesStudio() {
 
   return (
     <div className="relative">
-      <div className="flex justify-center">
+      <div className="flex justify-start">
       <div className="inline-flex max-w-full items-center overflow-x-auto rounded-full border border-black/10 bg-[#F0EBE3] p-1 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
       <div
         ref={holderRef}
@@ -225,30 +235,32 @@ export function AnglesStudio() {
         id="pillar-panel"
         role="tabpanel"
         aria-labelledby={`tab-${angle.slug}`}
-        className="mt-6 rounded-[1.75rem] bg-[#F0EBE3] px-6 py-10 sm:mt-8 sm:px-10 sm:py-14 lg:px-14 lg:py-16"
+        className="mt-5 rounded-[1.5rem] bg-[#F0EBE3] px-6 py-10 sm:mt-6 sm:px-10 sm:py-14 lg:px-16 lg:py-16"
       >
-        <div className="angles-panel grid gap-12 lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:gap-x-16 lg:gap-y-20 lg:min-h-[36rem]">
-          <div className="order-1 lg:col-start-1 lg:row-start-1">
-            <p className="text-base font-semibold tabular-nums text-[var(--ot-blue-deep)]/60">
-              {angle.number}
+        <div className="angles-panel">
+          <div className="angles-panel__head">
+            <p className="text-sm font-medium text-black/45">
+              <span className="tabular-nums text-[var(--ot-blue-deep)]/70">{angle.number}</span>
+              <span className="mx-2 text-black/25">/</span>
+              {angle.productName}
             </p>
-            <p className="mt-2 text-base font-medium text-black/50">{angle.productName}</p>
             <div className="mt-5">
               <MixedHeadline {...angle.headline} />
             </div>
           </div>
-
-          <div className="order-2 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start">
+          <div className="angles-panel__acc">
             <PillarAccordion angle={angle} />
           </div>
-
-          <div className="order-3 lg:col-start-1 lg:row-start-2 lg:self-end">
-            <p className="ot-type-eyebrow text-[var(--ot-blue-deep)]">Outcome</p>
-            <p className="mt-3 max-w-md text-base leading-relaxed text-black/55">{angle.outcome}</p>
+          <div className="angles-panel__incl">
+            <p className="angles-incl__label">Included</p>
+            <ul className="angles-incl__list">
+              {angle.includes.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>
-
       <style>{`
         .studio-switch {
           position: absolute;
@@ -287,70 +299,62 @@ export function AnglesStudio() {
             font-size: 1rem;
           }
         }
+        .angles-panel { display: grid; gap: 3rem; }
+        .angles-panel__acc { min-width: 0; }
+        @media (min-width: 1024px) {
+          .angles-panel {
+            grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+            grid-template-rows: auto 1fr;
+            column-gap: 4.5rem; row-gap: 3rem; min-height: 40rem;
+          }
+          .angles-panel__head { grid-column: 1; grid-row: 1; }
+          .angles-panel__acc { grid-column: 2; grid-row: 1 / span 2; padding-top: 0.6rem; }
+          .angles-panel__incl { grid-column: 1; grid-row: 2; align-self: end; }
+        }
+        .angles-h { font-size: clamp(2.4rem, 5.6vw, 4.6rem); line-height: 1.02; letter-spacing: -0.045em; max-width: 13ch; }
+        .angles-h__light { display: block; font-weight: 300; }
+        .angles-h__bold { display: block; font-weight: 700; }
+        .angles-incl__label { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ot-ink); padding-top: 0.15rem; }
+        .angles-panel__incl { display: grid; gap: 0.9rem; max-width: 34rem; }
+        .angles-incl__list { columns: 2; column-gap: 1.5rem; font-size: 0.95rem; line-height: 1.75; color: rgba(10, 22, 51, 0.72); }
+        .angles-incl__list li { break-inside: avoid; }
+        @media (max-width: 639px) {
+          .angles-incl__list { columns: 1; }
+          .angles-acc { padding-right: 0; }
+          .angles-track { display: none; }
+          .angles-acc-label { white-space: nowrap; font-size: 1.2rem; }
+        }
+
+        .angles-acc { position: relative; padding-right: 2.25rem; }
+        .angles-track { position: absolute; right: 0; top: 0.4rem; width: 3px; height: 9rem; border-radius: 3px; background: rgba(10, 22, 51, 0.08); overflow: hidden; }
+        .angles-track__thumb { display: block; height: 25%; border-radius: 3px; background: var(--ot-electric); transition: transform 320ms cubic-bezier(0.23, 1, 0.32, 1), opacity 200ms ease; }
+        .angles-acc__item + .angles-acc__item { margin-top: 0.35rem; }
         .angles-acc-btn {
-          display: flex;
-          width: 100%;
-          align-items: baseline;
-          justify-content: space-between;
-          gap: 1.25rem;
-          padding: 1.05rem 1.5rem 1.05rem 0;
-          border: 0;
-          background: transparent;
-          text-align: left;
-          cursor: pointer;
-          color: inherit;
-          font: inherit;
-          -webkit-tap-highlight-color: transparent;
+          display: inline-flex; align-items: center; gap: 1rem;
+          padding: 0.7rem 0; border: 0; background: transparent; text-align: left; cursor: pointer;
+          color: inherit; font: inherit; -webkit-tap-highlight-color: transparent;
         }
-        .angles-acc-label {
-          position: relative;
-          display: inline-block;
-          font-size: 1.05rem;
-          letter-spacing: -0.02em;
-          line-height: 1.25;
-        }
-        .angles-acc-label__regular,
-        .angles-acc-label__bold {
-          display: inline-block;
-          transition: opacity 0.28s ${EASE};
-        }
-        .angles-acc-label__regular {
-          font-weight: 400;
-        }
-        .angles-acc-label__bold {
-          position: absolute;
-          left: 0;
-          top: 0;
-          font-weight: 700;
-          opacity: 0;
-          white-space: nowrap;
-        }
-        .angles-acc-btn:hover .angles-acc-label__regular,
-        .angles-acc-btn.is-open .angles-acc-label__regular {
-          opacity: 0;
-        }
-        .angles-acc-btn:hover .angles-acc-label__bold,
-        .angles-acc-btn.is-open .angles-acc-label__bold {
-          opacity: 1;
-        }
-        .angles-acc-icon {
-          flex-shrink: 0;
-          width: 1rem;
-          font-size: 1.15rem;
-          font-weight: 400;
-          line-height: 1;
-          color: ${BLUE};
-        }
-        .angles-acc-panel {
-          display: grid;
-          grid-template-rows: 0fr;
-          transition: grid-template-rows 0.32s ${EASE};
-        }
-        .angles-acc-panel.is-open {
-          grid-template-rows: 1fr;
-        }
+        .angles-acc-label { font-size: clamp(1.25rem, 2.1vw, 1.75rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.2; color: var(--ot-ink); transition: color 200ms ease; }
+        .angles-acc-btn:not(.is-open) .angles-acc-label { color: rgba(10, 22, 51, 0.78); }
+        @media (hover: hover) and (pointer: fine) { .angles-acc-btn:hover .angles-acc-label { color: var(--ot-ink); } }
+        .angles-acc-btn:focus-visible { outline: 2px solid var(--ot-electric); outline-offset: 4px; border-radius: 4px; }
+        /* plus that turns into a minus: the vertical bar folds away */
+        .angles-acc-icon { position: relative; width: 1.05rem; height: 1.05rem; flex-shrink: 0; }
+        .angles-acc-icon span { position: absolute; left: 0; top: 50%; width: 100%; height: 2px; margin-top: -1px; border-radius: 2px; background: var(--ot-ink); transition: transform 280ms cubic-bezier(0.23, 1, 0.32, 1); }
+        .angles-acc-icon span + span { transform: rotate(90deg); }
+        .angles-acc-btn.is-open .angles-acc-icon span + span { transform: rotate(0deg); }
+        .angles-acc-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 320ms cubic-bezier(0.23, 1, 0.32, 1); }
+        .angles-acc-panel.is-open { grid-template-rows: 1fr; }
+        .angles-acc-inner { padding: 0.6rem 0 1.75rem; max-width: 36rem; }
+        .angles-lead { font-size: 1.15rem; line-height: 1.55; color: rgba(10, 22, 51, 0.78); letter-spacing: -0.01em; }
+        .angles-lead strong { font-weight: 700; color: var(--ot-ink); letter-spacing: -0.02em; }
+        .angles-dots { display: grid; gap: 0.6rem; padding-left: 1.1rem; list-style: disc; font-size: 1rem; line-height: 1.55; color: rgba(10, 22, 51, 0.72); }
+        .angles-dots li::marker { color: var(--ot-ink); }
+        .angles-steps { display: grid; gap: 0.85rem; font-size: 1rem; line-height: 1.5; color: rgba(10, 22, 51, 0.68); }
+        .angles-steps li { display: grid; grid-template-columns: 2.25rem 1fr; }
+        .angles-steps__n { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--ot-electric); }
         @media (prefers-reduced-motion: reduce) {
-          .angles-acc-panel { transition: none; }
+          .angles-acc-panel, .angles-track__thumb, .angles-acc-icon span { transition: none; }
           .studio-switch { transition: none !important; }
         }
       `}</style>

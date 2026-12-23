@@ -2,7 +2,20 @@ import { SITE } from "@/lib/site-config";
 
 export type AngleSlug = "understand" | "demand" | "revenue" | "discovery";
 
-export type AccordionId = "change" | "product" | "includes" | "outcome";
+export type AccordionId = "problem" | "approach" | "edge" | "process";
+
+export type AnglePanel = {
+  /** bold first sentence of "The problem we solve" */
+  problemLead: string;
+  problemBody: string;
+  signsIntro: string;
+  signs: readonly string[];
+  approach: readonly string[];
+  edge: readonly string[];
+  process: readonly { step: string; body: string }[];
+  /** credit line shown under "How we give you an edge" when it quotes outside data */
+  edgeSource?: { label: string; href: string };
+};
 
 export type AngleHeadline = {
   before?: string;
@@ -24,6 +37,7 @@ export type AnglePage = {
   includesNote?: string;
   includes: readonly string[];
   outcome: string;
+  panel: AnglePanel;
 };
 
 export const ANGLE_HASH_ALIASES: Record<string, AngleSlug> = {
@@ -79,6 +93,32 @@ export const ANGLES: readonly AnglePage[] = [
     ],
     outcome:
       "A business people understand faster, remember more easily and have a clearer reason to choose.",
+    panel: {
+      problemLead: "Most offers don't fail on quality. They fail on clarity.",
+      problemBody:
+        "If a buyer can't tell in ten seconds what you sell, who it's for and why it's the better choice, they move on. The product is usually fine. The way it's packaged, priced and explained is what's costing you.",
+      signsIntro: "It usually shows up as:",
+      signs: [
+        "People like the product, then don't buy it.",
+        "Price is the first objection on every call.",
+        "Your team describes the business three different ways.",
+      ],
+      approach: [
+        "We start with the money, not the logo. What you sell, who actually buys it, what they pay and what they'd pay for next.",
+        "From there we find the routes you aren't using yet: a new package, a new buyer, a new way to price. Then the brand, the message and the site all say the same thing.",
+      ],
+      edge: [
+        "We find revenue routes, not just better wording. At Salt Atlas that meant building the commercial models behind 45 live partners.",
+        "Strategy and build under one roof. The offer we define is the one that goes on your site and into your sales script.",
+        "Founder to founder. You work with Jordan directly, not an account manager.",
+      ],
+      process: [
+        { step: "Scan", body: "Run the Spectrum Scan across your product and offer." },
+        { step: "Find", body: "Model the revenue routes hiding in the gaps." },
+        { step: "Shape", body: "Offer, pricing and message, tested with real buyers." },
+        { step: "Build", body: "Brand, site and sales material that all say the same thing." },
+      ],
+    },
   },
   {
     slug: "demand",
@@ -110,6 +150,32 @@ export const ANGLES: readonly AnglePage[] = [
       "Measurement and iteration",
     ],
     outcome: "Attention that is deliberate, measured and connected to the commercial journey.",
+    panel: {
+      problemLead: "Busy marketing isn't the same as marketing that works.",
+      problemBody:
+        "A post every day, a campaign here, an agency there. Lots of activity, nothing you can repeat. The good months feel lucky and the quiet ones feel random.",
+      signsIntro: "It usually shows up as:",
+      signs: [
+        "Leads arrive in waves you can't predict.",
+        "Nobody knows which channel actually pays.",
+        "Content gets made, posted, then goes nowhere.",
+      ],
+      approach: [
+        "We pick the two or three channels your buyers actually use and build a system around them: what goes out, when, who makes it and where it sends people.",
+        "Every piece points at the next step, so attention turns into conversations instead of likes.",
+      ],
+      edge: [
+        "We built Salt Atlas's marketing from nothing: Meta campaigns, social, the site and partner outreach, run as one system.",
+        "AI where it saves real time, like content workflows and repurposing, with the voice kept yours.",
+        "Marketing is tied to sales from day one, so we measure enquiries and revenue, not reach.",
+      ],
+      process: [
+        { step: "Audit", body: "What's running now, and what it really brings in." },
+        { step: "Choose", body: "The channels and the message for each buyer." },
+        { step: "Build", body: "Content pipeline, campaigns and outreach." },
+        { step: "Measure", body: "Cut what doesn't work, double what does." },
+      ],
+    },
   },
   {
     slug: "revenue",
@@ -143,6 +209,32 @@ export const ANGLES: readonly AnglePage[] = [
       "Customer handover",
     ],
     outcome: "Fewer dropped opportunities, better follow-up and a sales system that can actually scale.",
+    panel: {
+      problemLead: "Most lost sales aren't lost. They're forgotten.",
+      problemBody:
+        "Leads sit across inboxes, WhatsApp, spreadsheets and people's heads. Follow-ups slip, nobody owns the next step, and nobody can say what's really in the pipeline.",
+      signsIntro: "It usually shows up as:",
+      signs: [
+        "Enquiries go cold before anyone replies.",
+        "You can't say what next month's revenue will be.",
+        "Every deal still runs through the founder.",
+      ],
+      approach: [
+        "We build one clear journey from enquiry to customer: how leads come in, how they're qualified, who follows up and when, and what runs on its own.",
+        "Then we write the scripts and sequences, so the team can sell without you on every call.",
+      ],
+      edge: [
+        "We've sold it ourselves. At Salt Atlas Jordan built the partner sales system, with timed follow-ups and commission structures, that signed 45 live partners in five weeks.",
+        "Built in the tools you already use where we can, rather than new software for the sake of it.",
+        "The sales system matches the offer and the marketing, so what people hear on the call is what brought them in.",
+      ],
+      process: [
+        { step: "Map", body: "Where every lead comes from, and where it drops." },
+        { step: "Design", body: "Pipeline stages, ownership and follow-up rules." },
+        { step: "Build", body: "CRM, automations, scripts and sequences." },
+        { step: "Tighten", body: "Weekly numbers, and fix the step that leaks." },
+      ],
+    },
   },
   {
     slug: "discovery",
@@ -179,6 +271,36 @@ export const ANGLES: readonly AnglePage[] = [
     ],
     outcome:
       "A business that is easier to find, easier to understand and easier to buy from — whether discovery begins through Google, social, AI or a direct recommendation.",
+    panel: {
+      problemLead: "Your next customer might never see your website. Their AI will.",
+      problemBody:
+        "Buyers now ask ChatGPT, Gemini and Claude who to choose. More and more, an AI agent does the research and the shortlist for them. If it can't read, trust and check your business, you're not on the list.",
+      signsIntro: "It usually shows up as:",
+      signs: [
+        "You rank on Google but never come up in AI answers.",
+        "AI gets your prices, services or location wrong.",
+        "Your site looks good to people but tells machines very little.",
+      ],
+      approach: [
+        "We build for two readers: the buyer, and the agent working for them.",
+        "That means a fast, clear site; the facts an agent can check (prices, terms, proof, specs) on your own domain; structured data; and pages that answer the exact questions each buyer asks. Then we test what the AI models say about you, and fix what's wrong.",
+      ],
+      edge: [
+        "We market to agents as well as people. In Profound's 2026 study of 1,781 AI shopping tasks, agents bought from the brand's own site 57% of the time when it gave concrete reasons to, while \"only 2 left\" pressure made them far less likely to recommend at all.",
+        "We make you the clear answer for a specific buyer, not \"the best X\". In the same study, adding one buyer need, like a budget, changed which brand won in most categories.",
+        "Design, build and search are done together from the start, not bolted on afterwards.",
+      ],
+      edgeSource: {
+        label: "Figures: Profound, B2A marketing (2026)",
+        href: "https://www.tryprofound.com/b2a-marketing#market-to-agents",
+      },
+      process: [
+        { step: "Ask", body: "What the AI models say about you and your rivals today." },
+        { step: "Fix", body: "Speed, structure, structured data and tracking." },
+        { step: "Publish", body: "The checkable facts and the pages each buyer needs." },
+        { step: "Retest", body: "Monthly, keeping every page current." },
+      ],
+    },
   },
 ] as const;
 
