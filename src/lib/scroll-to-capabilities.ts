@@ -4,7 +4,7 @@ import { publishScrollBrandProgress } from "@/lib/scroll-progress";
 const PILLARS = new Set<AngleSlug>(["understand", "demand", "revenue", "discovery"]);
 
 export function isPillarHash(hash: string | undefined): boolean {
-  if (!hash) return false;
+  if (!hash || hash.includes("/")) return false; // "#/angles" is a page address in the preview
   const slug = resolveAngleSlug(hash);
   return PILLARS.has(slug);
 }

@@ -214,9 +214,14 @@
     -webkit-tap-highlight-color: transparent;
   }
 
+  /* Runs from electric blue to blood red down the page: see lib/selection-tint.ts */
+  :root {
+    --ot-selection-start: #0066ff;
+    --ot-selection-end: #8f0a12;
+  }
   ::selection {
-    background-color: var(--ot-blue-deep);
-    color: var(--ot-cream);
+    background-color: var(--ot-selection, var(--ot-selection-start));
+    color: #fff;
   }
 
   a:focus-visible,
