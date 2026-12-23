@@ -45,9 +45,10 @@ export const SITE = {
   /**
    * Negative logo (Jordan, 23 Dec, trial): the logo is drawn with a difference
    * blend, so it shows the negative of whatever is behind it. Set to false to
-   * go straight back to the normal logo.
+   * go straight back to the normal logo. Jordan (23 Dec): keep it off; the header O
+   * instead splits between its light and dark versions exactly at a band's edge.
    */
-  logoBlend: true,
+  logoBlend: false,
   /** O mark: echo version on light UI, echo-dark on navy */
   mark: "/brand/offtempo-icon-echo-light.svg",
   markDark: "/brand/offtempo-icon-echo-dark.svg",

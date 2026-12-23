@@ -384,11 +384,11 @@ export function SelectedTransformations() {
         }
         .tf-card__category {
           margin: 0;
-          font-size: 0.625rem;
+          font-size: 0.75rem;
           font-weight: 600;
-          letter-spacing: 0.14em;
+          letter-spacing: 0.1em;
           text-transform: uppercase;
-          color: rgba(10, 10, 10, 0.42);
+          color: rgba(10, 10, 10, 0.62);
         }
         .tf-card__index {
           margin-right: 0.5rem;
@@ -396,11 +396,11 @@ export function SelectedTransformations() {
         }
         .tf-card__own {
           margin: 0;
-          font-size: 0.625rem;
+          font-size: 0.75rem;
           font-weight: 600;
-          letter-spacing: 0.14em;
+          letter-spacing: 0.1em;
           text-transform: uppercase;
-          color: rgba(10, 10, 10, 0.32);
+          color: rgba(10, 10, 10, 0.62);
         }
 
         .tf-card__statement {
@@ -416,9 +416,9 @@ export function SelectedTransformations() {
         .tf-card__body {
           margin: clamp(0.75rem, 1.4vh, 1rem) 0 0;
           max-width: 38rem;
-          font-size: clamp(0.8125rem, 1.25vw, 0.9375rem);
+          font-size: 0.9375rem;
           line-height: 1.5;
-          color: rgba(10, 10, 10, 0.58);
+          color: rgba(10, 10, 10, 0.68);
         }
 
         .tf-card__pull {
@@ -428,19 +428,19 @@ export function SelectedTransformations() {
         }
         .tf-card__pull-text {
           margin: 0;
-          font-size: clamp(0.8125rem, 1.2vw, 0.9rem);
+          font-size: 0.9rem;
           line-height: 1.45;
           color: rgba(10, 10, 10, 0.72);
         }
         .tf-card__pull-cite {
           display: block;
           margin-top: 0.5rem;
-          font-size: 0.625rem;
+          font-size: 0.75rem;
           font-weight: 600;
           font-style: normal;
           letter-spacing: 0.12em;
           text-transform: uppercase;
-          color: rgba(10, 10, 10, 0.38);
+          color: rgba(10, 10, 10, 0.62);
         }
 
         .tf-card__mark {
@@ -506,12 +506,12 @@ export function SelectedTransformations() {
           text-wrap: balance;
         }
         .tf-card__stat-label {
-          font-size: 0.625rem;
+          font-size: 0.75rem;
           font-weight: 500;
           line-height: 1.35;
           letter-spacing: 0.01em;
           text-transform: none;
-          color: rgba(10, 10, 10, 0.48);
+          color: rgba(10, 10, 10, 0.62);
           max-width: none;
         }
 

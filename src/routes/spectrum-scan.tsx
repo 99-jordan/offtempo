@@ -159,7 +159,7 @@ function SpectrumScan() {
               </BookCall>
               <a
                 href="/#review"
-                className="text-sm font-semibold text-[var(--ot-ink)] underline underline-offset-4 transition-colors hover:text-[var(--ot-blue-deep)]"
+                className="tap-link text-sm font-semibold text-[var(--ot-ink)] underline underline-offset-4 transition-colors hover:text-[var(--ot-blue-deep)]"
               >
                 See what each step includes
               </a>

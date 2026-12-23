@@ -28,7 +28,7 @@ const link = "underline underline-offset-4";
 function Table({ head, rows }: { head: string[]; rows: ReactNode[][] }) {
   return (
     <div className="overflow-x-auto">
-      <table className="w-full min-w-[36rem] border-collapse text-left text-sm">
+      <table className="w-full sm:min-w-[36rem] border-collapse text-left text-sm">
         <thead>
           <tr className="border-b border-border">
             {head.map((h) => (

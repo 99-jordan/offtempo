@@ -1,5 +1,5 @@
 import { useNavigate, useRouterState } from "@tanstack/react-router";
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import {
   ANGLES,
   resolveAngleSlug,
@@ -44,7 +44,7 @@ function AccordionBody({ angle, id }: { angle: AnglePage; id: AccordionId }) {
         <p className="angles-lead">
           <strong>{p.problemLead}</strong> {p.problemBody}
         </p>
-        <p className="mt-6 text-base font-semibold tracking-tight">{p.signsIntro}</p>
+        <p className="mt-4 text-[0.95rem] font-semibold tracking-tight">{p.signsIntro}</p>
         <ul className="angles-dots mt-3">
           {p.signs.map((t) => (
             <li key={t}>{t}</li>
@@ -104,17 +104,45 @@ function PillarAccordion({ angle }: { angle: AnglePage }) {
     setOpen("problem");
   }, [angle.slug]);
 
-  const openIndex = SECTIONS.findIndex((x) => x.id === open);
+  // On laptops the panel is one screen tall and this column scrolls on its own;
+  // the thin bar on the right shows where you are in it (like the reference).
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const [bar, setBar] = useState({ size: 1, pos: 0 });
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const read = () => {
+      const size = Math.min(1, el.clientHeight / Math.max(el.scrollHeight, 1));
+      const max = el.scrollHeight - el.clientHeight;
+      setBar({ size, pos: max > 0 ? el.scrollTop / max : 0 });
+    };
+    read();
+    el.addEventListener("scroll", read, { passive: true });
+    const ro = new ResizeObserver(read);
+    ro.observe(el);
+    if (el.firstElementChild) ro.observe(el.firstElementChild);
+    return () => {
+      el.removeEventListener("scroll", read);
+      ro.disconnect();
+    };
+  }, []);
+  useEffect(() => {
+    scrollRef.current?.scrollTo({ top: 0 });
+  }, [angle.slug]);
 
   return (
-    <div className="angles-acc">
-      {/* where you are in the four sections, like a scroll bar */}
-      <span aria-hidden className="angles-track">
-        <span
-          className="angles-track__thumb"
-          style={{ transform: `translateY(${Math.max(openIndex, 0) * 100}%)`, opacity: openIndex < 0 ? 0 : 1 }}
-        />
-      </span>
+    <>
+    <span aria-hidden className={`angles-track${bar.size >= 0.999 ? " is-full" : ""}`}>
+      <span
+        className="angles-track__thumb"
+        style={{
+          height: `${Math.max(bar.size, 0.18) * 100}%`,
+          transform: `translateY(${bar.pos * ((1 - Math.max(bar.size, 0.18)) / Math.max(bar.size, 0.18)) * 100}%)`,
+        }}
+      />
+    </span>
+    <div className="angles-acc" ref={scrollRef}>
+     <div>
       {SECTIONS.map((section) => {
         const isOpen = open === section.id;
         const panelId = `${baseId}-${section.id}`;
@@ -153,7 +181,9 @@ function PillarAccordion({ angle }: { angle: AnglePage }) {
           </div>
         );
       })}
+     </div>
     </div>
+    </>
   );
 }
 
@@ -182,7 +212,7 @@ export function AnglesStudio() {
   const angle = TABS.find((item) => item.slug === active) ?? TABS[0];
   const activeIndex = TABS.findIndex((item) => item.slug === active);
   const targetIndex = hoverIndex ?? (activeIndex === -1 ? 0 : activeIndex);
-  const { holderRef, itemRefs, switchStyle } = useSlidingPill(targetIndex);
+  const { holderRef, itemRefs, pill, switchStyle } = useSlidingPill(targetIndex);
 
   const select = (slug: AngleSlug) => {
     if (slug === active) return;
@@ -194,12 +224,12 @@ export function AnglesStudio() {
   return (
     <div className="relative">
       <div className="flex justify-start">
-      <div className="inline-flex max-w-full items-center overflow-x-auto rounded-full border border-black/10 bg-[#F0EBE3] p-1 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+      <div className="w-full max-w-full rounded-[1.6rem] border border-black/10 bg-[#F0EBE3] p-1 md:inline-flex md:w-auto md:items-center md:rounded-full">
       <div
         ref={holderRef}
         role="tablist"
         aria-label="Service pillars"
-        className="studio-tabs relative flex items-center"
+        className="studio-tabs relative grid w-full grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] md:flex md:w-auto md:items-center"
         onMouseLeave={() => setHoverIndex(null)}
         onBlur={(e) => {
           if (!e.currentTarget.contains(e.relatedTarget as Node)) {
@@ -207,7 +237,9 @@ export function AnglesStudio() {
           }
         }}
       >
-        <div aria-hidden className="studio-switch" style={switchStyle} />
+        <div aria-hidden className="studio-switch"
+          /* tabs wrap to two rows on phones, so the highlight moves on both axes */
+          style={{ ...switchStyle, transform: `translate(${pill.x}px, ${pill.y}px)`, height: pill.h }} />
         {TABS.map((item, i) => {
           const lit = targetIndex === i;
           return (
@@ -238,7 +270,7 @@ export function AnglesStudio() {
         id="pillar-panel"
         role="tabpanel"
         aria-labelledby={`tab-${angle.slug}`}
-        className="mt-5 rounded-[1.5rem] bg-[#F0EBE3] px-6 py-10 sm:mt-6 sm:px-10 sm:py-14 lg:px-16 lg:py-16"
+        className="angles-panel-shell mt-5 rounded-[1.5rem] bg-[#F0EBE3] px-6 py-10 sm:mt-6 sm:px-10 sm:py-14 lg:px-16 lg:pb-8 lg:pt-12"
       >
         <div className="angles-panel">
           <div className="angles-panel__head">
@@ -281,10 +313,11 @@ export function AnglesStudio() {
           align-items: center;
           justify-content: center;
           border-radius: 9999px;
-          padding: 0.45rem 1.1rem;
+          min-height: 44px;
+          padding: 0.45rem 0.4rem;
           border: 0;
           background: transparent;
-          font-size: var(--ot-text-sm);
+          font-size: clamp(0.8125rem, 3.7vw, 0.9375rem);
           font-weight: 700;
           letter-spacing: -0.015em;
           color: var(--ot-ink);
@@ -296,41 +329,58 @@ export function AnglesStudio() {
         .studio-pill.is-lit {
           color: #fff;
         }
-        @media (min-width: 640px) {
+        @media (min-width: 768px) {
           .studio-pill {
-            padding: 0.5rem 1.25rem;
+            padding: 0.5rem clamp(0.9rem, 1.9vw, 1.25rem);
             font-size: 1rem;
           }
         }
-        .angles-panel { display: grid; gap: 3rem; }
-        .angles-panel__acc { min-width: 0; }
+        .angles-panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3rem; }
+        .angles-panel__acc { min-width: 0; position: relative; }
         @media (min-width: 1024px) {
+          /* one laptop screen: header, tabs and panel all visible at once */
+          .angles-panel-shell { height: clamp(30rem, calc(100svh - 11.25rem), 46rem); display: flex; flex-direction: column; }
           .angles-panel {
+            flex: 1; min-height: 0;
             grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
             grid-template-rows: auto 1fr;
-            column-gap: 4.5rem; row-gap: 3rem; min-height: 40rem;
+            column-gap: 4.5rem; row-gap: 2rem;
           }
           .angles-panel__head { grid-column: 1; grid-row: 1; }
-          .angles-panel__acc { grid-column: 2; grid-row: 1 / span 2; padding-top: 0.6rem; }
+          .angles-panel .angles-lead { font-size: 1.02rem; line-height: 1.5; }
+          .angles-panel .angles-dots, .angles-panel .angles-steps { font-size: 0.93rem; gap: 0.4rem; }
+          .angles-panel .angles-acc-label { font-size: clamp(1.25rem, min(1.75vw, 3.2svh), 1.6rem); }
+          .angles-panel .angles-acc-btn { padding: 0.5rem 0; }
+          .angles-panel .angles-acc-inner { padding: 0.3rem 0 1rem; }
+          .angles-panel .angles-dots + * , .angles-panel p + .angles-dots { margin-top: 0.5rem; }
+          .angles-panel__acc { grid-column: 2; grid-row: 1 / span 2; min-height: 0; }
           .angles-panel__incl { grid-column: 1; grid-row: 2; align-self: end; }
+          .angles-acc { height: 100%; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; padding-right: 2.25rem;
+            -webkit-mask: linear-gradient(#000 calc(100% - 1.25rem), transparent); mask: linear-gradient(#000 calc(100% - 1.25rem), transparent); }
+          .angles-acc::-webkit-scrollbar { display: none; }
+          .angles-acc > div { padding-bottom: 1rem; }
         }
-        .angles-h { font-size: clamp(2.4rem, 5.6vw, 4.6rem); line-height: 1.02; letter-spacing: -0.045em; max-width: 13ch; }
+        @media (min-width: 1024px) { .angles-panel .angles-h { font-size: clamp(2.4rem, min(5.6vw, 7.4svh), 4.6rem); } }
+        .angles-h { font-size: clamp(2rem, 10.5vw, 3.2rem); line-height: 1.02; letter-spacing: -0.045em; max-width: 13ch; }
         .angles-h__light { display: block; font-weight: 300; }
         .angles-h__bold { display: block; font-weight: 700; }
         .angles-incl__label { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ot-ink); padding-top: 0.15rem; }
         .angles-panel__incl { display: grid; gap: 0.9rem; max-width: 34rem; }
         .angles-incl__list { columns: 2; column-gap: 1.5rem; font-size: 0.95rem; line-height: 1.75; color: rgba(10, 22, 51, 0.72); }
+        @media (min-width: 1024px) { .angles-incl__list { columns: 3; font-size: 0.85rem; line-height: 1.6; } .angles-incl__list li { padding-bottom: 0.2rem; } .angles-panel__incl { max-width: none; gap: 0.6rem; } }
         .angles-incl__list li { break-inside: avoid; }
         @media (max-width: 639px) {
           .angles-incl__list { columns: 1; }
-          .angles-acc { padding-right: 0; }
-          .angles-track { display: none; }
-          .angles-acc-label { white-space: nowrap; font-size: 1.2rem; }
+          .angles-acc-btn .angles-acc-label { font-size: clamp(1.05rem, 5vw, 1.2rem); }
+          .angles-acc-btn { width: 100%; justify-content: space-between; min-height: 48px; }
         }
 
-        .angles-acc { position: relative; padding-right: 2.25rem; }
-        .angles-track { position: absolute; right: 0; top: 0.4rem; width: 3px; height: 9rem; border-radius: 3px; background: rgba(10, 22, 51, 0.08); overflow: hidden; }
-        .angles-track__thumb { display: block; height: 25%; border-radius: 3px; background: var(--ot-electric); transition: transform 320ms cubic-bezier(0.23, 1, 0.32, 1), opacity 200ms ease; }
+        .angles-track { display: none; }
+        @media (min-width: 1024px) {
+          .angles-track { display: block; position: absolute; right: 0; top: 0.5rem; width: 3px; height: 9rem; border-radius: 3px; background: rgba(10, 22, 51, 0.08); overflow: hidden; z-index: 1; }
+          .angles-track.is-full { opacity: 0; }
+        }
+        .angles-track__thumb { display: block; border-radius: 3px; background: var(--ot-electric); }
         .angles-acc__item + .angles-acc__item { margin-top: 0.35rem; }
         .angles-acc-btn {
           display: inline-flex; align-items: center; gap: 1rem;
@@ -357,7 +407,7 @@ export function AnglesStudio() {
         .angles-steps li { display: grid; grid-template-columns: 2.25rem 1fr; }
         .angles-steps__n { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--ot-electric); }
         @media (prefers-reduced-motion: reduce) {
-          .angles-acc-panel, .angles-track__thumb, .angles-acc-icon span { transition: none; }
+          .angles-acc-panel, .angles-acc-icon span { transition: none; }
           .studio-switch { transition: none !important; }
         }
       `}</style>

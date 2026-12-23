@@ -17,29 +17,6 @@ function trackGlass(e: React.PointerEvent<HTMLElement>) {
   el.style.setProperty("--scan-a", `${(x * 1.8).toFixed(0)}deg`);
 }
 
-/** True while a dark band (marked data-dark-band) is under the top of the viewport. */
-function useOverDarkBand(pathname: string) {
-  const [dark, setDark] = useState(false);
-  useEffect(() => {
-    const bands = Array.from(document.querySelectorAll<HTMLElement>("[data-dark-band]"));
-    if (!bands.length) {
-      setDark(false);
-      return;
-    }
-    const over = new Set<Element>();
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) (e.isIntersecting ? over.add(e.target) : over.delete(e.target));
-        setDark(over.size > 0);
-      },
-      { rootMargin: "0px 0px -92% 0px" },
-    );
-    bands.forEach((b) => io.observe(b));
-    return () => io.disconnect();
-  }, [pathname]);
-  return dark;
-}
-
 /** Where the header mark is, so the blended copy can sit exactly on it. */
 function useTrackRect(ref: RefObject<HTMLElement | null>, on: boolean) {
   const [r, setR] = useState<{ x: number; y: number; w: number } | null>(null);
@@ -73,6 +50,53 @@ function useScrolled() {
     return () => window.removeEventListener("scroll", read);
   }, []);
   return on;
+}
+
+/**
+ * Split a light/dark pair of layers exactly at the edge of a dark band: the dark
+ * layer shows only over the band, the light one over the rest. Used for the logo
+ * and for the frosted strip behind it, so both change colour on the same line.
+ */
+function splitPair(light: HTMLElement | null, dark: HTMLElement | null, bands: DOMRect[]) {
+  if (!light || !dark) return;
+  const box = light.getBoundingClientRect();
+  const h = box.height;
+  const hit = bands.find((r) => r.bottom > box.top && r.top < box.bottom);
+  if (!hit) {
+    dark.style.clipPath = "inset(0 0 100% 0)";
+    light.style.clipPath = "none";
+    return;
+  }
+  const from = Math.max(0, hit.top - box.top);
+  const to = Math.min(h, hit.bottom - box.top);
+  dark.style.clipPath = `inset(${from}px 0 ${h - to}px 0)`;
+  light.style.clipPath = from <= 0 ? `inset(${to}px 0 0 0)` : `inset(0 0 ${h - from}px 0)`;
+}
+
+type ElRef = RefObject<HTMLElement | null>;
+
+function useBandSplit(pairs: readonly (readonly [ElRef, ElRef])[], pathname: string) {
+  const pairsRef = useRef(pairs);
+  useEffect(() => {
+    let raf = 0;
+    const apply = () => {
+      raf = 0;
+      const bands = Array.from(document.querySelectorAll("[data-dark-band]"), (el) => el.getBoundingClientRect());
+      for (const [light, dark] of pairsRef.current) splitPair(light.current, dark.current, bands);
+    };
+    const queue = () => {
+      if (!raf) raf = requestAnimationFrame(apply);
+    };
+    apply();
+    window.addEventListener("scroll", queue, { passive: true });
+    const ro = new ResizeObserver(queue);
+    ro.observe(document.body);
+    return () => {
+      window.removeEventListener("scroll", queue);
+      ro.disconnect();
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, [pathname]);
 }
 
 function navHash(hash: string) {
@@ -109,26 +133,32 @@ export function Header() {
   const restIndex = activeIndex === -1 ? null : activeIndex;
   const targetIndex = hoverIndex ?? restIndex;
   const { holderRef, itemRefs, switchStyle } = useSlidingPill(targetIndex);
-  const onDark = useOverDarkBand(pathname);
   const markRef = useRef<HTMLSpanElement>(null);
   const scrolled = useScrolled();
   const blendPos = useTrackRect(markRef, SITE.logoBlend);
+  const lightRef = useRef<HTMLImageElement>(null);
+  const darkRef = useRef<HTMLImageElement>(null);
+  const stripLightRef = useRef<HTMLSpanElement>(null);
+  const stripDarkRef = useRef<HTMLSpanElement>(null);
+  useBandSplit([[lightRef, darkRef], [stripLightRef, stripDarkRef]], pathname);
 
   return (
     <>
     <header
-      className={`site-header pointer-events-none fixed inset-x-0 top-0 z-50${scrolled ? " is-scrolled" : ""}${onDark ? " is-on-dark" : ""}`}
+      className={`site-header pointer-events-none fixed inset-x-0 top-0 z-50${scrolled ? " is-scrolled" : ""}`}
     >
+      <span aria-hidden className="site-header__strip" ref={stripLightRef} />
+      <span aria-hidden className="site-header__strip site-header__strip--dark" ref={stripDarkRef} />
       <div className="site-header__bar pointer-events-auto">
         <Link to="/" aria-label={`${SITE.name} home`} className="site-header__mark">
-          {/* negative (cream) mark while the header sits over a dark band; crossfades */}
+          {/* light and dark versions stacked; split at a dark band's edge */}
           <span
             ref={markRef}
-            className={`site-header__mark-stack${onDark ? " is-dark" : ""}`}
+            className="site-header__mark-stack"
             style={SITE.logoBlend ? { visibility: "hidden" } : undefined}
           >
-            <img src={SITE.mark} alt="" width={32} height={32} className="site-header__mark-img site-header__mark-img--light" />
-            <img src={SITE.markDark} alt="" width={32} height={32} className="site-header__mark-img site-header__mark-img--dark" />
+            <img src={SITE.mark} alt="" width={32} height={32} className="site-header__mark-img site-header__mark-img--light" ref={lightRef} />
+            <img src={SITE.markDark} alt="" width={32} height={32} className="site-header__mark-img site-header__mark-img--dark" ref={darkRef} />
           </span>
         </Link>
 

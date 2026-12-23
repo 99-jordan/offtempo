@@ -229,7 +229,7 @@ function Landing() {
               </BookCall>
               <a
                 href="/spectrum-scan"
-                className="text-sm font-semibold text-[var(--ot-ink)] underline underline-offset-4 transition-colors hover:text-[var(--ot-blue-deep)]"
+                className="tap-link text-sm font-semibold text-[var(--ot-ink)] underline underline-offset-4 transition-colors hover:text-[var(--ot-blue-deep)]"
               >
                 See how the Spectrum Scan works
               </a>
@@ -268,7 +268,7 @@ function Landing() {
                 <p className="mt-6 text-sm text-black/45">
                   <a
                     href="/perspectives"
-                    className="underline underline-offset-4 transition-colors hover:text-[var(--ot-blue-deep)]"
+                    className="tap-link underline underline-offset-4 transition-colors hover:text-[var(--ot-blue-deep)]"
                   >
                     Explore insights
                   </a>

@@ -71,7 +71,7 @@ export function Section({
 
 export function Clause({ n, children }: { n: string; children: ReactNode }) {
   return (
-    <div className="grid grid-cols-[3.25rem_1fr] gap-x-2">
+    <div className="grid grid-cols-[2.5rem_minmax(0,1fr)] sm:grid-cols-[3.25rem_minmax(0,1fr)] gap-x-2">
       <span className="tabular-nums text-muted-foreground">{n}</span>
       <div className="space-y-3">{children}</div>
     </div>
@@ -104,8 +104,8 @@ export function LegalLayout({
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Header />
-      <main className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
-        <div className="grid gap-12 lg:grid-cols-[15rem_1fr]">
+      <main className="mx-auto max-w-6xl px-5 pb-16 pt-28 sm:px-8 sm:pb-24">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-12">
           <nav aria-label="Legal documents" className="lg:sticky lg:top-28 lg:self-start">
             <p className="eyebrow">Legal</p>
             <ul className="mt-4 space-y-2 text-sm">
@@ -127,7 +127,7 @@ export function LegalLayout({
             </ul>
           </nav>
 
-          <article className="max-w-3xl">
+          <article className="min-w-0 max-w-3xl">
             <p className="eyebrow">{eyebrow}</p>
             <h1 className="mt-4 text-4xl font-semibold leading-[1.08] tracking-[-0.035em] sm:text-5xl">
               {title}

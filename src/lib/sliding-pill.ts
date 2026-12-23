@@ -2,13 +2,13 @@ import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from
 
 export const SLIDE_BOUNCE = "cubic-bezier(0.22, 1.45, 0.36, 1)";
 
-type Pill = { x: number; w: number; visible: boolean };
+type Pill = { x: number; w: number; y: number; h: number; visible: boolean };
 
 /** Shared sliding highlight — follows hover, resets to the rest index on leave. */
 export function useSlidingPill(targetIndex: number | null) {
   const holderRef = useRef<HTMLDivElement>(null);
   const itemRefs = useRef<(HTMLElement | null)[]>([]);
-  const [pill, setPill] = useState<Pill>({ x: 0, w: 0, visible: false });
+  const [pill, setPill] = useState<Pill>({ x: 0, w: 0, y: 0, h: 0, visible: false });
   const [canAnimate, setCanAnimate] = useState(false);
 
   useLayoutEffect(() => {
@@ -21,7 +21,7 @@ export function useSlidingPill(targetIndex: number | null) {
     if (!el) return;
     const hb = holder.getBoundingClientRect();
     const eb = el.getBoundingClientRect();
-    setPill({ x: eb.left - hb.left, w: eb.width, visible: true });
+    setPill({ x: eb.left - hb.left, w: eb.width, y: eb.top - hb.top, h: eb.height, visible: true });
   }, [targetIndex]);
 
   useEffect(() => {
@@ -42,7 +42,7 @@ export function useSlidingPill(targetIndex: number | null) {
       if (!el) return;
       const hb = holder.getBoundingClientRect();
       const eb = el.getBoundingClientRect();
-      setPill({ x: eb.left - hb.left, w: eb.width, visible: true });
+      setPill({ x: eb.left - hb.left, w: eb.width, y: eb.top - hb.top, h: eb.height, visible: true });
     };
     const ro = new ResizeObserver(measure);
     ro.observe(holder);
