@@ -7,7 +7,7 @@ export const SITE = {
    * Until a link is set, the buttons fall back to the enquiry form (/#start)
    * and the footer hides the empty email and LinkedIn.
    */
-  contactEmail: "", // e.g. "hello@offtempo.com"
+  contactEmail: "", // e.g. "hello@offtempo.co.uk"
   bookingLink: "/#start", // calendar link for the free 30-minute call
   /**
    * The on-page booking calendar reads real free times from Cal.com, which is

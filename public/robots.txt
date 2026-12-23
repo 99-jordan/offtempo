@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://offtempo.com/sitemap.xml
+Sitemap: https://offtempo.co.uk/sitemap.xml

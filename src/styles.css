@@ -2524,3 +2524,17 @@ button.site-header__cta { border: 0; font: inherit; font-size: 0.875rem; font-we
 }
 a, button, summary, label { touch-action: manipulation; }
 button { -webkit-user-select: none; user-select: none; }
+
+/* Browsers paint their own colour over a box they fill in for you. Clip it to the
+ * letters, where our own ink covers it, so a filled field looks like a typed one. */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+select:-webkit-autofill {
+  -webkit-text-fill-color: var(--ot-ink) !important;
+  caret-color: var(--ot-ink);
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  transition: background-color 0s 99999s;
+}

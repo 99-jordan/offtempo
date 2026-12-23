@@ -2,7 +2,7 @@
 // Run: npm run sitemap (also runs before every build).
 import { readFileSync, writeFileSync } from "node:fs";
 
-const ORIGIN = (process.env.VITE_SITE_URL || "https://offtempo.com").replace(/\/$/, "");
+const ORIGIN = (process.env.VITE_SITE_URL || "https://offtempo.co.uk").replace(/\/$/, "");
 const STATIC = [
   "/",
   "/angles",
