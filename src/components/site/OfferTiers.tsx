@@ -10,6 +10,8 @@ export type OfferTier = {
   guarantee?: string;
   price: string;
   priceNote: string;
+  /** The whole cost, when the price is monthly for a fixed time */
+  priceTotal?: string;
   best?: boolean;
 };
 
@@ -48,6 +50,7 @@ function Tier({ tier, number }: { tier: OfferTier; number: number }) {
       <p className="offer-tier__price">
         <strong>{tier.price}</strong>
         <span>{tier.priceNote}</span>
+        {tier.priceTotal ? <span className="offer-tier__total">{tier.priceTotal}</span> : null}
       </p>
       <p className="offer-tier__guarantee">{SITE.showGuarantees ? tier.guarantee : null}</p>
       <BookCall

@@ -90,6 +90,7 @@ const OFFER_ROWS: readonly OfferTier[] = [
       "Month one is paid. After that, stop if you don't believe in it. Everything in the charter is delivered by day 90, or we keep working free until it is.",
     price: SITE.buildPrice,
     priceNote: "A month, for 90 days",
+    priceTotal: "£5,850 for the full 90 days",
     best: true,
   },
   {

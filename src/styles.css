@@ -2404,6 +2404,7 @@ button.site-header__cta { border: 0; font: inherit; font-size: 0.875rem; font-we
 .offer-tier__price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.6rem; margin-top: 1.1rem; }
 .offer-tier__price strong { font-size: 2.75rem; font-weight: 600; line-height: 1.1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
 .offer-tier__price span { font-size: 0.9rem; font-weight: 500; color: var(--soft); }
+.offer-tier__price .offer-tier__total { width: 100%; margin-top: 0.15rem; }
 .offer-tier__guarantee { margin-top: 0.6rem; font-size: 0.875rem; font-weight: 500; line-height: 1.5; text-wrap: pretty; }
 .offer-tier__guarantee:empty { display: none; }
 .offer-tier__cta { width: 100%; margin-top: 1.1rem; min-height: 2.75rem; }
