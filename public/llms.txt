@@ -4,11 +4,14 @@
 
 What we do: find revenue routes nobody else spotted, connect ideas, partners and people the founder missed, then build what it takes: the offer, the brand, the site, the sales system and the launch.
 
-## How to start
+## Offers and prices
 
-- Free 30-minute call: tell us what you're starting and we'll say honestly whether we can help.
-- OffTempo Review (£495): a close look at the offer, brand, proof, reach and sales journey, with a Momentum Index score, priority opportunities and a recommended path.
-- OffTempo Transformation (by proposal): we build what the Review found.
+Three paid tiers, after a free 30-minute intro call. Prices are in pounds sterling.
+
+- Intro call (free, 30 minutes): an honest view of whether we can help and which tier fits, if any.
+- 01 Blind Spot (£1,500 one-off, 2 to 3 weeks): for founders who know there's more in the business but can't see where it is. Includes the full Spectrum Scan, each revenue route modelled (who pays, price, margin, size) and a 90-day plan you can run yourself. If we don't find a route worth more than the fee, you get your money back. The fee comes off Full Spectrum if you move up within 30 days.
+- 02 Full Spectrum (£1,950 a month for 90 days, £5,850 in total): for founders who want the revenue found and built, not just a plan. Blind Spot is included. We agree a charter first, then build across product, offer, marketing and sales. Month one is paid; after that you can stop. Everything in the charter is delivered by day 90, or we keep working free until it is.
+- 03 Lighthouse (£2,500 a month): for businesses already selling that want the next route. A monthly review of every pipeline and one new revenue route every quarter. Pause any time after the first 90 days.
 
 ## What we build
 
@@ -25,6 +28,6 @@ What we do: find revenue routes nobody else spotted, connect ideas, partners and
 ## Pages
 
 - [Home](https://offtempo.com/)
-- [Spectrum Scan](https://offtempo.com/spectrum-scan): a free scan that splits a business into seven colours, from red (inside) to violet (the biggest untapped revenue), and shows which come through bright, faint or dark.
-- [Sample Review](https://offtempo.com/sample-audit): a fictional example of the £495 Review.
+- [Spectrum Scan](https://offtempo.com/spectrum-scan): our method, included in Blind Spot. It splits a business into seven colours, from red (inside) to violet (the biggest untapped revenue), and shows which come through bright, faint or dark.
+- [Sample Review](https://offtempo.com/sample-audit): a fictional example of the diagnosis.
 - [Insights](https://offtempo.com/perspectives): essays on positioning, demand, sales and AI search.

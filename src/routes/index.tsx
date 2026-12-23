@@ -42,6 +42,24 @@ export const Route = createFileRoute("/")({
             addressLocality: "London",
             addressCountry: "GB",
           },
+          // Same words and prices as the page, so the two can't drift apart
+          hasOfferCatalog: {
+            "@type": "OfferCatalog",
+            name: "OffTempo tiers",
+            itemListElement: OFFER_ROWS.map((tier) => ({
+              "@type": "Offer",
+              name: tier.name,
+              description: [`${tier.promise} For you if ${tier.fit}`, tier.guarantee].filter(Boolean).join(" "),
+              price: tier.price.replace(/[^\d.]/g, ""),
+              priceCurrency: "GBP",
+              priceSpecification: {
+                "@type": "UnitPriceSpecification",
+                price: tier.price.replace(/[^\d.]/g, ""),
+                priceCurrency: "GBP",
+                description: [tier.priceNote, tier.priceTotal].filter(Boolean).join(". "),
+              },
+            })),
+          },
         }),
       },
     ],
@@ -66,6 +84,7 @@ const OFFER_ROWS: readonly OfferTier[] = [
   {
     name: SITE.reviewOffer,
     promise: "We find the revenue you can't see from inside.",
+    fit: "you know there's more in the business but can't see where it is.",
     includes: [
       "The full Spectrum Scan: product through to the sale, the team behind it, and the revenue you're missing",
       "Every stage of your pipeline reviewed against the others",
@@ -80,6 +99,7 @@ const OFFER_ROWS: readonly OfferTier[] = [
   {
     name: SITE.transformationOffer,
     promise: "We build your strongest route, from product to sales.",
+    fit: "you want the revenue found and built, not just a plan.",
     includes: [
       `${SITE.reviewOffer} included`,
       "A project charter before you start: what we deliver, the targets we work towards, what's out of scope",
@@ -91,11 +111,13 @@ const OFFER_ROWS: readonly OfferTier[] = [
     price: SITE.buildPrice,
     priceNote: "A month, for 90 days",
     priceTotal: "£5,850 for the full 90 days",
-    best: true,
+    lead: true,
+    fact: `${SITE.price} ${SITE.reviewOffer} included`,
   },
   {
     name: SITE.partnerOffer,
     promise: "We keep watch over every pipeline and keep the edges sharp.",
+    fit: "it's already selling and you want the next route, every quarter.",
     includes: [
       "A monthly review of every pipeline, stage against stage, with a scorecard",
       "One new revenue route every quarter",

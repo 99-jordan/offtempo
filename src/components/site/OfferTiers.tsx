@@ -6,18 +6,23 @@ import { SITE } from "@/lib/site-config";
 export type OfferTier = {
   name: string;
   promise: string;
+  /** Who should pick this one, in the buyer's own terms */
+  fit: string;
   includes: readonly string[];
   guarantee?: string;
   price: string;
   priceNote: string;
   /** The whole cost, when the price is monthly for a fixed time */
   priceTotal?: string;
-  best?: boolean;
+  /** The tier we lead with: shown as the dark panel */
+  lead?: boolean;
+  /** A checkable fact beside the number. Never a claim like "best value" (Jordan, 23 Dec). */
+  fact?: string;
 };
 
 /**
  * The three tiers, side by side so they can be compared at a glance.
- * Every tier runs in the same order (name, promise, price, guarantee, button,
+ * Every tier runs in the same order (name, promise, who it's for, price, guarantee, button,
  * what's included) and the rows line up across the three. On phones the list
  * folds away, so all three prices are a short scroll apart.
  */
@@ -36,26 +41,29 @@ function Tier({ tier, number }: { tier: OfferTier; number: number }) {
   const listId = useId();
   return (
     <article
-      className={`offer-tier${tier.best ? " offer-tier--best" : ""}`}
-      data-dark-band={tier.best ? "" : undefined}
+      className={`offer-tier${tier.lead ? " offer-tier--lead" : ""}`}
+      data-dark-band={tier.lead ? "" : undefined}
     >
       <header className="offer-tier__head">
         <p className="offer-tier__meta">
           <span className="offer-tier__num">{String(number).padStart(2, "0")}</span>
-          {tier.best ? <span className="offer-tier__flag">Best value</span> : null}
+          {tier.fact ? <span className="offer-tier__fact">{tier.fact}</span> : null}
         </p>
         <h3 className="offer-tier__name">{tier.name}</h3>
       </header>
       <p className="offer-tier__promise">{tier.promise}</p>
+      <p className="offer-tier__fit">
+        <strong>For you if</strong> {tier.fit}
+      </p>
       <p className="offer-tier__price">
-        <strong>{tier.price}</strong>
-        <span>{tier.priceNote}</span>
+        <strong>{tier.price}</strong>{" "}
+        <span>{tier.priceNote}</span>{" "}
         {tier.priceTotal ? <span className="offer-tier__total">{tier.priceTotal}</span> : null}
       </p>
       <p className="offer-tier__guarantee">{SITE.showGuarantees ? tier.guarantee : null}</p>
       <BookCall
         topic={tier.name}
-        className={`offer-tier__cta ot-pill-cta ${tier.best ? "ot-pill-cta--electric" : "ot-pill-cta--ghost"}`}
+        className={`offer-tier__cta ot-pill-cta ${tier.lead ? "ot-pill-cta--electric" : "ot-pill-cta--ghost"}`}
       >
         Talk about {tier.name}
       </BookCall>
