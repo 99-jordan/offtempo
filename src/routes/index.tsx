@@ -193,7 +193,7 @@ function Landing() {
               <p className="max-w-2xl text-base leading-relaxed text-black/65">
                 <span className="font-semibold text-[var(--ot-ink)]">Founding places.</span> Our first{" "}
                 {SITE.foundingPlaces} clients pay a lower fee in exchange for a share of the revenue we
-                build together. {SITE.foundingPlaces} places, then they're gone.
+                build together.
               </p>
               <a
                 href="/spectrum-scan"
