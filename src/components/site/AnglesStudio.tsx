@@ -17,10 +17,10 @@ const BLUE = OT.blueDeep;
 const EASE = "cubic-bezier(0.4, 0, 0.2, 1)";
 
 const SECTIONS: { id: AccordionId; title: string }[] = [
-  { id: "problem", title: "The problem we solve" },
-  { id: "approach", title: "Our approach" },
-  { id: "edge", title: "How we give you an edge" },
-  { id: "process", title: "Our process" },
+  { id: "problem", title: "What's holding you back" },
+  { id: "approach", title: "How we fix it" },
+  { id: "edge", title: "Why it works" },
+  { id: "process", title: "Step by step" },
 ];
 
 /** Two-weight headline: a light line, then the point in bold, large. */
@@ -228,7 +228,7 @@ export function AnglesStudio() {
       <div
         ref={holderRef}
         role="tablist"
-        aria-label="Service pillars"
+        aria-label="What we build"
         className="studio-tabs relative grid w-full grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] md:flex md:w-auto md:items-center"
         onMouseLeave={() => setHoverIndex(null)}
         onBlur={(e) => {

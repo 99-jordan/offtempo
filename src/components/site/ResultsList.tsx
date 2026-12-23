@@ -93,7 +93,7 @@ function CapabilityCard({ item }: { item: ResultItem }) {
           hash={item.pillar}
           resetScroll
           className="cap-card__hit"
-          aria-label={`${productName} — explore in capabilities`}
+          aria-label={`${productName} — see what we build`}
         >
           {body}
         </Link>

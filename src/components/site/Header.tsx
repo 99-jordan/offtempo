@@ -112,7 +112,7 @@ const LINKS = [
       pathname === "/" && navHash(hash) === "transformations",
   },
   {
-    label: "Capabilities",
+    label: "What we build",
     to: "/angles" as const,
     match: (pathname: string) => pathname === "/angles",
   },

@@ -14,7 +14,7 @@ export function ApproachFooter() {
         <nav aria-label="Footer" className="ap-footer__nav">
           <a href="/">Home</a>
           <a href="/approach">Approach</a>
-          <a href="/angles">Capabilities</a>
+          <a href="/angles">What we build</a>
           <a href="/perspectives">Insights</a>
         </nav>
       </div>

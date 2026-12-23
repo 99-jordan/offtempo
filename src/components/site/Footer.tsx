@@ -58,7 +58,7 @@ export function Footer() {
               </li>
               <li>
                 <a className="hover:text-foreground" href="/angles">
-                  Capabilities
+                  What we build
                 </a>
               </li>
               <li>
