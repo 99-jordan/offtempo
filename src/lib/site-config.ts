@@ -42,6 +42,12 @@ export const SITE = {
   logoEcho: "/brand/offtempo-wordmark-echo-light.svg",
   logo: "/brand/offtempo-wordmark-ink.svg",
   logoEchoDark: "/brand/offtempo-wordmark-echo-dark.svg",
+  /**
+   * Negative logo (Jordan, 23 Dec, trial): the logo is drawn with a difference
+   * blend, so it shows the negative of whatever is behind it. Set to false to
+   * go straight back to the normal logo.
+   */
+  logoBlend: true,
   /** O mark: echo version on light UI, echo-dark on navy */
   mark: "/brand/offtempo-icon-echo-light.svg",
   markDark: "/brand/offtempo-icon-echo-dark.svg",

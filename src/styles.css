@@ -2359,3 +2359,35 @@ button.site-header__cta { border: 0; font: inherit; font-size: 0.875rem; font-we
   border-bottom-color: color-mix(in srgb, var(--ot-electric) 35%, transparent);
   margin-top: -1px;
 }
+
+/* Negative logo trial (SITE.logoBlend): difference blend shows the negative of what's behind */
+.home-hero__brand.is-blend { mix-blend-mode: difference; }
+/* the label rides in the blended group: this colour comes out as the usual grey on cream */
+.home-hero__brand.is-blend .home-hero__category { color: #8a816d; }
+.ot-logo-blend { mix-blend-mode: difference; }
+.site-mark-blend { position: fixed; z-index: 51; display: block; line-height: 0; mix-blend-mode: difference; }
+.site-mark-blend img { width: 100%; height: 100%; object-fit: contain; }
+
+/* Mobile: once the page scrolls, the header gets a frosted strip so titles slide
+ * under it instead of colliding with the logo; dark version over dark bands. */
+@media (max-width: 767px) {
+  .site-header::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 -14px 0;
+    background: rgba(248, 245, 239, 0.78);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    backdrop-filter: blur(16px) saturate(160%);
+    -webkit-mask: linear-gradient(#000 calc(100% - 14px), transparent);
+    mask: linear-gradient(#000 calc(100% - 14px), transparent);
+    opacity: 0;
+    transition: opacity 200ms ease, background-color 200ms ease;
+    pointer-events: none;
+  }
+  .site-header.is-scrolled::before { opacity: 1; }
+  .site-header.is-on-dark::before { background: rgba(10, 18, 40, 0.72); }
+}
+@media (max-width: 767px) and (prefers-reduced-transparency: reduce) {
+  .site-header::before { background: #f8f5ef; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .site-header.is-on-dark::before { background: #0a1228; }
+}

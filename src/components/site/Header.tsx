@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { SITE } from "@/lib/site-config";
 import { OT } from "@/lib/offtempo-palette";
@@ -40,6 +40,41 @@ function useOverDarkBand(pathname: string) {
   return dark;
 }
 
+/** Where the header mark is, so the blended copy can sit exactly on it. */
+function useTrackRect(ref: RefObject<HTMLElement | null>, on: boolean) {
+  const [r, setR] = useState<{ x: number; y: number; w: number } | null>(null);
+  useEffect(() => {
+    if (!on) return;
+    const el = ref.current;
+    if (!el) return;
+    const read = () => {
+      const b = el.getBoundingClientRect();
+      setR(b.width && b.right > 0 ? { x: b.left, y: b.top, w: b.width } : null);
+    };
+    read();
+    const ro = new ResizeObserver(read);
+    ro.observe(document.documentElement);
+    window.addEventListener("resize", read);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", read);
+    };
+  }, [ref, on]);
+  return r;
+}
+
+/** Page has scrolled off the very top. */
+function useScrolled() {
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    const read = () => setOn(window.scrollY > 8);
+    read();
+    window.addEventListener("scroll", read, { passive: true });
+    return () => window.removeEventListener("scroll", read);
+  }, []);
+  return on;
+}
+
 function navHash(hash: string) {
   return hash.replace(/^#/, "").toLowerCase();
 }
@@ -75,13 +110,23 @@ export function Header() {
   const targetIndex = hoverIndex ?? restIndex;
   const { holderRef, itemRefs, switchStyle } = useSlidingPill(targetIndex);
   const onDark = useOverDarkBand(pathname);
+  const markRef = useRef<HTMLSpanElement>(null);
+  const scrolled = useScrolled();
+  const blendPos = useTrackRect(markRef, SITE.logoBlend);
 
   return (
-    <header className="site-header pointer-events-none fixed inset-x-0 top-0 z-50">
+    <>
+    <header
+      className={`site-header pointer-events-none fixed inset-x-0 top-0 z-50${scrolled ? " is-scrolled" : ""}${onDark ? " is-on-dark" : ""}`}
+    >
       <div className="site-header__bar pointer-events-auto">
         <Link to="/" aria-label={`${SITE.name} home`} className="site-header__mark">
           {/* negative (cream) mark while the header sits over a dark band; crossfades */}
-          <span className={`site-header__mark-stack${onDark ? " is-dark" : ""}`}>
+          <span
+            ref={markRef}
+            className={`site-header__mark-stack${onDark ? " is-dark" : ""}`}
+            style={SITE.logoBlend ? { visibility: "hidden" } : undefined}
+          >
             <img src={SITE.mark} alt="" width={32} height={32} className="site-header__mark-img site-header__mark-img--light" />
             <img src={SITE.markDark} alt="" width={32} height={32} className="site-header__mark-img site-header__mark-img--dark" />
           </span>
@@ -142,5 +187,17 @@ export function Header() {
         </span>
       </div>
     </header>
+    {SITE.logoBlend && blendPos ? (
+      <Link
+        to="/"
+        aria-hidden
+        tabIndex={-1}
+        className="site-mark-blend"
+        style={{ left: blendPos.x, top: blendPos.y, width: blendPos.w, height: blendPos.w }}
+      >
+        <img src={SITE.markDark} alt="" width={32} height={32} />
+      </Link>
+    ) : null}
+    </>
   );
 }
