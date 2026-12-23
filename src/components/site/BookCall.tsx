@@ -85,7 +85,16 @@ async function liveDays(): Promise<Day[]> {
     }));
 }
 
-export function BookCall({ className, children }: { className: string; children: ReactNode }) {
+export function BookCall({
+  className,
+  children,
+  topic = "",
+}: {
+  className: string;
+  children: ReactNode;
+  /** Fills in "What would you like to talk about?", e.g. the tier they pressed */
+  topic?: string;
+}) {
   const ref = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
 
@@ -130,7 +139,7 @@ export function BookCall({ className, children }: { className: string; children:
                 <X className="h-4 w-4" aria-hidden />
               </button>
             </div>
-            <Picker />
+            <Picker topic={topic} />
           </div>
         )}
       </dialog>
@@ -138,7 +147,7 @@ export function BookCall({ className, children }: { className: string; children:
   );
 }
 
-function Picker() {
+function Picker({ topic }: { topic: string }) {
   const fallback = useMemo(requestDays, []);
   const [days, setDays] = useState<Day[] | null>(live() ? null : fallback);
   const [isLive, setIsLive] = useState(live());
@@ -146,7 +155,7 @@ function Picker() {
   const [slot, setSlot] = useState<number | null>(null);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [note, setNote] = useState("");
+  const [note, setNote] = useState(topic);
   const [state, setState] = useState<"idle" | "sending" | "sent">("idle");
   const [error, setError] = useState("");
 

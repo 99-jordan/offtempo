@@ -1,6 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { BookCall } from "@/components/site/BookCall";
-import { ArrowRight } from "lucide-react";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { HomeHero } from "@/components/site/HomeHero";
@@ -10,6 +8,7 @@ import { ResultsList } from "@/components/site/ResultsList";
 import { ShiftList } from "@/components/site/ShiftList";
 import { SectionEyebrow } from "@/components/site/SectionEyebrow";
 import { SelectedTransformations } from "@/components/site/SelectedTransformations";
+import { IntroCallRow, OfferTiers, type OfferTier } from "@/components/site/OfferTiers";
 import { SITE } from "@/lib/site-config";
 import { RESULTS } from "@/data/results";
 
@@ -50,16 +49,6 @@ export const Route = createFileRoute("/")({
   component: Landing,
 });
 
-type OfferRow = {
-  name: string;
-  promise: string;
-  includes: readonly string[];
-  guarantee?: string;
-  price: string;
-  priceNote?: string;
-  best?: boolean;
-};
-
 /** Step 00: the free way in. Sits above the three paid tiers, so it never reads as a fourth. */
 const INTRO_CALL = {
   name: "Intro call",
@@ -73,7 +62,7 @@ const INTRO_CALL = {
 } as const;
 
 /** The three tiers, 01 to 03. */
-const OFFER_ROWS: readonly OfferRow[] = [
+const OFFER_ROWS: readonly OfferTier[] = [
   {
     name: SITE.reviewOffer,
     promise: "We find the revenue you can't see from inside.",
@@ -110,8 +99,8 @@ const OFFER_ROWS: readonly OfferRow[] = [
       "A monthly review of every pipeline, stage against stage, with a scorecard",
       "One new revenue route every quarter",
       "Optional share of the revenue from routes we build, in place of part of the fee",
-      "Pause any time after the first 90 days",
     ],
+    guarantee: "Pause any time after the first 90 days.",
     price: SITE.partnerPrice,
     priceNote: "A month",
   },
@@ -174,83 +163,18 @@ function Landing() {
               Start free. Build from there.
             </h2>
 
-            <div className="mt-12 grid grid-cols-[2.5rem_minmax(0,1fr)_auto] items-baseline gap-x-3 border-t border-black/10 py-6 lg:grid-cols-[4rem_minmax(0,1fr)_auto] lg:gap-x-10">
-              <p className="text-xl font-semibold tabular-nums leading-none text-[var(--ot-blue-deep)] sm:text-2xl">
-                00
+            <IntroCallRow call={INTRO_CALL} />
+            <OfferTiers tiers={OFFER_ROWS} />
+
+            <div className="mt-8 flex flex-col gap-4 lg:flex-row lg:items-baseline lg:justify-between lg:gap-12">
+              <p className="max-w-2xl text-base leading-relaxed text-black/65">
+                <span className="font-semibold text-[var(--ot-ink)]">Founding places.</span> Our first{" "}
+                {SITE.foundingPlaces} clients pay a lower fee in exchange for a share of the revenue we
+                build together. {SITE.foundingPlaces} places, then they're gone.
               </p>
-              <h3 className="text-lg font-semibold tracking-tight">{INTRO_CALL.name}</h3>
-              <p className="text-lg font-semibold tracking-tight sm:text-xl">{INTRO_CALL.price}</p>
-              <div className="col-span-3 mt-2 lg:col-span-1 lg:col-start-2 lg:mt-1.5">
-                <p className="text-[0.95rem] font-medium leading-relaxed text-black/60">
-                  {INTRO_CALL.promise}
-                </p>
-                <ul className="mt-2 flex list-none flex-col gap-x-6 gap-y-1 text-sm leading-relaxed text-black/60 md:flex-row md:flex-wrap">
-                  {INTRO_CALL.includes.map((line) => (
-                    <li key={line}>{line}</li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-
-            <div className="mt-10 border-t border-black/10 lg:mt-6">
-              {OFFER_ROWS.map((row, i) => (
-                <div
-                  key={row.name}
-                  className={`grid gap-6 border-b border-black/10 py-12 lg:grid-cols-[4rem_1fr_auto] lg:items-start lg:gap-10 lg:py-14${
-                    row.best ? " home-offer--best -mx-5 px-5 sm:-mx-8 sm:px-8" : ""
-                  }`}
-                >
-                  <p
-                    className="text-5xl font-semibold tabular-nums leading-none text-[var(--ot-blue-deep)] sm:text-6xl"
-                    style={{ opacity: [1, 0.8, 0.6][i] }}
-                  >
-                    {String(i + 1).padStart(2, "0")}
-                  </p>
-                  <div>
-                    {row.best ? (
-                      <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--ot-electric)]">
-                        Best value
-                      </p>
-                    ) : null}
-                    <h3 className="text-2xl font-semibold tracking-tight sm:text-3xl">{row.name}</h3>
-                    <p className="mt-3 max-w-lg text-base font-medium leading-relaxed text-black/60">
-                      {row.promise}
-                    </p>
-                    <ul className="mt-3 max-w-lg list-disc space-y-1 pl-5 text-base leading-relaxed text-black/50">
-                      {row.includes.map((line) => (
-                        <li key={line}>{line}</li>
-                      ))}
-                    </ul>
-                    {SITE.showGuarantees && row.guarantee ? (
-                      <p className="mt-4 max-w-lg text-sm font-medium leading-relaxed text-[var(--ot-ink)]">
-                        {row.guarantee}
-                      </p>
-                    ) : null}
-                  </div>
-                  <div className="lg:text-right">
-                    <p className="text-4xl font-semibold tracking-tight sm:text-5xl">{row.price}</p>
-                    {row.priceNote ? (
-                      <p className="mt-2 text-sm font-medium text-black/50">{row.priceNote}</p>
-                    ) : null}
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <p className="mt-8 max-w-2xl text-base leading-relaxed text-black/60">
-              <span className="font-semibold text-[var(--ot-ink)]">Founding places.</span> Our first{" "}
-              {SITE.foundingPlaces} clients pay a lower fee in exchange for a share of the revenue we
-              build together. {SITE.foundingPlaces} places, then they're gone.
-            </p>
-
-            <div className="mt-12 flex flex-wrap items-center gap-4">
-              <BookCall className="ot-pill-cta ot-pill-cta--call gap-2 px-7 py-3.5 text-sm font-semibold">
-                Book a free call
-                <ArrowRight className="h-4 w-4" />
-              </BookCall>
               <a
                 href="/spectrum-scan"
-                className="tap-link text-sm font-semibold text-[var(--ot-ink)] underline underline-offset-4 transition-colors hover:text-[var(--ot-blue-deep)]"
+                className="tap-link shrink-0 self-start text-sm font-semibold text-[var(--ot-ink)] underline underline-offset-4 transition-colors hover:text-[var(--ot-blue-deep)]"
               >
                 See how the Spectrum Scan works
               </a>

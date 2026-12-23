@@ -2352,12 +2352,116 @@ button.site-header__cta { border: 0; font: inherit; font-size: 0.875rem; font-we
 @media (hover: hover) and (pointer: fine) { .dictate__btn:not(.is-on):hover { border-color: var(--ot-electric); color: var(--ot-electric); } }
 @media (prefers-reduced-motion: reduce) { .dictate__btn.is-on svg { animation: none; } }
 
-/* Homepage offer rows: the recommended tier sits on a faint electric-blue wash */
-.home-offer--best {
-  background-color: color-mix(in srgb, var(--ot-electric) 5%, transparent);
-  border-top: 1px solid color-mix(in srgb, var(--ot-electric) 35%, transparent);
-  border-bottom-color: color-mix(in srgb, var(--ot-electric) 35%, transparent);
-  margin-top: -1px;
+/* ---------- Homepage offers: a small free step, then three tiers to compare ---------- */
+.offer-intro {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.35rem 1rem;
+  margin-top: 2.5rem;
+  padding-block: 1.5rem;
+  border-top: 1px solid rgba(10, 22, 51, 0.12);
+}
+.offer-tier__num {
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.75rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ot-electric);
+}
+.offer-intro h3 { font-size: 1.125rem; font-weight: 600; line-height: 1.75rem; letter-spacing: -0.02em; }
+.offer-intro h3 span { margin-left: 0.4rem; color: var(--ot-electric); }
+.offer-intro__copy > p { font-size: 0.95rem; line-height: 1.55; color: rgba(10, 22, 51, 0.72); text-wrap: pretty; }
+.offer-intro ul { display: none; }
+.offer-intro__cta { grid-column: 1 / -1; margin-top: 0.9rem; min-height: 2.75rem; }
+@media (min-width: 640px) {
+  .offer-intro { grid-template-columns: auto minmax(0, 1fr) auto; align-items: start; gap: 0 1.5rem; }
+  .offer-intro__cta { grid-column: auto; margin-top: 0; align-self: center; }
+}
+@media (min-width: 900px) {
+  .offer-intro ul { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-top: 0.2rem; font-size: 0.875rem; line-height: 1.6; color: rgba(10, 22, 51, 0.62); }
+}
+
+.offer-tiers {
+  --line: rgba(10, 22, 51, 0.12);
+  display: grid;
+  margin-top: 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+}
+.offer-tier { --soft: rgba(10, 22, 51, 0.7); --tick: var(--ot-electric); padding: 1.5rem 1.25rem; min-width: 0; }
+.offer-tier + .offer-tier { border-top: 1px solid var(--line); }
+.offer-tier__meta { display: flex; align-items: center; justify-content: space-between; min-height: 1.75rem; }
+.offer-tier__flag {
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--ot-electric);
+}
+.offer-tier__name { margin-top: 0.35rem; font-size: 1.75rem; font-weight: 600; line-height: 1.15; letter-spacing: -0.03em; }
+.offer-tier__promise { margin-top: 0.5rem; font-size: 1rem; font-weight: 500; line-height: 1.45; color: var(--soft); text-wrap: pretty; }
+.offer-tier__price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.6rem; margin-top: 1.1rem; }
+.offer-tier__price strong { font-size: 2.75rem; font-weight: 600; line-height: 1.1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.offer-tier__price span { font-size: 0.9rem; font-weight: 500; color: var(--soft); }
+.offer-tier__guarantee { margin-top: 0.6rem; font-size: 0.875rem; font-weight: 500; line-height: 1.5; text-wrap: pretty; }
+.offer-tier__guarantee:empty { display: none; }
+.offer-tier__cta { width: 100%; margin-top: 1.1rem; min-height: 2.75rem; }
+
+/* the recommended tier is the one dark panel in the section */
+.offer-tier--best {
+  --soft: rgba(255, 255, 255, 0.76);
+  --tick: #7db0ff;
+  color: #fff;
+  background: var(--ot-ink);
+}
+.offer-tier--best .offer-tier__num { color: #7db0ff; }
+
+/* what's included: folds on phones and tablets, always open once the tiers sit side by side */
+.offer-tier__toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 2.75rem;
+  margin-top: 0.5rem;
+  margin-bottom: -0.75rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.offer-tier__toggle svg { transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1); }
+.offer-tier__toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+.offer-tier__toggle:focus-visible { outline: 2px solid var(--tick); outline-offset: 2px; border-radius: 6px; }
+.offer-tier__fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows 240ms cubic-bezier(0.23, 1, 0.32, 1), visibility 0s 240ms;
+}
+.offer-tier__fold.is-open { grid-template-rows: 1fr; visibility: visible; transition-delay: 0s; }
+.offer-tier__list { overflow: hidden; min-height: 0; font-size: 0.9375rem; line-height: 1.45; }
+.offer-tier__list li { display: grid; grid-template-columns: 1rem minmax(0, 1fr); gap: 0.6rem; padding-top: 0.6rem; }
+.offer-tier__list li:first-child { padding-top: 1rem; }
+.offer-tier__list svg { margin-top: 0.18rem; color: var(--tick); }
+.offer-tier__list em { font-style: normal; color: var(--soft); }
+
+@media (min-width: 640px) { .offer-tier { padding: 1.75rem; } }
+@media (min-width: 1000px) {
+  .offer-tiers { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(5, auto) 1fr; }
+  /* each part shares a row with its neighbours, so prices and buttons line up */
+  .offer-tier { display: grid; grid-row: span 6; grid-template-rows: subgrid; }
+  .offer-tier + .offer-tier { border-top: 0; }
+  .offer-tier__guarantee:empty { display: block; }
+  .offer-tier__cta { align-self: start; }
+  .offer-tier--best { margin-block: -0.75rem; padding-block: 2.5rem; border-radius: 1.25rem; }
+  .offer-tier__toggle { display: none; }
+  .offer-tier__fold { display: block; visibility: visible; }
+  .offer-tier__more { margin-top: 1.25rem; border-top: 1px solid var(--line); }
+  .offer-tier--best .offer-tier__more { border-top-color: rgba(255, 255, 255, 0.18); }
+}
+@media (min-width: 1000px) and (max-width: 1199px) { .offer-tier__price span { width: 100%; } }
+@media (prefers-reduced-motion: reduce) {
+  .offer-tier__fold, .offer-tier__toggle svg { transition: none; }
 }
 
 /* Wide screens need nothing behind the header: the logo sits clear of the text

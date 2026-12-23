@@ -28,25 +28,34 @@ function useScrolled() {
   return on;
 }
 
+type Band = { rect: DOMRect; radius: number };
+
 /**
- * Split a light/dark pair of layers exactly at the edge of a dark band: the dark
- * layer shows only over the band, the light one over the rest. Used for the logo
- * and for the frosted strip behind it, so both change colour on the same line.
+ * Split a light/dark pair of layers exactly along a dark band's outline: the dark
+ * layer shows only over the band, the light one everywhere else. Used for the logo
+ * and for the fade behind it, so both change colour on the same line. A band can be
+ * a full-width section or a card.
  */
-function splitPair(light: HTMLElement | null, dark: HTMLElement | null, bands: DOMRect[]) {
+function splitPair(light: HTMLElement | null, dark: HTMLElement | null, bands: Band[]) {
   if (!light || !dark) return;
   const box = light.getBoundingClientRect();
-  const h = box.height;
-  const hit = bands.find((r) => r.bottom > box.top && r.top < box.bottom);
+  const hit = bands.find(
+    ({ rect: r }) =>
+      r.bottom > box.top && r.top < box.bottom && r.right > box.left && r.left < box.right,
+  );
   if (!hit) {
     dark.style.clipPath = "inset(0 0 100% 0)";
     light.style.clipPath = "none";
     return;
   }
-  const from = Math.max(0, hit.top - box.top);
-  const to = Math.min(h, hit.bottom - box.top);
-  dark.style.clipPath = `inset(${from}px 0 ${h - to}px 0)`;
-  light.style.clipPath = from <= 0 ? `inset(${to}px 0 0 0)` : `inset(0 0 ${h - from}px 0)`;
+  const { rect, radius: c } = hit;
+  const [x, y, w, h] = [rect.left - box.left, rect.top - box.top, rect.width, rect.height];
+  const arc = (dx: number, dy: number) => `a${c} ${c} 0 0 1 ${dx} ${dy}`;
+  const band =
+    `M${x + c} ${y}h${w - 2 * c}${arc(c, c)}v${h - 2 * c}${arc(-c, c)}` +
+    `h${2 * c - w}${arc(-c, -c)}v${2 * c - h}${arc(c, -c)}Z`;
+  dark.style.clipPath = `path("${band}")`;
+  light.style.clipPath = `path(evenodd, "M0 0H${box.width}V${box.height}H0Z${band}")`;
 }
 
 type ElRef = RefObject<HTMLElement | null>;
@@ -57,7 +66,10 @@ function useBandSplit(pairs: readonly (readonly [ElRef, ElRef])[], pathname: str
     let raf = 0;
     const apply = () => {
       raf = 0;
-      const bands = Array.from(document.querySelectorAll("[data-dark-band]"), (el) => el.getBoundingClientRect());
+      const bands = Array.from(document.querySelectorAll("[data-dark-band]"), (el) => ({
+        rect: el.getBoundingClientRect(),
+        radius: parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0,
+      }));
       for (const [light, dark] of pairsRef.current) splitPair(light.current, dark.current, bands);
     };
     const queue = () => {
