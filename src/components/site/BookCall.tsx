@@ -222,7 +222,7 @@ function Picker({ topic }: { topic: string }) {
     if (res.ok) setState("sent");
     else {
       setState("idle");
-      setError("That didn't go through. Please try again, or use the enquiry form.");
+      setError(`That didn't go through. Please try again, or email ${SITE.contactEmail}.`);
     }
   }
 

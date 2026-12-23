@@ -67,9 +67,9 @@ function Cookies() {
           </table>
         </div>
         <p>
-          Fonts are served from our own site, so no font provider sets cookies. Our enquiry and booking
-          forms send your details to our database when you press submit, but they do not store
-          anything on your device.
+          Fonts are served from our own site, so no font provider sets cookies. Our enquiry and
+          booking forms send your details to our email inbox when you press submit, but they do not
+          store anything on your device.
         </p>
       </Section>
 

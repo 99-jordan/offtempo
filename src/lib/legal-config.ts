@@ -25,8 +25,7 @@ export const LEGAL = {
   privacyEmail: "", // optional separate address for data requests, else `email`
   icoNumber: "", // ICO data protection fee registration number
   vatNumber: "", // leave empty if not VAT registered
-  dataHostRegion: "", // Supabase project region, e.g. "London (eu-west-2)"
-  lastUpdated: "18 December 2026",
+  lastUpdated: "23 December 2026",
   governingLaw: "England and Wales",
 } as const;
 
@@ -40,7 +39,6 @@ export const LEGAL_PLACEHOLDERS: Partial<Record<LegalKey, string>> = {
   privacyEmail: "Privacy email",
   icoNumber: "ICO registration number",
   vatNumber: "VAT number",
-  dataHostRegion: "Database hosting region",
 };
 
 export const LEGAL_DOCS = [
