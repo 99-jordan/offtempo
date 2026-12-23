@@ -516,23 +516,6 @@
   }
 }
 
-.home-hero__category {
-  /* undo the wordmark's optical offset so the label lines up with the headline */
-  margin: 0.35rem 0 0 0.85rem;
-  font-size: 0.875rem;
-  font-weight: 600;
-  letter-spacing: 0.17em;
-  text-transform: uppercase;
-  color: rgba(10, 22, 51, 0.58);
-}
-
-@media (min-width: 1024px) {
-  /* match the wider desktop wordmark offset so the label lines up with the headline */
-  .home-hero__category {
-    margin-left: 1.35rem;
-  }
-}
-
 .home-hero__title {
   margin: 1.1rem 0 0;
   width: 100%;
@@ -2538,3 +2521,28 @@ select:-webkit-autofill {
   background-clip: text !important;
   transition: background-color 0s 99999s;
 }
+
+/* Page to page. The header is lifted out and never moves; the old page clears
+ * quickly and the new one settles in from the side its menu tab is on.
+ * Covers both in-app links (lib/page-transition.ts) and full page loads. */
+@view-transition { navigation: auto; }
+.site-header { view-transition-name: site-header; }
+::view-transition { background: var(--ot-cream); pointer-events: none; }
+::view-transition-group(site-header) { animation: none; }
+::view-transition-old(site-header) { display: none; }
+::view-transition-new(site-header) { animation: none; }
+::view-transition-old(root),
+::view-transition-new(root) { mix-blend-mode: normal; }
+::view-transition-old(root) { animation: page-out 120ms ease-out both; }
+::view-transition-new(root) { animation: page-in 340ms 100ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+:root { --page-x: 0px; --page-y: 14px; }
+:root:active-view-transition-type(tab-forward) { --page-x: 36px; --page-y: 0px; }
+:root:active-view-transition-type(tab-back) { --page-x: -36px; --page-y: 0px; }
+@keyframes page-out { to { opacity: 0; } }
+@keyframes page-in {
+  from { opacity: 0; transform: translate3d(var(--page-x), var(--page-y), 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-new(root) { animation: page-fade 160ms ease-out both; }
+}
+@keyframes page-fade { from { opacity: 0; } }

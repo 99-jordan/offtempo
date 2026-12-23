@@ -71,8 +71,8 @@ export function useSlidingPill(targetIndex: number | null) {
     clipPath: `inset(${pill.top}px ${pill.right}px ${pill.bottom}px ${pill.left}px round 999px)`,
     opacity: pill.visible ? 1 : 0,
     transition: canAnimate
-      ? `clip-path ${SLIDE_EASE}`
-      : "none",
+      ? `clip-path ${SLIDE_EASE}, opacity 160ms ease-out`
+      : "opacity 160ms ease-out",
   };
 
   return { holderRef, itemRefs, switchStyle };

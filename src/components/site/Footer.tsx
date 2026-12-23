@@ -18,9 +18,6 @@ export function Footer() {
                 className="h-9 w-auto max-w-[11.5rem] object-contain object-left"
               />
             </a>
-            <p className="mt-1 text-sm uppercase tracking-[0.14em] text-muted-foreground">
-              {SITE.category}
-            </p>
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted-foreground">
               {SITE.tagline}
             </p>

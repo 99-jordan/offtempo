@@ -55,7 +55,6 @@ export function HomeHero() {
               height={341}
               fetchPriority="high"
             />
-            <p className="home-hero__category">{SITE.category}</p>
           </div>
 
           <HeroHeadline />

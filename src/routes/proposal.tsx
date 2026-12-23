@@ -57,10 +57,7 @@ function Proposal() {
 
         <header className="flex flex-wrap items-end justify-between gap-4 border-b border-border pb-6">
           <div>
-            <p className="text-base font-semibold">
-              Local<span className="text-accent">Edge</span>
-            </p>
-            <p className="mt-1 text-xs text-muted-foreground">{SITE.category}</p>
+            <p className="text-base font-semibold">{SITE.name}</p>
           </div>
           <div className="text-right text-xs text-muted-foreground">
             <p>{SITE.founder}</p>
