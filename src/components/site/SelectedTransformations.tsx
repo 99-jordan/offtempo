@@ -165,6 +165,76 @@ export function SelectedTransformations() {
     };
   }, [updateFromScroll]);
 
+  // A sideways trackpad swipe always drifts a little up or down, and smooth scroll gives
+  // that drift to the page. So a swipe that starts sideways belongs to the cards alone.
+  useEffect(() => {
+    const stage = stageRef.current;
+    const track = trackRef.current;
+    if (!stage || !track) return;
+    let sideways = false;
+    let last = 0;
+    let from = 0;
+    let timer = 0;
+
+    const settle = () => {
+      sideways = false;
+      last = -1000; // whatever comes next is a new gesture
+      const cards = Array.from(track.querySelectorAll<HTMLElement>("[data-tf-card]"));
+      const pad = parseFloat(getComputedStyle(track).scrollPaddingLeft) || 0;
+      const stops = cards.map((c) => c.offsetLeft - pad);
+      const x = track.scrollLeft;
+      const moved = x - from;
+      const near = (v: number) =>
+        stops.reduce((best, stop, i) => (Math.abs(stop - v) < Math.abs(stops[best]! - v) ? i : best), 0);
+      let index = near(x);
+      // A short, clear swipe is enough to turn one card
+      if (index === near(from) && Math.abs(moved) > 60) index += Math.sign(moved);
+      index = Math.max(0, Math.min(stops.length - 1, index));
+      const left = Math.max(0, Math.min(stops[index]!, track.scrollWidth - track.clientWidth));
+      const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const release = () => {
+        track.style.scrollSnapType = "";
+      };
+      if (calm || Math.abs(left - x) < 2) {
+        track.scrollLeft = left;
+        release();
+        return;
+      }
+      track.scrollTo({ left, behavior: "smooth" });
+      timer = window.setTimeout(release, 700);
+    };
+
+    const onWheel = (e: WheelEvent) => {
+      if (e.ctrlKey) return; // pinch to zoom
+      const ax = Math.abs(e.deltaX);
+      const ay = Math.abs(e.deltaY);
+      const fresh = e.timeStamp - last > 160;
+      last = e.timeStamp;
+      if (fresh || (sideways && ay > 8 && ay > ax * 2)) {
+        const next = ax > ay;
+        if (next && !sideways) from = track.scrollLeft;
+        if (!next && sideways) {
+          window.clearTimeout(timer);
+          settle();
+        }
+        sideways = next;
+      }
+      if (!sideways) return;
+      e.preventDefault();
+      e.stopPropagation(); // smooth scroll (Lenis) listens on the window and would move the page
+      track.style.scrollSnapType = "none";
+      track.scrollLeft += e.deltaX * (e.deltaMode === 1 ? 16 : 1);
+      window.clearTimeout(timer);
+      timer = window.setTimeout(settle, 110);
+    };
+
+    stage.addEventListener("wheel", onWheel, { passive: false });
+    return () => {
+      stage.removeEventListener("wheel", onWheel);
+      window.clearTimeout(timer);
+    };
+  }, []);
+
   const handleStageClick = (e: React.MouseEvent) => {
     const target = e.target as HTMLElement;
     if (target.closest("a, button, input, textarea, select, label")) return;
@@ -181,11 +251,11 @@ export function SelectedTransformations() {
       <div className="tf-section__intro relative mx-auto max-w-6xl px-5 sm:px-8">
         <SectionEyebrow tone="orange">Selected transformations</SectionEyebrow>
         <div className="mt-3 flex flex-col gap-4 sm:mt-4 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-3xl">
+          <div className="max-w-3xl lg:max-w-none">
             <h2 className="text-[clamp(1.75rem,3.8vw,2.75rem)] font-semibold leading-[1.04] tracking-tight">
               Evidence of what moves businesses forward.
             </h2>
-            <p className="mt-2 max-w-xl text-[clamp(0.8125rem,1.4vw,0.9375rem)] leading-relaxed text-[var(--ot-ink)]/55 sm:mt-3">
+            <p className="mt-2 max-w-xl lg:max-w-none text-[clamp(0.8125rem,1.4vw,0.9375rem)] leading-relaxed text-[var(--ot-ink)]/55 sm:mt-3">
               Positioning, brand, digital experience and systems — selected work where clarity and
               momentum replaced friction.
             </p>
@@ -535,6 +605,49 @@ export function SelectedTransformations() {
           .tf-card__stats {
             grid-template-columns: repeat(2, minmax(0, 1fr));
           }
+        }
+
+        /* Laptops and up: heading and card fill exactly one screen. Spacing follows the
+           height of the window, so short laptops tighten instead of running over. */
+        @media (min-width: 1024px) and (min-height: 640px) {
+          .tf-section {
+            display: flex;
+            flex-direction: column;
+            min-height: min(100svh, 68rem);
+          }
+          .tf-section__intro { width: 100%; padding-top: 4.4rem; padding-bottom: clamp(0.5rem, 1.6vh, 1.25rem); }
+          .tf-stage { flex: 1 1 auto; display: flex; min-height: 0; }
+          .tf-track { flex: 1 1 auto; min-width: 0; align-items: stretch; padding-bottom: clamp(1.1rem, 3vh, 2.25rem); }
+          .tf-slide { display: flex; }
+          .tf-slide__frame { flex: 1 1 auto; display: flex; min-width: 0; }
+          .tf-card { flex: 1 1 auto; min-width: 0; min-height: 0; --tf-pad: clamp(1.4rem, 3.6vh, 2.5rem); }
+          .tf-card__main { grid-template-columns: minmax(0, 1.5fr) minmax(9rem, 0.7fr); }
+          .tf-card__statement { margin-top: clamp(0.5rem, 1.6vh, 1.15rem); max-width: 40rem; }
+          .tf-card__body { max-width: 42rem; margin-top: clamp(0.5rem, 1.3vh, 1rem); }
+          .tf-card__pull { max-width: 42rem; margin-top: clamp(0.6rem, 1.6vh, 1.35rem); }
+          .tf-card__pull-cite { margin-top: 0.35rem; }
+          .tf-card__mark { min-height: 0; }
+          .tf-card__bottom { gap: clamp(0.75rem, 2vh, 1.5rem); margin-top: clamp(0.75rem, 2vh, 1.75rem); padding-top: clamp(0.75rem, 1.8vh, 1.35rem); }
+          .tf-card__name { font-size: clamp(2.5rem, 7vh, 3.75rem); }
+        }
+        /* The logo sits clear of the text column here, so the label can share the menu's line */
+        @media (min-width: 1360px) and (min-height: 640px) {
+          .tf-section__intro { padding-top: 1.75rem; }
+        }
+
+        /* Short laptops: a touch tighter so the whole card still shows */
+        @media (min-width: 1024px) and (min-height: 640px) and (max-height: 759px) {
+          .tf-section__intro { padding-top: 4rem; }
+          .tf-card { --tf-pad: 1.1rem; }
+          .tf-card__statement { font-size: 1.35rem; }
+          .tf-card__name { font-size: 2.1rem; }
+        }
+        /* Big monitors: the words grow with the card instead of leaving a hole in it */
+        @media (min-width: 1600px) and (min-height: 960px) {
+          .tf-card__statement { font-size: 2.25rem; max-width: 46rem; }
+          .tf-card__body { font-size: 1.15rem; }
+          .tf-card__pull { font-size: 1.1rem; }
+          .tf-card__name { font-size: 4.75rem; }
         }
 
         @media (hover: none), (pointer: coarse) {
