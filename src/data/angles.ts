@@ -322,14 +322,9 @@ export const WAYS_TO_WORK = [
     body: "90 days to build your strongest route end to end, with a charter that sets what we deliver and the targets we work towards.",
   },
   {
-    name: "OffTempo Sprint",
-    title: "Fix one clearly defined problem.",
-    body: "One outcome, tightly scoped — agreed after the Review when a single lever is the constraint.",
-  },
-  {
-    name: "OffTempo Partner",
-    title: "Keep improving the business.",
-    body: "Ongoing strategic and hands-on support — for teams that want momentum without rebuilding the relationship every quarter.",
+    name: SITE.partnerOffer,
+    title: "Keep every pipeline sharp.",
+    body: "A monthly review of every pipeline, stage against stage, with a scorecard and one new revenue route every quarter.",
   },
 ] as const;
 

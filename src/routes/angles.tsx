@@ -113,11 +113,11 @@ function AnglesPage() {
               Ways to work
             </p>
 
-            <div className="mt-12 grid gap-10 sm:mt-14 sm:grid-cols-2 sm:gap-12">
+            <div className="mt-12 grid gap-10 sm:mt-14 md:grid-cols-3 md:gap-10 lg:gap-12">
               {WAYS_TO_WORK.map((item) => (
                 <div
                   key={item.name}
-                  className="py-2 sm:py-0 sm:pr-8"
+                  className="max-w-xl"
                 >
                   <h3 className="text-xl font-semibold tracking-tight">{item.name}</h3>
                   <p className="mt-2 text-base font-semibold text-black/70">{item.title}</p>
