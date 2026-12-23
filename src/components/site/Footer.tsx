@@ -1,4 +1,5 @@
 import { SITE } from "@/lib/site-config";
+import { LEGAL, LEGAL_DOCS } from "@/lib/legal-config";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -17,9 +18,6 @@ export function Footer() {
                 className="h-9 w-auto max-w-[11.5rem] object-contain object-left"
               />
             </a>
-            <p className="mt-1 text-sm uppercase tracking-[0.14em] text-muted-foreground">
-              {SITE.category}
-            </p>
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted-foreground">
               {SITE.tagline}
             </p>
@@ -41,7 +39,7 @@ export function Footer() {
             ) : (
               <p className="mt-2">
                 <a className="underline underline-offset-4 hover:text-accent" href="/#start">
-                  Request an {SITE.reviewOffer}
+                  Book a free call
                 </a>
               </p>
             )}
@@ -56,13 +54,13 @@ export function Footer() {
                 </a>
               </li>
               <li>
-                <a className="hover:text-foreground" href="/approach">
-                  Approach
+                <a className="hover:text-foreground" href="/angles">
+                  What we build
                 </a>
               </li>
               <li>
-                <a className="hover:text-foreground" href="/angles">
-                  Capabilities
+                <a className="hover:text-foreground" href="/spectrum-scan">
+                  The Spectrum Scan
                 </a>
               </li>
               <li>
@@ -87,13 +85,34 @@ export function Footer() {
         </div>
 
         <div className="mt-12 border-t border-border pt-6">
-          <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground">
-            {SITE.name} does not guarantee revenue, rankings, lead volume or specific commercial
-            outcomes. Recommendations are grounded in available evidence and professional judgement;
-            outcomes depend on the business, market and execution environment.
-          </p>
-          <p className="mt-4 text-sm text-muted-foreground">
-            © {year} {SITE.name}. All rights reserved.
+          <nav
+            aria-label="Legal"
+            className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted-foreground"
+          >
+            {LEGAL_DOCS.slice(1).map((d) => (
+              <a key={d.href} className="hover:text-foreground" href={d.href}>
+                {d.label}
+              </a>
+            ))}
+          </nav>
+          <p className="mt-4 max-w-3xl text-sm leading-relaxed text-muted-foreground">
+            © {year} {LEGAL.entityName || SITE.name}. All rights reserved.
+            {LEGAL.entityName ? (
+              <>
+                {" "}
+                {SITE.name} is a trading name of {LEGAL.entityName}
+                {LEGAL.companyNumber
+                  ? `, registered in ${LEGAL.registeredIn}, company number ${LEGAL.companyNumber}`
+                  : ""}
+                {LEGAL.address
+                  ? `. ${LEGAL.entityType === "company" ? "Registered office" : "Address"}: ${LEGAL.address}`
+                  : ""}
+                .
+              </>
+            ) : null}{" "}
+            <a className="underline underline-offset-4 hover:text-foreground" href="/legal">
+              Company and legal information
+            </a>
           </p>
         </div>
       </div>

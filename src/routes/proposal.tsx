@@ -57,10 +57,7 @@ function Proposal() {
 
         <header className="flex flex-wrap items-end justify-between gap-4 border-b border-border pb-6">
           <div>
-            <p className="text-base font-semibold">
-              Local<span className="text-accent">Edge</span>
-            </p>
-            <p className="mt-1 text-xs text-muted-foreground">{SITE.category}</p>
+            <p className="text-base font-semibold">{SITE.name}</p>
           </div>
           <div className="text-right text-xs text-muted-foreground">
             <p>{SITE.founder}</p>
@@ -164,12 +161,18 @@ function Proposal() {
           </ul>
         </Block>
 
-        <Block title="9. Assumptions and limitations">
+        <Block title="9. Terms, assumptions and responsibilities">
           <p>
-            Platforms control their own results. OffTempo does not guarantee rankings, traffic,
-            enquiries or inclusion in AI-generated answers. Recommendations are grounded in evidence
-            and professional judgement; outcomes depend on starting position, competition and
-            ongoing consistency.
+            This proposal is an Order under the OffTempo{" "}
+            <a className="underline underline-offset-4" href="/legal/terms-of-business">
+              terms of business
+            </a>
+            , which apply to it. Our commitment is to deliver the scope above with reasonable care
+            and skill. Commercial results such as rankings, traffic, enquiries or inclusion in
+            AI-generated answers also depend on the business, its market and third-party platforms,
+            so they are not contractual commitments unless listed in this proposal with a stated
+            measure and timeframe (clause 5). Forecasts in this proposal are our honest opinion on
+            the information available today.
           </p>
         </Block>
 

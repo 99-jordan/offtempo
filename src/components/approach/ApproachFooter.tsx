@@ -14,14 +14,27 @@ export function ApproachFooter() {
         <nav aria-label="Footer" className="ap-footer__nav">
           <a href="/">Home</a>
           <a href="/approach">Approach</a>
-          <a href="/angles">Capabilities</a>
+          <a href="/angles">What we build</a>
           <a href="/perspectives">Insights</a>
         </nav>
       </div>
       <p className="ap-footer__legal">
-        {SITE.name} does not guarantee revenue, rankings, lead volume or specific commercial
-        outcomes. Recommendations rest on available evidence and professional judgement. © 2026{" "}
-        {SITE.name}.
+        © 2026 {SITE.name}.{" "}
+        <a className="underline underline-offset-2 hover:text-white" href="/legal/terms-of-business">
+          Terms of business
+        </a>{" "}
+        ·{" "}
+        <a className="underline underline-offset-2 hover:text-white" href="/legal/privacy">
+          Privacy
+        </a>{" "}
+        ·{" "}
+        <a className="underline underline-offset-2 hover:text-white" href="/legal/cookies">
+          Cookies
+        </a>{" "}
+        ·{" "}
+        <a className="underline underline-offset-2 hover:text-white" href="/legal">
+          Legal
+        </a>
       </p>
     </footer>
   );

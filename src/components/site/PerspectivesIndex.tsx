@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import type { PerspectiveArticle, PerspectiveCategory } from "@/data/perspectives";
 import { articleFullTitle } from "@/lib/perspective-article";
@@ -36,6 +36,12 @@ function categoryCounts(articles: readonly PerspectiveArticle[]) {
 
 export function PerspectivesIndex({ articles }: { articles: readonly PerspectiveArticle[] }) {
   const [topicOpen, setTopicOpen] = useState(true);
+  // On phones and tablets the topics start folded, so the articles come first.
+  const [settled, setSettled] = useState(false);
+  useEffect(() => {
+    if (window.matchMedia("(max-width: 899px)").matches) setTopicOpen(false);
+    setSettled(true);
+  }, []);
   const [selected, setSelected] = useState<Set<PerspectiveCategory>>(() => new Set());
 
   const counts = useMemo(() => categoryCounts(articles), [articles]);
@@ -84,7 +90,7 @@ export function PerspectivesIndex({ articles }: { articles: readonly Perspective
             />
           </button>
           {topicOpen ? (
-            <ul className="perspectives-studio__topics">
+            <ul className={`perspectives-studio__topics${settled ? "" : " is-initial"}`}>
               {CATEGORY_ORDER.map((cat) => {
                 const n = counts.get(cat) ?? 0;
                 if (n === 0) return null;
@@ -167,14 +173,6 @@ export function PerspectivesIndex({ articles }: { articles: readonly Perspective
           position: sticky;
           top: 6.5rem;
         }
-        @media (max-width: 899px) {
-          .perspectives-studio__filters {
-            position: static;
-            padding-bottom: 0.5rem;
-            border-bottom: 1px solid rgba(10, 10, 10, 0.1);
-          }
-        }
-
         .perspectives-studio__label,
         .perspectives-studio__col-label {
           margin: 0;
@@ -412,6 +410,29 @@ export function PerspectivesIndex({ articles }: { articles: readonly Perspective
           margin: 2rem 0 0;
           font-size: var(--ot-text-sm);
           color: rgba(10, 10, 10, 0.45);
+        }
+
+        @media (max-width: 899px) {
+          .perspectives-studio__filters {
+            position: static;
+            order: 1;
+          }
+          .perspectives-studio { gap: 1.5rem; }
+          .perspectives-studio__main { display: contents; }
+          .perspectives-studio__cols { order: 2; margin-top: 0; }
+          .perspectives-studio__list, .perspectives-studio__empty { order: 3; }
+          .perspectives-studio__label { display: none; }
+          .perspectives-studio__filter-group { margin-top: 0; }
+          .perspectives-studio__filter-toggle { min-height: 44px; }
+          .perspectives-studio__topics { margin-top: 0.25rem; }
+          .perspectives-studio__topics.is-initial { display: none; }
+          .perspectives-studio__topic { min-height: 44px; align-items: center; }
+          .perspectives-studio__checkbox { width: 1.15rem; height: 1.15rem; }
+          .perspectives-studio__clear { min-height: 44px; }
+        }
+        @media (min-width: 640px) and (max-width: 899px) {
+          .perspectives-studio__topics { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2rem; }
+          .perspectives-studio__list { margin-top: -1.5rem; }
         }
       `}</style>
     </div>

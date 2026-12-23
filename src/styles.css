@@ -79,6 +79,8 @@
   --ot-rosewood: #6e2432;
   --ot-red: #b2080c;
   --ot-orange: #e23608;
+  /* "Book a free call" everywhere: the same bright orange as the work cards' numbers. Ink text, because white on this orange is too low-contrast to read comfortably. */
+  --ot-call: #ff6a00;
 
   --background: var(--ot-cream);
   --foreground: var(--ot-ink);
@@ -206,6 +208,12 @@
     will-change: opacity, transform;
   }
 
+  a,
+  button,
+  summary {
+    -webkit-tap-highlight-color: transparent;
+  }
+
   ::selection {
     background-color: var(--ot-blue-deep);
     color: var(--ot-cream);
@@ -217,8 +225,10 @@
     outline-offset: 2px;
   }
 
-  a:hover:not(.nav-link):not(.nav-rail__link):not(.site-header__link):not(.site-header__cta) {
-    color: var(--ot-blue-deep);
+  @media (hover: hover) and (pointer: fine) {
+    a:hover:not(.nav-link):not(.nav-rail__link):not(.site-header__link):not(.site-header__cta) {
+      color: var(--ot-blue-deep);
+    }
   }
 
   h1,
@@ -232,13 +242,27 @@
 /* Floating site header */
 .site-header__bar {
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  /* equal side columns so the nav pill sits on the page centre, whatever the width of the logo and the CTA */
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
   gap: clamp(0.875rem, 2vw, 1.25rem);
   width: 100%;
   max-width: min(96vw, 82.5rem);
   margin-inline: auto;
-  padding: max(0.85rem, env(safe-area-inset-top)) clamp(1.15rem, 3vw, 2rem) 0.65rem;
+  padding: max(0.6rem, env(safe-area-inset-top)) clamp(1.15rem, 3vw, 2rem) 0.5rem;
+}
+
+/* CTA sits a clear gap to the right of the centred nav, not out at the page edge */
+.site-header__bar > .glass-track {
+  justify-self: start;
+  margin-left: clamp(2rem, 5vw, 5rem);
+}
+
+@media (max-width: 767px) {
+  .site-header__bar > .glass-track {
+    justify-self: end;
+    margin-left: 0;
+  }
 }
 
 .site-header__mark {
@@ -248,7 +272,10 @@
   justify-self: start;
   line-height: 0;
   text-decoration: none;
-  margin-left: -1in;
+  /* hangs up to an inch left of the bar, but never closer than 1.15rem to the window edge */
+  --bar-pad: clamp(1.15rem, 3vw, 2rem);
+  --bar-gutter: calc((100vw - min(96vw, 82.5rem)) / 2);
+  margin-left: calc(-1 * min(1in, max(0px, var(--bar-gutter) + var(--bar-pad) - 1.15rem)));
 }
 
 @media (max-width: 640px) {
@@ -258,22 +285,31 @@
 }
 
 .site-header__mark-img {
-  width: 2rem;
-  height: 2rem;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
 }
+.site-header__mark-stack { position: relative; display: inline-block; width: 2.75rem; height: 2.75rem; }
+/* both versions stacked; Header clips each to its side of a dark band's edge */
+.site-header__mark-stack .site-header__mark-img { position: absolute; inset: 0; }
+.site-header__mark-img--dark { clip-path: inset(0 0 100% 0); }
 
 .site-header__nav {
   justify-self: center;
   min-width: 0;
 }
 
+/* Clear glass, and the same glass on every page and over every section, navy included */
 .site-header__pill {
+  position: relative;
   display: inline-flex;
   border-radius: 9999px;
-  border-width: 1px;
-  padding: 0.22rem;
-  box-shadow: 0 12px 36px -22px rgba(10, 22, 51, 0.28);
+  padding: 3px;
+  color: var(--ot-ink);
+  background: rgba(248, 245, 239, 0.93);
+  box-shadow: inset 0 0 0 1px rgba(10, 22, 51, 0.07);
+  -webkit-backdrop-filter: blur(8px) saturate(140%);
+  backdrop-filter: blur(8px) saturate(140%);
 }
 
 .site-header__links {
@@ -282,43 +318,32 @@
   align-items: center;
 }
 
+/* the labels again, cream on blue, shown only through the sliding window */
 .site-header__switch {
   position: absolute;
-  top: 0;
-  left: 0;
-  height: 100%;
-  border-radius: 9999px;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  color: var(--ot-cream);
   background: var(--ot-electric);
   pointer-events: none;
 }
 
 .site-header__link {
   position: relative;
-  z-index: 1;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.38rem 0.95rem;
+  padding: 0.3rem 0.95rem;
   font-size: 0.9375rem;
   font-weight: 700;
   letter-spacing: -0.02em;
-  color: var(--ot-ink);
+  color: inherit;
   text-decoration: none;
-  transition: color 0.22s ease;
   white-space: nowrap;
 }
-
-.site-header__link.is-lit {
-  color: var(--ot-cream);
-}
-
-.site-header .site-header__link:hover:not(.is-lit) {
-  color: var(--ot-electric);
-}
-
-.site-header .site-header__link.is-lit:hover {
-  color: var(--ot-cream);
-}
+.site-header__links > a.site-header__link { border-radius: 9999px; }
 
 .site-header__cta {
   display: inline-flex;
@@ -329,9 +354,9 @@
   padding: 0.875rem 1rem;
   font-size: 0.875rem;
   font-weight: 700;
-  color: var(--ot-cream);
+  color: var(--ot-ink);
   text-decoration: none;
-  background: var(--ot-ink);
+  background: var(--ot-call);
   transition: opacity 0.2s ease;
   white-space: nowrap;
 }
@@ -393,8 +418,17 @@
 }
 
 @media (min-width: 1024px) {
+  .home-hero__shell {
+    align-items: stretch;
+  }
   .home-hero__visual {
     order: 1;
+    display: flex;
+  }
+  /* Image runs the full height of the copy column so its bottom lines up with the Find/Connect/Build strip */
+  .home-hero__visual-frame {
+    aspect-ratio: auto;
+    min-height: 100%;
   }
   .home-hero__copy {
     order: 2;
@@ -421,14 +455,35 @@
 .home-hero__visual-kicker {
   position: absolute;
   left: clamp(0.85rem, 1.8vw, 1.15rem);
+  right: clamp(0.85rem, 1.8vw, 1.15rem);
   bottom: clamp(0.85rem, 1.8vw, 1.15rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
   margin: 0;
-  font-size: 0.875rem;
+  color: rgba(248, 245, 239, 0.96);
+  text-decoration: none;
+  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.45);
+}
+
+.home-hero__visual-kicker-label {
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: rgba(248, 245, 239, 0.94);
-  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.45);
+  opacity: 0.8;
+}
+
+.home-hero__visual-kicker-proof {
+  font-size: clamp(0.95rem, 1.4vw, 1.15rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+.home-hero__visual-kicker:hover .home-hero__visual-kicker-proof {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .home-hero__brand {
@@ -461,22 +516,13 @@
   }
 }
 
-.home-hero__category {
-  margin: 0.35rem 0 0;
-  font-size: 0.875rem;
-  font-weight: 600;
-  letter-spacing: 0.17em;
-  text-transform: uppercase;
-  color: rgba(10, 22, 51, 0.42);
-}
-
 .home-hero__title {
   margin: 1.1rem 0 0;
   width: 100%;
   max-width: none;
-  font-size: clamp(1.5rem, 1.85vw, 1.9375rem);
+  font-size: clamp(1.625rem, 2.5vw, 2.5rem);
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.1;
   letter-spacing: -0.042em;
   text-wrap: pretty;
 }
@@ -493,7 +539,7 @@
   font-weight: 400;
   line-height: 1.48;
   letter-spacing: -0.014em;
-  color: rgba(10, 22, 51, 0.52);
+  color: rgba(10, 22, 51, 0.68);
   text-wrap: pretty;
 }
 
@@ -598,7 +644,7 @@
   margin: 0;
   font-size: 0.875rem;
   line-height: 1.42;
-  color: rgba(10, 22, 51, 0.5);
+  color: rgba(10, 22, 51, 0.66);
 }
 
 /* Marketing CTAs — pill shape (match hero) */
@@ -624,6 +670,21 @@
 
 .ot-pill-cta:hover {
   opacity: 0.92;
+}
+
+/* Press feedback: every pill button gives a quick, subtle push-in */
+.ot-pill-cta,
+.home-hero__cta,
+.site-header__cta {
+  transition-property: opacity, color, border-color, background-color, transform;
+  transition-duration: 0.2s, 0.2s, 0.2s, 0.2s, 0.16s;
+  transition-timing-function: ease, ease, ease, ease, cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.ot-pill-cta:active,
+.home-hero__cta:active,
+.site-header__cta:active {
+  transform: scale(0.97);
 }
 
 .ot-pill-cta--electric {
@@ -1858,3 +1919,630 @@
     color: #000;
   }
 }
+
+/* Spectrum Scan: 3D prism hero, full bleed */
+.scan-hero {
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+  background:
+    radial-gradient(70% 90% at 30% 60%, #17213d 0%, transparent 70%),
+    linear-gradient(180deg, #0a1026 0%, #070a16 60%, #05060b 100%);
+  isolation: isolate;
+}
+.scan-hero__art {
+  position: absolute;
+  top: 0; bottom: 0; right: 0;
+  left: 30%;
+  z-index: 0;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 18%);
+  mask-image: linear-gradient(to right, transparent 0, #000 18%);
+}
+.prism3d {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  isolation: isolate;
+  --exit-x: 64%;
+  --exit-y: 34%;
+  --entry-x: 47%;
+  --entry-y: 36%;
+  /* Strong curves (Emil Kowalski): ease-out for arrivals, ease for hover */
+  --pz-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+.prism3d__svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.prism3d__layer { position: absolute; inset: 0; pointer-events: none; }
+.prism3d__layer > svg, .prism3d__bandin > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.prism3d__bandin { position: absolute; inset: 0; }
+.scan-hero__inner {
+  position: relative;
+  z-index: 1;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 10rem 2rem 3rem;
+  min-height: min(100svh, 880px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 3rem;
+  pointer-events: none;
+}
+.scan-hero__inner > * { pointer-events: auto; }
+.scan-hero__copy { max-width: 30rem; }
+.scan-hero__eyebrow {
+  font-size: 0.78rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+  color: #ffb3a1;
+}
+.scan-hero__title {
+  margin-top: 1.25rem;
+  font-size: clamp(2.6rem, 5.4vw, 4rem);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  font-weight: 600;
+}
+.scan-hero__title span { font-weight: 400; color: rgba(255, 255, 255, 0.82); }
+.scan-hero__lede { margin-top: 1.5rem; font-size: 1.08rem; line-height: 1.6; color: rgba(255, 255, 255, 0.68); max-width: 28rem; }
+.scan-hero__cta {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.9rem 1.75rem; border-radius: 999px;
+  background: #fff; color: var(--ot-ink); font-size: 0.875rem; font-weight: 600;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+.scan-hero__cta:hover { box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.12); }
+.scan-hero__cta:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.scan-hero__note { margin-top: 0.6rem; font-size: 0.78rem; color: rgba(255, 255, 255, 0.4); }
+
+.prism3d__ui { z-index: 2; }
+.prism3d__hit { cursor: pointer; outline: none; }
+.prism3d__hit:focus-visible { stroke: #fff; stroke-width: 2; stroke-dasharray: 4 5; }
+
+/* No blend modes on the layers: screen-blending a dozen full-size layers cost 4x the frame time in testing. On the dark ground plain alpha reads the same. */
+
+/*
+ * Motion thesis: light travels in straight lines. One moment is authored:
+ * the white beam runs along its own line into the glass, the glass catches,
+ * and the seven colours shoot out along theirs (uniform scale from the exit
+ * point keeps every line on its true angle). After that the light only lives:
+ * now and then a soft glint runs out along each line.
+ * Composite-only (transform + opacity); the shimmer pauses off screen.
+ */
+/* One continuous run of light: the beam travels at a steady pace, slows a touch in the glass, and the colours shoot out the moment it reaches the far face. */
+.prism3d__beam {
+  animation: pz-travel 620ms linear backwards;
+}
+.prism3d__flare--entry { transform-origin: var(--entry-x) var(--entry-y); animation: pz-flare 520ms 600ms var(--pz-ease-out) backwards; }
+.prism3d__sweep, .prism3d__sweepin { position: absolute; inset: 0; }
+.prism3d__sweep {
+  overflow: hidden;
+  animation: pz-sweep 240ms 620ms linear backwards;
+}
+.prism3d__sweepin { animation: pz-sweep-in 240ms 620ms linear backwards; }
+.prism3d__flare--exit { transform-origin: var(--exit-x) var(--exit-y); animation: pz-flare 520ms 840ms var(--pz-ease-out) backwards; }
+.prism3d__band {
+  transform-origin: var(--exit-x) var(--exit-y);
+  animation: pz-shoot 1000ms calc(850ms + var(--i) * 20ms) var(--pz-ease-out) backwards;
+  /* Its own layer for good: the blurred light is rasterised once, so the entrance, glints and hover are compositor-only (hover raster time measured 1.5s to 23ms). */
+  will-change: transform, opacity;
+}
+/* The floor's reflection is clipped at the floor line by a still wrapper, so the moving reflections never rise above it */
+.prism3d__floorclip { clip-path: inset(var(--floor-y, 60%) 0 0 0); }
+.prism3d__beamref { animation: pz-travel 620ms linear backwards; }
+.prism3d__floorglow { animation: pz-fade 700ms 860ms var(--pz-ease-out) backwards; }
+.prism3d__rayref {
+  transform-origin: var(--exit-x) var(--mexit-y);
+  animation: pz-shoot 1000ms 850ms var(--pz-ease-out) backwards;
+  will-change: transform, opacity;
+}
+
+/* Shimmer: now and then a soft glint runs out along each colour, each on its own period so they never pulse in step. (A breathing opacity on every colour was tried and cost a third more frame time, so the glints carry it alone.) */
+.prism3d__glint {
+  /* placed in picture units (--ex, --ey) scaled by --k, so it sits exactly on its line */
+  --u: calc(var(--k, 1) * 1px);
+  position: absolute;
+  left: calc(var(--ex) * var(--u));
+  top: calc(50% + (var(--ey) - 450) * var(--u));
+  width: calc(150 * var(--u));
+  height: calc(5 * var(--u));
+  margin-top: calc(-2.5 * var(--u));
+  transform-origin: 0 50%;
+  transform: rotate(var(--a));
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--c) 40%, #fff), transparent);
+  filter: blur(1.5px);
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: pz-glint calc(5600ms + var(--i) * 530ms) calc(2200ms + var(--i) * 700ms) cubic-bezier(0.25, 0.1, 0.25, 1) infinite;
+}
+.prism3d__glintwrap { position: absolute; inset: 0; transition: opacity 180ms ease; }
+.prism3d[data-active] .prism3d__glintwrap:not([data-on]) { opacity: 0; }
+.prism3d[data-paused] .prism3d__glint { animation-play-state: paused; }
+
+@keyframes pz-travel { from { transform: translate(calc(var(--dx) * var(--k, 1) * 1px), calc(var(--dy) * var(--k, 1) * 1px)); } }
+/* The window's right edge runs from the entry point to the exit point (then lets go: nothing lies beyond it inside the glass); its content counter-moves so it stays put */
+@keyframes pz-sweep {
+  0% { transform: translateX(calc(var(--entry-x) - 100%)); }
+  99.9% { transform: translateX(calc(var(--exit-x) - 100%)); }
+  100% { transform: none; }
+}
+@keyframes pz-sweep-in {
+  0% { transform: translateX(calc(100% - var(--entry-x))); }
+  99.9% { transform: translateX(calc(100% - var(--exit-x))); }
+  100% { transform: none; }
+}
+@keyframes pz-flare { from { transform: scale(0.6); opacity: 0; } }
+@keyframes pz-fade { from { opacity: 0; } }
+@keyframes pz-shoot { from { transform: scale(0.08); opacity: 0; } 30% { opacity: 1; } }
+@keyframes pz-glint {
+  0% { transform: rotate(var(--a)) translateX(0); opacity: 0; }
+  6% { opacity: calc(0.75 * var(--g)); }
+  34%, 100% { transform: rotate(var(--a)) translateX(calc(1000 * var(--u))); opacity: 0; }
+}
+
+/* Hover: a state change seen many times a session, so short and subtle. Transitions retarget mid-way. */
+.prism3d__band { transition: opacity 180ms ease; }
+.prism3d[data-active] .prism3d__band:not([data-on]) { opacity: 0.22; }
+.prism3d__label {
+  fill: #fff; font-size: 22px; font-weight: 500; letter-spacing: 0.01em;
+  opacity: 0; pointer-events: none; transition: opacity 180ms ease;
+}
+.prism3d__label[data-on] { opacity: 1 !important; font-weight: 600; }
+
+.prism3d-readout__chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.prism3d-readout__chips button {
+  display: inline-flex; align-items: center; gap: 7px;
+  min-height: 34px; padding: 0 12px;
+  border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04); backdrop-filter: blur(6px);
+  font-size: 0.8rem; font-weight: 500; color: rgba(255, 255, 255, 0.75);
+  cursor: pointer; transition: border-color 160ms ease, background 160ms ease, color 160ms ease;
+}
+.prism3d-readout__chips button span { width: 9px; height: 9px; border-radius: 50%; background: var(--c); box-shadow: 0 0 10px var(--c); }
+.prism3d-readout__chips button[aria-pressed="true"] { border-color: var(--c); color: #fff; background: color-mix(in srgb, var(--c) 18%, transparent); }
+.prism3d-readout__chips button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.prism3d-readout__line {
+  margin-top: 14px; padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 24px;
+  color: rgba(255, 255, 255, 0.65); font-size: 0.95rem;
+}
+.prism3d-readout__name { font-weight: 600; filter: brightness(1.15); }
+.prism3d-readout__count { font-size: 1.6rem; font-weight: 600; letter-spacing: -0.03em; color: #fff; font-variant-numeric: tabular-nums; }
+.prism3d-readout__count span { font-weight: 400; color: rgba(255, 255, 255, 0.45); }
+.prism3d-readout__status { font-weight: 600; }
+.prism3d-readout__status[data-status="Bright"] { color: #fff; }
+.prism3d-readout__status[data-status="Faint"] { color: rgba(255, 255, 255, 0.6); }
+.prism3d-readout__status[data-status="Dark"] { color: rgba(255, 255, 255, 0.38); }
+.prism3d-readout__status[data-status="Untapped"] { color: #d6a6ff; }
+
+/* Narrower windows (or zoomed in): keep the light clear of the copy column so the beam never runs through the text */
+@media (max-width: 1279px) and (min-width: 1101px) {
+  .scan-hero__art { left: 28rem; }
+}
+/* On very wide screens the copy stays centred, so the light starts from the copy's edge rather than the window's */
+@media (min-width: 1921px) {
+  .scan-hero__art { left: calc(50% - 17rem); }
+}
+/* Below that (a laptop zoomed to 150% or more, tablets, phones) the picture sits under the copy at full width, so the prism and its colours are never cropped */
+@media (max-width: 1100px) {
+  .scan-hero__inner { padding: 7.5rem 1.25rem 2rem; min-height: 0; }
+  .scan-hero__art { position: relative; left: auto; height: clamp(260px, 52vw, 34rem); margin-top: -1rem; }
+  .scan-hero { display: flex; flex-direction: column; }
+  .scan-hero__inner { display: contents; }
+  .scan-hero__copy { order: 0; padding: 7.5rem 1.25rem 0; }
+  .scan-hero__art { order: 1; }
+  .scan-hero__readout { order: 2; padding: 0 1.25rem 2.5rem; }
+  .prism3d__label { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* Gentler, not gone: the light still fades in, nothing moves */
+  .prism3d__beam, .prism3d__beamref, .prism3d__rayref, .prism3d__flare--entry, .prism3d__flare--exit, .prism3d__band { animation-name: pz-fade; }
+  .prism3d__glint, .prism3d__sweep, .prism3d__sweepin { animation: none; }
+  .prism3d__inner { animation: pz-fade 400ms 500ms ease backwards; }
+}
+
+[data-status="Bright"] { color: var(--ot-ink); }
+[data-status="Faint"] { color: rgba(10, 22, 51, 0.55); }
+[data-status="Dark"] { color: rgba(10, 22, 51, 0.35); }
+[data-status="Untapped"] { color: #7a2bd1; }
+.waves__status { font-size: 0.9rem; font-weight: 600; }
+
+/* Who can hear you: one wave per colour */
+.waves { border-top: 1px solid rgba(10, 22, 51, 0.1); }
+.waves__row {
+  display: grid;
+  grid-template-columns: 6px minmax(0, 1fr);
+  gap: 6px 18px;
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(10, 22, 51, 0.1);
+  align-items: center;
+}
+.waves__swatch { align-self: stretch; grid-row: span 3; border-radius: 3px; background: var(--c); }
+.waves__name { font-weight: 600; color: var(--ot-ink); }
+.waves__colour { color: var(--c); filter: brightness(0.85) saturate(1.1); margin-right: 4px; }
+.waves__q { margin-top: 2px; font-size: 0.9rem; line-height: 1.5; color: rgba(10, 10, 12, 0.55); max-width: 34rem; }
+.waves__svg { width: 100%; height: 48px; overflow: visible; }
+.waves__svg path { fill: none; stroke: var(--c); stroke-width: 3; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+@media (min-width: 900px) {
+  .waves__row { grid-template-columns: 6px minmax(0, 1fr) minmax(0, 1.1fr) 8.5rem; }
+  .waves__swatch { grid-row: auto; }
+  .waves__status { text-align: right; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .prism__beam, .prism__inside, .prism__fan { animation: none; }
+}
+
+.ot-pill-cta--call {
+  color: var(--ot-ink);
+  background: var(--ot-call);
+}
+.ot-pill-cta--call:hover { opacity: 0.92; }
+
+/*
+ * Header CTA: "Spectrum Scan" as a liquid-glass pill. Frosted, with light
+ * catching its top edge, and a thin spectrum ring that slowly turns. On hover
+ * the ring's glow opens out (grows) and the pill lifts a touch. The ring turns
+ * via a registered angle on a small element, so the cost is a tiny repaint.
+ */
+@property --scan-a {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 0deg;
+}
+/* At rest: a clean electric-blue outline (the pill's own background shows as
+ * a 1.5px rim around the frosted label). On hover the rim crossfades to a
+ * spectrum that radiates from the cursor and follows it (--mx/--my/--scan-a are
+ * set on .glass-track by pointermove), with a soft glow outside. */
+.glass-track { display: inline-flex; --mx: 50%; --my: 50%; }
+.site-header__cta--glass {
+  position: relative;
+  isolation: isolate;
+  color: var(--ot-ink);
+  background: var(--ot-electric);
+  box-shadow: 0 6px 18px -10px rgba(10, 22, 51, 0.3);
+  padding: 1.5px;
+  letter-spacing: -0.005em;
+}
+.site-header__cta--glass::before,
+.site-header__cta--glass::after {
+  content: "";
+  position: absolute;
+  border-radius: inherit;
+  pointer-events: none;
+  background: conic-gradient(from var(--scan-a) at var(--mx) var(--my), #e5243b, #ff7a1a, #ffd23f, #2fc973, #1e8cff, #5240ff, #a23bff, #e5243b);
+  opacity: 0;
+  transition: opacity 260ms cubic-bezier(0.23, 1, 0.32, 1), transform 260ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+/* the spectrum rim, same 1.5px band as the blue one */
+.site-header__cta--glass::before {
+  inset: 0;
+  padding: 1.5px;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+/* its glow, just outside the pill */
+.site-header__cta--glass::after {
+  inset: -3px;
+  z-index: -1;
+  filter: blur(8px);
+  transform: scale(0.96);
+}
+.site-header__cta-label {
+  position: relative;
+  display: block;
+  padding: calc(0.6rem - 1.5px) calc(1.1rem - 1.5px);
+  border-radius: inherit;
+  background: linear-gradient(180deg, #fff, #f8f5ef);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -1px 0 rgba(10, 22, 51, 0.06);
+}
+@media (hover: hover) and (pointer: fine) {
+  .site-header__cta--glass:hover { opacity: 1; transform: translateY(-1px); }
+  .site-header__cta--glass:hover::before { opacity: 0.9; }
+  .site-header__cta--glass:hover::after { opacity: 0.28; transform: scale(1.05); }
+}
+.site-header__cta--glass:focus-visible { outline: 2px solid var(--ot-electric); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  .site-header__cta--glass::before, .site-header__cta--glass::after { transition: opacity 120ms linear; }
+}
+
+/* Book a free call: a calendar that opens on the page */
+.bookcall {
+  width: min(560px, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem);
+  margin: auto; padding: 0; border: 0; overflow: auto;
+  background: var(--ot-cream); color: var(--ot-ink);
+  border-radius: 20px;
+  box-shadow: 0 30px 80px -20px rgba(10, 22, 51, 0.45), 0 0 0 1px rgba(10, 22, 51, 0.06);
+}
+.bookcall::backdrop { background: rgba(10, 22, 51, 0.38); }
+.bookcall__body { padding: 1.5rem; }
+/* Opens from slightly below and smaller, strong ease-out; the backdrop fades */
+.bookcall[open] { animation: bc-in 240ms cubic-bezier(0.23, 1, 0.32, 1); }
+.bookcall[open]::backdrop { animation: bc-fade 200ms ease-out; }
+@keyframes bc-fade { from { opacity: 0; } }
+@keyframes bc-in { from { opacity: 0; transform: translateY(8px) scale(0.96); } }
+@media (prefers-reduced-motion: reduce) {
+  .bookcall[open] { animation: bc-fade 200ms ease-out; }
+}
+.bookcall__head { display: flex; align-items: center; justify-content: space-between; }
+.bookcall__title { font-size: 1.5rem; font-weight: 600; letter-spacing: -0.03em; }
+.bookcall__close { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 999px; color: rgba(10, 22, 51, 0.6); }
+.bookcall__close:hover { background: rgba(10, 22, 51, 0.06); color: var(--ot-ink); }
+.bookcall__lede { margin-top: 0.25rem; color: rgba(10, 22, 51, 0.62); font-size: 0.95rem; }
+.bookcall__days { margin-top: 1.25rem; display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+.bookcall__day {
+  flex: 0 0 auto; display: grid; gap: 2px; justify-items: center;
+  min-width: 64px; padding: 10px 8px; border-radius: 12px;
+  border: 1px solid rgba(10, 22, 51, 0.12); background: #fff;
+  font-size: 0.75rem; color: rgba(10, 22, 51, 0.55);
+  transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease, transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.bookcall__day strong { font-size: 0.9rem; color: var(--ot-ink); font-weight: 600; }
+.bookcall__day[aria-checked="true"], .bookcall__slot[aria-checked="true"] { border-color: var(--ot-electric); background: var(--ot-electric); color: #fff; }
+.bookcall__day[aria-checked="true"] strong { color: #fff; }
+.bookcall__day:active, .bookcall__slot:active { transform: scale(0.97); }
+.bookcall__slots { margin-top: 0.75rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.bookcall__slot {
+  padding: 10px 0; border-radius: 10px; border: 1px solid rgba(10, 22, 51, 0.12); background: #fff;
+  font-size: 0.9rem; font-weight: 500; font-variant-numeric: tabular-nums;
+  transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease, transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.bookcall__day:focus-visible, .bookcall__slot:focus-visible, .bookcall__submit:focus-visible, .bookcall__close:focus-visible { outline: 2px solid var(--ot-electric); outline-offset: 2px; }
+.bookcall__tz { margin-top: 0.5rem; font-size: 0.75rem; color: rgba(10, 22, 51, 0.5); }
+.bookcall__fields { margin-top: 1.25rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem 1rem; }
+.bookcall__fields label { display: grid; gap: 4px; font-size: 0.8rem; color: rgba(10, 22, 51, 0.7); }
+.bookcall__fields em { font-style: normal; color: rgba(10, 22, 51, 0.45); }
+.bookcall__fields input {
+  border: 0; border-bottom: 1px solid rgba(10, 22, 51, 0.2); background: transparent;
+  padding: 6px 0; font-size: 1rem; color: var(--ot-ink); outline: none;
+}
+.bookcall__fields input:focus { border-bottom-color: var(--ot-electric); }
+.bookcall__wide { grid-column: 1 / -1; }
+.bookcall__error { margin-top: 0.75rem; font-size: 0.85rem; color: #b42318; }
+.bookcall__submit {
+  margin-top: 1.25rem; width: 100%; padding: 0.9rem 1rem; border-radius: 999px;
+  background: var(--ot-electric); color: #fff; font-weight: 600; font-size: 0.95rem;
+  transition: opacity 150ms ease, transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.bookcall__submit:active { transform: scale(0.98); }
+.bookcall__submit:disabled { opacity: 0.6; }
+.bookcall__done { padding: 1.5rem 0 0.5rem; color: rgba(10, 22, 51, 0.7); }
+.bookcall__done-title { font-size: 1.15rem; font-weight: 600; color: var(--ot-ink); margin-bottom: 0.35rem; }
+.bookcall__frame { margin-top: 1rem; width: 100%; height: min(640px, 70dvh); border: 0; border-radius: 12px; background: #fff; }
+@media (max-width: 520px) {
+  .bookcall__fields { grid-template-columns: 1fr; }
+}
+
+/* The header pill can be a button (Book a meeting on the Spectrum page) */
+button.site-header__cta { border: 0; font: inherit; font-size: 0.875rem; font-weight: 700; cursor: pointer; }
+
+/* Scan form in a pop-up, with speak-your-answer buttons */
+.bookcall--scan { width: min(620px, calc(100vw - 2rem)); }
+.bookcall__sub { margin-top: 0.5rem; font-size: 0.95rem; line-height: 1.5; color: rgba(10, 22, 51, 0.6); max-width: 32rem; }
+.dictate { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 0.5rem; }
+.dictate__btn {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.35rem 0.75rem; border-radius: 999px; border: 1px solid rgba(10, 22, 51, 0.14);
+  background: #fff; color: var(--ot-ink); font-size: 0.78rem; font-weight: 600; cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, transform 120ms ease;
+}
+.dictate__btn:active { transform: scale(0.97); }
+.dictate__btn:focus-visible { outline: 2px solid var(--ot-electric); outline-offset: 2px; }
+.dictate__btn.is-on { background: var(--ot-electric); border-color: var(--ot-electric); color: #fff; }
+.dictate__btn.is-on svg { animation: dictate-pulse 1.2s ease-in-out infinite; }
+@keyframes dictate-pulse { 50% { opacity: 0.35; } }
+.dictate__note { font-size: 0.78rem; color: rgba(10, 22, 51, 0.5); }
+@media (hover: hover) and (pointer: fine) { .dictate__btn:not(.is-on):hover { border-color: var(--ot-electric); color: var(--ot-electric); } }
+@media (prefers-reduced-motion: reduce) { .dictate__btn.is-on svg { animation: none; } }
+
+/* ---------- Homepage offers: a small free step, then three tiers to compare ---------- */
+.offer-intro {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.35rem 1rem;
+  margin-top: 2.5rem;
+  padding-block: 1.5rem;
+  border-top: 1px solid rgba(10, 22, 51, 0.12);
+}
+.offer-tier__num {
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.75rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ot-electric);
+}
+.offer-intro h3 { font-size: 1.125rem; font-weight: 600; line-height: 1.75rem; letter-spacing: -0.02em; }
+.offer-intro h3 span { margin-left: 0.4rem; color: var(--ot-electric); }
+.offer-intro__copy > p { font-size: 0.95rem; line-height: 1.55; color: rgba(10, 22, 51, 0.72); text-wrap: pretty; }
+.offer-intro ul { display: none; }
+.offer-intro__cta { grid-column: 1 / -1; margin-top: 0.9rem; min-height: 2.75rem; }
+@media (min-width: 640px) {
+  .offer-intro { grid-template-columns: auto minmax(0, 1fr) auto; align-items: start; gap: 0 1.5rem; }
+  .offer-intro__cta { grid-column: auto; margin-top: 0; align-self: center; }
+}
+@media (min-width: 900px) {
+  .offer-intro ul { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-top: 0.2rem; font-size: 0.875rem; line-height: 1.6; color: rgba(10, 22, 51, 0.62); }
+}
+
+.offer-tiers {
+  --line: rgba(10, 22, 51, 0.12);
+  display: grid;
+  margin-top: 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+}
+.offer-tier { --soft: rgba(10, 22, 51, 0.7); --tick: var(--ot-electric); padding: 1.5rem 1.25rem; min-width: 0; }
+.offer-tier + .offer-tier { border-top: 1px solid var(--line); }
+.offer-tier__meta { display: flex; align-items: center; justify-content: space-between; min-height: 1.75rem; }
+.offer-tier__fact { font-size: 0.875rem; font-weight: 600; color: var(--soft); }
+.offer-tier__name { margin-top: 0.35rem; font-size: 1.75rem; font-weight: 600; line-height: 1.15; letter-spacing: -0.03em; }
+.offer-tier__promise { margin-top: 0.5rem; font-size: 1rem; font-weight: 500; line-height: 1.45; color: var(--soft); text-wrap: pretty; }
+.offer-tier__fit { margin-top: 0.75rem; font-size: 0.9375rem; line-height: 1.5; color: var(--soft); text-wrap: pretty; }
+.offer-tier__fit strong { font-weight: 600; color: var(--tick); }
+.offer-tier__price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.6rem; margin-top: 1.1rem; }
+.offer-tier__price strong { font-size: 2.75rem; font-weight: 600; line-height: 1.1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.offer-tier__price span { font-size: 0.9rem; font-weight: 500; color: var(--soft); }
+.offer-tier__price .offer-tier__total { width: 100%; margin-top: 0.15rem; }
+.offer-tier__guarantee { margin-top: 0.6rem; font-size: 0.875rem; font-weight: 500; line-height: 1.5; text-wrap: pretty; }
+.offer-tier__guarantee:empty { display: none; }
+.offer-tier__cta { width: 100%; margin-top: 1.1rem; min-height: 2.75rem; }
+
+/* the tier we lead with is the one dark panel in the section */
+.offer-tier--lead {
+  --soft: rgba(255, 255, 255, 0.76);
+  --tick: #7db0ff;
+  color: #fff;
+  background: var(--ot-ink);
+}
+.offer-tier--lead .offer-tier__num { color: #7db0ff; }
+
+/* what's included: folds on phones and tablets, always open once the tiers sit side by side */
+.offer-tier__toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 2.75rem;
+  margin-top: 0.5rem;
+  margin-bottom: -0.75rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.offer-tier__toggle svg { transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1); }
+.offer-tier__toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+.offer-tier__toggle:focus-visible { outline: 2px solid var(--tick); outline-offset: 2px; border-radius: 6px; }
+.offer-tier__fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows 240ms cubic-bezier(0.23, 1, 0.32, 1), visibility 0s 240ms;
+}
+.offer-tier__fold.is-open { grid-template-rows: 1fr; visibility: visible; transition-delay: 0s; }
+.offer-tier__list { overflow: hidden; min-height: 0; font-size: 0.9375rem; line-height: 1.45; }
+.offer-tier__list li { display: grid; grid-template-columns: 1rem minmax(0, 1fr); gap: 0.6rem; padding-top: 0.6rem; }
+.offer-tier__list li:first-child { padding-top: 1rem; }
+.offer-tier__list svg { margin-top: 0.18rem; color: var(--tick); }
+.offer-tier__list em { font-style: normal; color: var(--soft); }
+
+@media (min-width: 640px) { .offer-tier { padding: 1.75rem; } }
+@media (min-width: 1000px) {
+  .offer-tiers { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(6, auto) 1fr; }
+  /* each part shares a row with its neighbours, so prices and buttons line up */
+  .offer-tier { display: grid; grid-row: span 7; grid-template-rows: subgrid; }
+  .offer-tier + .offer-tier { border-top: 0; }
+  .offer-tier__guarantee:empty { display: block; }
+  .offer-tier__cta { align-self: start; }
+  .offer-tier--lead { margin-block: -0.75rem; padding-block: 2.5rem; border-radius: 1.25rem; }
+  .offer-tier__toggle { display: none; }
+  .offer-tier__fold { display: block; visibility: visible; }
+  .offer-tier__more { margin-top: 1.25rem; border-top: 1px solid var(--line); }
+  .offer-tier--lead .offer-tier__more { border-top-color: rgba(255, 255, 255, 0.18); }
+}
+@media (min-width: 1000px) and (max-width: 1199px) { .offer-tier__price span { width: 100%; } }
+@media (prefers-reduced-motion: reduce) {
+  .offer-tier__fold, .offer-tier__toggle svg { transition: none; }
+}
+
+/* Wide screens need nothing behind the header: the logo sits clear of the text
+ * column and the two pills carry their own glass. Narrower than that, headings
+ * pass under the logo, so a light veil fades in at the very top once the page
+ * scrolls. No bar, no bottom edge. Cream and navy copies split at a dark band. */
+.site-header__strip { display: none; }
+@media (max-width: 1279px) {
+  .site-header__strip {
+    display: block;
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(rgba(248, 245, 239, 0.94) 45%, rgba(248, 245, 239, 0.7) 72%, rgba(248, 245, 239, 0));
+    opacity: 0;
+    transition: opacity 200ms ease;
+    pointer-events: none;
+  }
+  .site-header__strip--dark {
+    background: linear-gradient(rgba(10, 16, 36, 0.94) 45%, rgba(10, 16, 36, 0.7) 72%, rgba(10, 16, 36, 0));
+    clip-path: inset(0 0 100% 0);
+  }
+  .site-header.is-scrolled .site-header__strip { opacity: 1; }
+}
+.site-header__bar { position: relative; }
+@media (min-width: 1280px) {
+  .site-header__mark-stack { width: 3.25rem; height: 3.25rem; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .site-header__pill { background: #f8f5ef; -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-header__switch, .studio-switch { transition: none !important; }
+}
+
+/* ---------- Every screen size ---------- */
+
+/* Phones: the header already shows the O, so inner pages open on their heading */
+@media (max-width: 767px) {
+  .inner-page-brand { padding: 5.5rem 0 0; }
+  .inner-page-brand__link { display: none; }
+}
+
+/* Touch screens: small text links and controls get a 44px target without changing how they look */
+@media (pointer: coarse) {
+  footer li a,
+  footer nav a,
+  nav[aria-label="Legal documents"] li a,
+  .tap-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  footer ul > li + li,
+  nav[aria-label="Legal documents"] li + li { margin-block: 0; }
+  footer nav { row-gap: 0; }
+  .site-header__link { min-height: 40px; }
+  .prism3d-readout__chips { gap: 8px; }
+  .prism3d-readout__chips button { min-height: 44px; padding: 0 15px; font-size: 0.875rem; }
+  .perspective-back { display: inline-flex; align-items: center; min-height: 44px; }
+}
+/* iPhones zoom the page when a field under 16px is tapped */
+@media (pointer: coarse) {
+  input:not([type="checkbox"]), textarea, select { font-size: 16px; }
+}
+a, button, summary, label { touch-action: manipulation; }
+button { -webkit-user-select: none; user-select: none; }
+
+/* Browsers paint their own colour over a box they fill in for you. Clip it to the
+ * letters, where our own ink covers it, so a filled field looks like a typed one. */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+select:-webkit-autofill {
+  -webkit-text-fill-color: var(--ot-ink) !important;
+  caret-color: var(--ot-ink);
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  transition: background-color 0s 99999s;
+}
+
+/* Page to page. The header is lifted out and never moves; the old page clears
+ * quickly and the new one settles in from the side its menu tab is on.
+ * Covers both in-app links (lib/page-transition.ts) and full page loads. */
+@view-transition { navigation: auto; }
+.site-header { view-transition-name: site-header; }
+::view-transition { background: var(--ot-cream); pointer-events: none; }
+::view-transition-group(site-header) { animation: none; }
+::view-transition-old(site-header) { display: none; }
+::view-transition-new(site-header) { animation: none; }
+::view-transition-old(root),
+::view-transition-new(root) { mix-blend-mode: normal; }
+::view-transition-old(root) { animation: page-out 220ms ease-out both; }
+::view-transition-new(root) { animation: page-in 640ms 140ms cubic-bezier(0.32, 0.72, 0, 1) both; }
+:root { --page-x: 0px; --page-y: 14px; }
+:root:active-view-transition-type(tab-forward) { --page-x: 36px; --page-y: 0px; }
+:root:active-view-transition-type(tab-back) { --page-x: -36px; --page-y: 0px; }
+@keyframes page-out { to { opacity: 0; } }
+@keyframes page-in {
+  from { opacity: 0; transform: translate3d(var(--page-x), var(--page-y), 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-new(root) { animation: page-fade 260ms ease-out both; }
+}
+@keyframes page-fade { from { opacity: 0; } }

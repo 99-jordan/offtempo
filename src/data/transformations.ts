@@ -36,6 +36,40 @@ export type TransformationCase = {
  */
 export const TRANSFORMATIONS: readonly TransformationCase[] = [
   {
+    id: "salt-atlas",
+    name: "Salt Atlas",
+    initials: "SX",
+    category: "Marketplace / Travel / Partnerships",
+    logo: "/client-logos/salt-atlas.png",
+    fromClause: "From a surf travel marketplace with no partners",
+    toClause: "to 45 live partners and six figures in booking enquiries in five weeks.",
+    body: "As a founding member, I found where Salt Atlas could make money, then built everything behind it: the partner network, the sales system, the marketing and the platform itself. In five weeks it reached 45 partners, six figures in booking enquiries and its first commission.",
+    evidence: [
+      {
+        status: "PIONEERED END TO END",
+        detail: "Saw the bottlenecks coming, fixed them before they slowed growth, and kept opening new opportunities.",
+      },
+      {
+        status: "6 FIGURES",
+        detail: "Booking enquiries generated through the platform.",
+      },
+      {
+        status: "SALES SYSTEM",
+        detail: "Partner pipeline, follow-ups and commission model built from scratch.",
+      },
+      {
+        status: "FIRST COMMISSION",
+        detail: "The model works: the first commission has been earned.",
+      },
+    ],
+    stats: [
+      { value: "45", label: "Live partners signed, starting from zero" },
+      { value: "6 figures", label: "Booking enquiries generated through the platform" },
+      { value: "Full stack", label: "Platform front and back end, plus the marketing behind it" },
+      { value: "5 weeks", label: "From first partner to first commission" },
+    ],
+  },
+  {
     id: "ringa-ring",
     name: "Ringa Ring",
     initials: "RR",
@@ -73,7 +107,7 @@ export const TRANSFORMATIONS: readonly TransformationCase[] = [
     logo: "/client-logos/pmc.png",
     fromClause: "From one presence serving mixed audiences",
     toClause: "to two clearly differentiated service brands inside one coherent business.",
-    body: "I led brand discovery across PMC Executive and PMC Collective, creating two market-facing platforms around distinct propositions while keeping a connected identity. Positioning, interaction and first impressions were rebuilt rather than simply reskinned.",
+    body: "For Property Management Collective, I led brand discovery across PMC Executive and PMC Collective, creating two market-facing platforms around distinct propositions while keeping a connected identity. Positioning, interaction and first impressions were rebuilt rather than simply reskinned.",
     evidence: [
       {
         status: "2 EXPERIENCES",
@@ -171,36 +205,6 @@ export const TRANSFORMATIONS: readonly TransformationCase[] = [
     ],
   },
   {
-    id: "salt-atlas",
-    name: "Salt Atlas",
-    initials: "SX",
-    category: "SEO / Travel / Growth",
-    logo: "/client-logos/salt-atlas.png",
-    fromClause: "From an emerging surf-expedition company",
-    toClause: "to a more discoverable, credible and partner-ready digital brand.",
-    body: "I focused on how Salt Atlas is found and understood — SEO strategy, AI SEO, search architecture, redirects and the wider digital presence. That foundation also supported partnership outreach and more credible collaboration conversations.",
-    evidence: [
-      {
-        status: "SEARCH ARCHITECTURE",
-        detail: "SEO shaped around journeys that matter commercially.",
-      },
-      {
-        status: "AI DISCOVERABILITY",
-        detail: "Structure designed for search and AI-led discovery.",
-      },
-      {
-        status: "PARTNERSHIPS",
-        detail: "Digital credibility extended into outreach work.",
-      },
-    ],
-    stats: [
-      { value: "50+", label: "Partnerships secured internationally" },
-      { value: "1", label: "Website developed with SEO foundations" },
-      { value: "Rebuilt", label: "Sales, outreach and partnership systems" },
-      { value: "Refocused", label: "Marketing strategy and digital positioning" },
-    ],
-  },
-  {
     id: "trouser-project",
     name: "Trouser Project",
     initials: "TP",
@@ -264,36 +268,6 @@ export const TRANSFORMATIONS: readonly TransformationCase[] = [
         value: "Developed",
         label: "Customer journey connecting the café with online ordering",
       },
-    ],
-  },
-  {
-    id: "florentis-ai",
-    name: "Florentis AI",
-    initials: "FA",
-    category: "Positioning / AI / Consulting",
-    logo: "/client-logos/florentis.png",
-    fromClause: "From a broad, generic AI consultancy",
-    toClause: "to a focused proposition with a clearer reason to choose it.",
-    body: "I helped Florentis rethink how it presented its consultancy — narrowing the offer, clarifying positioning and rebuilding the digital experience around what it could genuinely deliver. Generic AI language gave way to clearer customer-facing value.",
-    evidence: [
-      {
-        status: "OFFER REFOCUSED",
-        detail: "Broad capability turned into clearer commercial services.",
-      },
-      {
-        status: "PRESENCE REBUILT",
-        detail: "Messaging and experience aligned to the new direction.",
-      },
-      {
-        status: "CATEGORY CLARITY",
-        detail: "Generic AI language replaced by clearer customer value.",
-      },
-    ],
-    stats: [
-      { value: "1", label: "Consultancy proposition refocused" },
-      { value: "1", label: "Digital experience rebuilt" },
-      { value: "Simplified", label: "Complex AI capabilities into clear commercial services" },
-      { value: "Strengthened", label: "Brand positioning, messaging and customer value" },
     ],
   },
 ] as const;

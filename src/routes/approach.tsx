@@ -17,6 +17,7 @@ const DESCRIPTION =
 export const Route = createFileRoute("/approach")({
   head: () => ({
     meta: [
+      { name: "robots", content: "noindex" },
       { title: TITLE },
       { name: "description", content: DESCRIPTION },
       { property: "og:title", content: TITLE },

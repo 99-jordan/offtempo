@@ -1,5 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { HomeHero } from "@/components/site/HomeHero";
@@ -9,11 +8,12 @@ import { ResultsList } from "@/components/site/ResultsList";
 import { ShiftList } from "@/components/site/ShiftList";
 import { SectionEyebrow } from "@/components/site/SectionEyebrow";
 import { SelectedTransformations } from "@/components/site/SelectedTransformations";
+import { IntroCallRow, OfferTiers, type OfferTier } from "@/components/site/OfferTiers";
 import { SITE } from "@/lib/site-config";
 import { RESULTS } from "@/data/results";
 
 const TITLE = `${SITE.name} — ${SITE.category}`;
-const DESCRIPTION = `${SITE.tagline} ${SITE.reviewOffer} from ${SITE.price}.`;
+const DESCRIPTION = `${SITE.tagline} ${SITE.audience} Start with a free call.`;
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -42,12 +42,92 @@ export const Route = createFileRoute("/")({
             addressLocality: "London",
             addressCountry: "GB",
           },
+          // Same words and prices as the page, so the two can't drift apart
+          hasOfferCatalog: {
+            "@type": "OfferCatalog",
+            name: "OffTempo tiers",
+            itemListElement: OFFER_ROWS.map((tier) => ({
+              "@type": "Offer",
+              name: tier.name,
+              description: [`${tier.promise} For you if ${tier.fit}`, tier.guarantee].filter(Boolean).join(" "),
+              price: tier.price.replace(/[^\d.]/g, ""),
+              priceCurrency: "GBP",
+              priceSpecification: {
+                "@type": "UnitPriceSpecification",
+                price: tier.price.replace(/[^\d.]/g, ""),
+                priceCurrency: "GBP",
+                description: [tier.priceNote, tier.priceTotal].filter(Boolean).join(". "),
+              },
+            })),
+          },
         }),
       },
     ],
   }),
   component: Landing,
 });
+
+/** Step 00: the free way in. Sits above the three paid tiers, so it never reads as a fourth. */
+const INTRO_CALL = {
+  name: "Intro call",
+  promise: "30 minutes on your business: what you sell, who buys it and where it's stuck.",
+  includes: [
+    "An honest view of whether we can help",
+    "Which step fits, if any",
+    "No pitch deck, no obligation",
+  ],
+  price: "Free",
+} as const;
+
+/** The three tiers, 01 to 03. */
+const OFFER_ROWS: readonly OfferTier[] = [
+  {
+    name: SITE.reviewOffer,
+    promise: "We find the revenue you can't see from inside.",
+    fit: "you know there's more in the business but can't see where it is.",
+    includes: [
+      "The full Spectrum Scan: product through to the sale, the team behind it, and the revenue you're missing",
+      "Every stage of your pipeline reviewed against the others",
+      "The revenue routes hiding in the gaps, each one modelled: who pays, the price, the margin, the size of the prize",
+      "A 90-day plan you can run yourself",
+      `The full fee comes off ${SITE.transformationOffer} if you move up within 30 days`,
+    ],
+    guarantee: "If we don't find a route worth more than the fee, you get your money back.",
+    price: SITE.price,
+    priceNote: "One-off, 2 to 3 weeks",
+  },
+  {
+    name: SITE.transformationOffer,
+    promise: "We build your strongest route, from product to sales.",
+    fit: "you want the revenue found and built, not just a plan.",
+    includes: [
+      `${SITE.reviewOffer} included`,
+      "A project charter before you start: what we deliver, the targets we work towards, what's out of scope",
+      "Built end to end across product, offer, marketing and sales",
+      "Your Spectrum Scan fixes, launch assets and 30 days of aftercare",
+    ],
+    guarantee:
+      "Month one is paid. After that, stop if you don't believe in it. Everything in the charter is delivered by day 90, or we keep working free until it is.",
+    price: SITE.buildPrice,
+    priceNote: "A month, for 90 days",
+    priceTotal: "£5,850 for the full 90 days",
+    lead: true,
+    fact: `${SITE.price} ${SITE.reviewOffer} included`,
+  },
+  {
+    name: SITE.partnerOffer,
+    promise: "We keep watch over every pipeline and keep the edges sharp.",
+    fit: "it's already selling and you want the next route, every quarter.",
+    includes: [
+      "A monthly review of every pipeline, stage against stage, with a scorecard",
+      "One new revenue route every quarter",
+      "Optional share of the revenue from routes we build, in place of part of the fee",
+    ],
+    guarantee: "Pause any time after the first 90 days.",
+    price: SITE.partnerPrice,
+    priceNote: "A month",
+  },
+];
 
 function Landing() {
   return (
@@ -103,58 +183,18 @@ function Landing() {
           <div className="relative mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28 lg:py-32">
             <SectionEyebrow tone="purple">Start here</SectionEyebrow>
             <h2 className="mt-4 max-w-xl text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
-              Two clear steps.
+              Start free. Build from there.
             </h2>
 
-            <div className="mt-16 border-t border-black/10">
-              <div className="grid gap-6 border-b border-black/10 py-12 lg:grid-cols-[4rem_1fr_auto] lg:items-end lg:gap-10 lg:py-14">
-                <p className="text-5xl font-semibold tabular-nums leading-none text-[var(--ot-blue-deep)]/75 sm:text-6xl">
-                  01
-                </p>
-                <div>
-                  <h3 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-                    {SITE.reviewOffer}
-                  </h3>
-                  <p className="mt-3 max-w-lg text-base font-medium leading-relaxed text-black/60">
-                    Understand what is slowing the business down before you invest in change.
-                  </p>
-                  <p className="mt-2 max-w-lg text-base leading-relaxed text-black/50">
-                    An independent, evidence-led diagnosis across positioning, brand, proof,
-                    discovery and conversion.
-                  </p>
-                  <p className="mt-2 max-w-lg text-sm leading-relaxed text-black/45">
-                    Includes a Momentum Index, priority opportunities and a recommended transformation
-                    path.
-                  </p>
-                </div>
-                <p className="text-4xl font-semibold tracking-tight sm:text-5xl lg:text-right">
-                  {SITE.price}
-                </p>
-              </div>
+            <IntroCallRow call={INTRO_CALL} />
+            <OfferTiers tiers={OFFER_ROWS} />
 
-              <div className="grid gap-6 border-b border-black/10 py-12 lg:grid-cols-[4rem_1fr_auto] lg:items-end lg:gap-10 lg:py-14">
-                <p className="text-5xl font-semibold tabular-nums leading-none text-[var(--ot-blue-deep)]/45 sm:text-6xl">
-                  02
-                </p>
-                <div>
-                  <h3 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-                    {SITE.transformationOffer}
-                  </h3>
-                  <p className="mt-3 max-w-lg text-base leading-relaxed text-black/50">
-                    The highest-leverage changes, scoped by diagnosis — not by a menu of services.
-                  </p>
-                </div>
-                <p className="text-lg font-medium text-black/45 lg:text-right">By proposal</p>
-              </div>
-            </div>
-
-            <div className="mt-12">
+            <div className="mt-8 flex">
               <a
-                href={SITE.stripePaymentLink}
-                className="ot-pill-cta ot-pill-cta--ink gap-2 px-7 py-3.5 text-sm font-semibold"
+                href="/spectrum-scan"
+                className="tap-link shrink-0 self-start text-sm font-semibold text-[var(--ot-ink)] underline underline-offset-4 transition-colors hover:text-[var(--ot-blue-deep)]"
               >
-                Start the {SITE.reviewOffer} — {SITE.price}
-                <ArrowRight className="h-4 w-4" />
+                See how the Spectrum Scan works
               </a>
             </div>
           </div>
@@ -176,17 +216,22 @@ function Landing() {
               <div>
                 <SectionEyebrow tone="rosewood">Enquire</SectionEyebrow>
                 <h2 className="mt-4 text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
-                  Request an {SITE.reviewOffer}.
+                  Tell us what you’re starting.
                 </h2>
                 <p className="mt-8 text-xl font-semibold leading-snug tracking-tight sm:text-2xl">
-                  Tell us the business.
+                  We’ll find the opportunity
                   <br />
-                  We show you what to fix first.
+                  and tell you what to build first.
                 </p>
-                <p className="mt-10 text-sm text-black/45">
+                <p className="mt-10 max-w-md text-base leading-relaxed text-black/60">
+                  I'm {SITE.founder.split(" ")[0]}. I've built brands, products and marketplaces from
+                  nothing, including my own. I work with a few founders at a time, from Islington,
+                  London.
+                </p>
+                <p className="mt-6 text-sm text-black/45">
                   <a
                     href="/perspectives"
-                    className="underline underline-offset-4 transition-colors hover:text-[var(--ot-blue-deep)]"
+                    className="tap-link underline underline-offset-4 transition-colors hover:text-[var(--ot-blue-deep)]"
                   >
                     Explore insights
                   </a>

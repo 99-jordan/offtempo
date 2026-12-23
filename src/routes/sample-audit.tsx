@@ -127,7 +127,7 @@ function SampleAudit() {
   return (
     <div className="min-h-screen bg-background">
       <Header />
-      <main className="mx-auto max-w-4xl px-5 py-16 sm:px-8 sm:py-24">
+      <main className="mx-auto max-w-4xl px-5 pb-16 pt-28 sm:px-8 sm:pb-24">
         <p className="eyebrow">Sample report</p>
         <h1 className="mt-4 text-4xl font-semibold leading-[1.08] sm:text-5xl">
           Sample OffTempo Review
@@ -204,7 +204,7 @@ function SampleAudit() {
           <h2 className="text-2xl font-semibold">Recommended Transformation sequence</h2>
           <div className="mt-6 grid gap-px border border-border bg-border sm:grid-cols-2">
             {PLAN.map(([phase, items]) => (
-              <div key={phase} className="bg-background p-6">
+              <div key={phase} className="bg-background p-6 sm:last:odd:col-span-2">
                 <p className="eyebrow">{phase}</p>
                 <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
                   {items.map((i) => (

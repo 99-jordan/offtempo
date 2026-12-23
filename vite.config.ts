@@ -30,6 +30,8 @@ export default defineConfig(async ({ command }) => {
           deployConfig: true,
           wrangler: {
             name: "offtempo",
+            // lets Cloudflare build a preview of every branch
+            previews: {},
           },
         },
       }),

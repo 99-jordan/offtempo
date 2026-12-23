@@ -6,14 +6,9 @@ type Errors = Partial<Record<keyof LeadInput, string>>;
 
 const EMPTY = {
   full_name: "",
-  clinic_name: "",
   email: "",
-  phone: "",
   website: "",
-  location: "",
-  priority_treatment_one: "",
-  priority_treatment_two: "",
-  improvement_goal: "",
+  message: "",
   consent: false,
 };
 
@@ -59,7 +54,7 @@ const inputClass =
   "w-full border border-border bg-surface px-3 py-2.5 text-sm outline-none transition-colors focus:border-accent focus:ring-1 focus:ring-accent";
 
 const editorialInputClass =
-  "w-full border-0 border-b border-black/15 bg-transparent px-0 py-2.5 text-sm text-[var(--ot-ink)] outline-none transition-colors placeholder:text-black/30 focus:border-[#059669] focus:ring-0";
+  "w-full border-0 border-b border-black/15 bg-transparent px-0 py-2.5 text-sm text-[var(--ot-ink)] outline-none transition-colors placeholder:text-black/30 focus:border-[var(--ot-electric)] focus:ring-0";
 
 export function LeadForm({
   sourcePage = "/",
@@ -136,7 +131,7 @@ export function LeadForm({
       }
     >
       <div className="grid gap-4 sm:gap-5 sm:grid-cols-2">
-        <Field id="full_name" label="Full name" error={errors.full_name} editorial={isEditorial}>
+        <Field id="full_name" label="Name" error={errors.full_name} editorial={isEditorial}>
           <input
             id="full_name"
             className={fieldClass}
@@ -145,16 +140,7 @@ export function LeadForm({
             autoComplete="name"
           />
         </Field>
-        <Field id="clinic_name" label="Business name" error={errors.clinic_name} editorial={isEditorial}>
-          <input
-            id="clinic_name"
-            className={fieldClass}
-            value={values.clinic_name}
-            onChange={(e) => set("clinic_name", e.target.value)}
-            autoComplete="organization"
-          />
-        </Field>
-        <Field id="email" label="Work email" error={errors.email} editorial={isEditorial}>
+        <Field id="email" label="Email" error={errors.email} editorial={isEditorial}>
           <input
             id="email"
             type="email"
@@ -164,77 +150,34 @@ export function LeadForm({
             autoComplete="email"
           />
         </Field>
-        <Field id="phone" label="Telephone number" optional error={errors.phone} editorial={isEditorial}>
-          <input
-            id="phone"
-            type="tel"
-            className={fieldClass}
-            value={values.phone}
-            onChange={(e) => set("phone", e.target.value)}
-            autoComplete="tel"
-          />
-        </Field>
-        <Field id="website" label="Website" error={errors.website} editorial={isEditorial}>
+      </div>
+
+      <div className="mt-5">
+        <Field id="website" label="Website" optional error={errors.website} editorial={isEditorial}>
           <input
             id="website"
             className={fieldClass}
-            placeholder="yourbusiness.co.uk"
+            placeholder="yourbusiness.com"
             value={values.website}
             onChange={(e) => set("website", e.target.value)}
-          />
-        </Field>
-        <Field id="location" label="Town or postcode" error={errors.location} editorial={isEditorial}>
-          <input
-            id="location"
-            className={fieldClass}
-            value={values.location}
-            onChange={(e) => set("location", e.target.value)}
-          />
-        </Field>
-        <Field
-          id="priority_treatment_one"
-          label="Primary offer or audience"
-          error={errors.priority_treatment_one}
-          editorial={isEditorial}
-        >
-          <input
-            id="priority_treatment_one"
-            className={fieldClass}
-            placeholder="Who you serve, or what you are known for"
-            value={values.priority_treatment_one}
-            onChange={(e) => set("priority_treatment_one", e.target.value)}
-          />
-        </Field>
-        <Field
-          id="priority_treatment_two"
-          label="Secondary focus"
-          optional
-          error={errors.priority_treatment_two}
-          editorial={isEditorial}
-        >
-          <input
-            id="priority_treatment_two"
-            className={fieldClass}
-            placeholder="Optional second priority"
-            value={values.priority_treatment_two}
-            onChange={(e) => set("priority_treatment_two", e.target.value)}
+            autoComplete="url"
           />
         </Field>
       </div>
 
       <div className="mt-5">
         <Field
-          id="improvement_goal"
-          label="What should stronger momentum achieve for the business?"
-          error={errors.improvement_goal}
+          id="message"
+          label="What are you starting, and what's in the way?"
+          error={errors.message}
           editorial={isEditorial}
         >
           <textarea
-            id="improvement_goal"
+            id="message"
             rows={4}
             className={fieldClass}
-            value={values.improvement_goal}
-            onChange={(e) => set("improvement_goal", e.target.value)}
+            value={values.message}
+            onChange={(e) => set("message", e.target.value)}
           />
         </Field>
       </div>
@@ -263,7 +206,15 @@ export function LeadForm({
           htmlFor="consent"
           className={`text-sm${isEditorial ? " text-black/45" : " text-muted-foreground"}`}
         >
-          I agree that OffTempo may contact me about this enquiry.
+          I agree that OffTempo may contact me about this enquiry.{" "}
+          <a
+            className="underline underline-offset-2"
+            href="/legal/privacy"
+            target="_blank"
+            rel="noopener"
+          >
+            Privacy notice
+          </a>
         </label>
       </div>
       {errors.consent && (
@@ -277,7 +228,7 @@ export function LeadForm({
         disabled={status === "sending"}
         className={
           isEditorial
-            ? "mt-8 w-full touch-manipulation border-b-2 border-[var(--ot-ink)] bg-transparent py-3 text-sm font-semibold text-[var(--ot-ink)] transition-colors hover:border-[var(--ot-blue-deep)] hover:text-[var(--ot-blue-deep)] disabled:opacity-60 sm:w-auto"
+            ? "ot-pill-cta ot-pill-cta--ink mt-8 w-full touch-manipulation px-7 py-3.5 text-sm font-semibold disabled:opacity-60 sm:w-auto"
             : "ot-pill-cta ot-pill-cta--accent mt-6 w-full touch-manipulation px-6 py-3.5 text-sm font-medium disabled:opacity-60 sm:w-auto sm:py-3"
         }
       >

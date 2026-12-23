@@ -15,6 +15,13 @@ import { Route as ApproachRouteImport } from './routes/approach'
 import { Route as PerspectivesRouteImport } from './routes/perspectives'
 import { Route as ProposalRouteImport } from './routes/proposal'
 import { Route as SampleAuditRouteImport } from './routes/sample-audit'
+import { Route as SpectrumScanRouteImport } from './routes/spectrum-scan'
+import { Route as LegalIndexRouteImport } from './routes/legal.index'
+import { Route as LegalCookiesRouteImport } from './routes/legal.cookies'
+import { Route as LegalPrivacyRouteImport } from './routes/legal.privacy'
+import { Route as LegalRevenueShareRouteImport } from './routes/legal.revenue-share'
+import { Route as LegalTermsOfBusinessRouteImport } from './routes/legal.terms-of-business'
+import { Route as LegalWebsiteTermsRouteImport } from './routes/legal.website-terms'
 import { Route as PerspectivesIndexRouteImport } from './routes/perspectives.index'
 import { Route as PerspectivesSlugRouteImport } from './routes/perspectives.$slug'
 import { Route as PerspectivesSlugIndexRouteImport } from './routes/perspectives.$slug.index'
@@ -50,6 +57,41 @@ const SampleAuditRoute = SampleAuditRouteImport.update({
   path: '/sample-audit',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SpectrumScanRoute = SpectrumScanRouteImport.update({
+  id: '/spectrum-scan',
+  path: '/spectrum-scan',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LegalIndexRoute = LegalIndexRouteImport.update({
+  id: '/legal/',
+  path: '/legal/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LegalCookiesRoute = LegalCookiesRouteImport.update({
+  id: '/legal/cookies',
+  path: '/legal/cookies',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LegalPrivacyRoute = LegalPrivacyRouteImport.update({
+  id: '/legal/privacy',
+  path: '/legal/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LegalRevenueShareRoute = LegalRevenueShareRouteImport.update({
+  id: '/legal/revenue-share',
+  path: '/legal/revenue-share',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LegalTermsOfBusinessRoute = LegalTermsOfBusinessRouteImport.update({
+  id: '/legal/terms-of-business',
+  path: '/legal/terms-of-business',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LegalWebsiteTermsRoute = LegalWebsiteTermsRouteImport.update({
+  id: '/legal/website-terms',
+  path: '/legal/website-terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PerspectivesIndexRoute = PerspectivesIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -78,7 +120,14 @@ export interface FileRoutesByFullPath {
   '/perspectives': typeof PerspectivesRouteWithChildren
   '/proposal': typeof ProposalRoute
   '/sample-audit': typeof SampleAuditRoute
+  '/spectrum-scan': typeof SpectrumScanRoute
+  '/legal/cookies': typeof LegalCookiesRoute
+  '/legal/privacy': typeof LegalPrivacyRoute
+  '/legal/revenue-share': typeof LegalRevenueShareRoute
+  '/legal/terms-of-business': typeof LegalTermsOfBusinessRoute
+  '/legal/website-terms': typeof LegalWebsiteTermsRoute
   '/perspectives/$slug': typeof PerspectivesSlugRouteWithChildren
+  '/legal/': typeof LegalIndexRoute
   '/perspectives/': typeof PerspectivesIndexRoute
   '/perspectives/$slug/next': typeof PerspectivesSlugNextRoute
   '/perspectives/$slug/': typeof PerspectivesSlugIndexRoute
@@ -89,6 +138,13 @@ export interface FileRoutesByTo {
   '/approach': typeof ApproachRoute
   '/proposal': typeof ProposalRoute
   '/sample-audit': typeof SampleAuditRoute
+  '/spectrum-scan': typeof SpectrumScanRoute
+  '/legal/cookies': typeof LegalCookiesRoute
+  '/legal/privacy': typeof LegalPrivacyRoute
+  '/legal/revenue-share': typeof LegalRevenueShareRoute
+  '/legal/terms-of-business': typeof LegalTermsOfBusinessRoute
+  '/legal/website-terms': typeof LegalWebsiteTermsRoute
+  '/legal': typeof LegalIndexRoute
   '/perspectives': typeof PerspectivesIndexRoute
   '/perspectives/$slug/next': typeof PerspectivesSlugNextRoute
   '/perspectives/$slug': typeof PerspectivesSlugIndexRoute
@@ -101,7 +157,14 @@ export interface FileRoutesById {
   '/perspectives': typeof PerspectivesRouteWithChildren
   '/proposal': typeof ProposalRoute
   '/sample-audit': typeof SampleAuditRoute
+  '/spectrum-scan': typeof SpectrumScanRoute
+  '/legal/cookies': typeof LegalCookiesRoute
+  '/legal/privacy': typeof LegalPrivacyRoute
+  '/legal/revenue-share': typeof LegalRevenueShareRoute
+  '/legal/terms-of-business': typeof LegalTermsOfBusinessRoute
+  '/legal/website-terms': typeof LegalWebsiteTermsRoute
   '/perspectives/$slug': typeof PerspectivesSlugRouteWithChildren
+  '/legal/': typeof LegalIndexRoute
   '/perspectives/': typeof PerspectivesIndexRoute
   '/perspectives/$slug/next': typeof PerspectivesSlugNextRoute
   '/perspectives/$slug/': typeof PerspectivesSlugIndexRoute
@@ -115,7 +178,14 @@ export interface FileRouteTypes {
     | '/perspectives'
     | '/proposal'
     | '/sample-audit'
+    | '/spectrum-scan'
+    | '/legal/cookies'
+    | '/legal/privacy'
+    | '/legal/revenue-share'
+    | '/legal/terms-of-business'
+    | '/legal/website-terms'
     | '/perspectives/$slug'
+    | '/legal/'
     | '/perspectives/'
     | '/perspectives/$slug/next'
     | '/perspectives/$slug/'
@@ -126,6 +196,13 @@ export interface FileRouteTypes {
     | '/approach'
     | '/proposal'
     | '/sample-audit'
+    | '/spectrum-scan'
+    | '/legal/cookies'
+    | '/legal/privacy'
+    | '/legal/revenue-share'
+    | '/legal/terms-of-business'
+    | '/legal/website-terms'
+    | '/legal'
     | '/perspectives'
     | '/perspectives/$slug/next'
     | '/perspectives/$slug'
@@ -137,7 +214,14 @@ export interface FileRouteTypes {
     | '/perspectives'
     | '/proposal'
     | '/sample-audit'
+    | '/spectrum-scan'
+    | '/legal/cookies'
+    | '/legal/privacy'
+    | '/legal/revenue-share'
+    | '/legal/terms-of-business'
+    | '/legal/website-terms'
     | '/perspectives/$slug'
+    | '/legal/'
     | '/perspectives/'
     | '/perspectives/$slug/next'
     | '/perspectives/$slug/'
@@ -150,6 +234,13 @@ export interface RootRouteChildren {
   PerspectivesRoute: typeof PerspectivesRouteWithChildren
   ProposalRoute: typeof ProposalRoute
   SampleAuditRoute: typeof SampleAuditRoute
+  SpectrumScanRoute: typeof SpectrumScanRoute
+  LegalCookiesRoute: typeof LegalCookiesRoute
+  LegalPrivacyRoute: typeof LegalPrivacyRoute
+  LegalRevenueShareRoute: typeof LegalRevenueShareRoute
+  LegalTermsOfBusinessRoute: typeof LegalTermsOfBusinessRoute
+  LegalWebsiteTermsRoute: typeof LegalWebsiteTermsRoute
+  LegalIndexRoute: typeof LegalIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -194,6 +285,55 @@ declare module '@tanstack/react-router' {
       path: '/sample-audit'
       fullPath: '/sample-audit'
       preLoaderRoute: typeof SampleAuditRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/spectrum-scan': {
+      id: '/spectrum-scan'
+      path: '/spectrum-scan'
+      fullPath: '/spectrum-scan'
+      preLoaderRoute: typeof SpectrumScanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/legal/': {
+      id: '/legal/'
+      path: '/legal'
+      fullPath: '/legal/'
+      preLoaderRoute: typeof LegalIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/legal/cookies': {
+      id: '/legal/cookies'
+      path: '/legal/cookies'
+      fullPath: '/legal/cookies'
+      preLoaderRoute: typeof LegalCookiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/legal/privacy': {
+      id: '/legal/privacy'
+      path: '/legal/privacy'
+      fullPath: '/legal/privacy'
+      preLoaderRoute: typeof LegalPrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/legal/revenue-share': {
+      id: '/legal/revenue-share'
+      path: '/legal/revenue-share'
+      fullPath: '/legal/revenue-share'
+      preLoaderRoute: typeof LegalRevenueShareRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/legal/terms-of-business': {
+      id: '/legal/terms-of-business'
+      path: '/legal/terms-of-business'
+      fullPath: '/legal/terms-of-business'
+      preLoaderRoute: typeof LegalTermsOfBusinessRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/legal/website-terms': {
+      id: '/legal/website-terms'
+      path: '/legal/website-terms'
+      fullPath: '/legal/website-terms'
+      preLoaderRoute: typeof LegalWebsiteTermsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/perspectives/': {
@@ -261,6 +401,13 @@ const rootRouteChildren: RootRouteChildren = {
   PerspectivesRoute: PerspectivesRouteWithChildren,
   ProposalRoute: ProposalRoute,
   SampleAuditRoute: SampleAuditRoute,
+  SpectrumScanRoute: SpectrumScanRoute,
+  LegalCookiesRoute: LegalCookiesRoute,
+  LegalPrivacyRoute: LegalPrivacyRoute,
+  LegalRevenueShareRoute: LegalRevenueShareRoute,
+  LegalTermsOfBusinessRoute: LegalTermsOfBusinessRoute,
+  LegalWebsiteTermsRoute: LegalWebsiteTermsRoute,
+  LegalIndexRoute: LegalIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

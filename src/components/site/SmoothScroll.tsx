@@ -1,4 +1,5 @@
 import Lenis from "lenis";
+import { useRouter } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 import { publishScrollBrandProgress } from "@/lib/scroll-progress";
 
@@ -10,6 +11,8 @@ type Props = {
  * Weighted inertial scroll — heavier wheel feel with a little drift after the gesture stops.
  */
 export function SmoothScroll({ children }: Props) {
+  const router = useRouter();
+
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduced) {
@@ -41,11 +44,23 @@ export function SmoothScroll({ children }: Props) {
     };
     frame = requestAnimationFrame(raf);
 
+    // A glide left over from the last page would carry the new one down with it, so
+    // drop it whenever the page changes and let the router set the scroll position.
+    const settle = ({ pathChanged }: { pathChanged: boolean }) => {
+      if (!pathChanged) return;
+      lenis.stop();
+      lenis.start();
+    };
+    const offLeave = router.subscribe("onBeforeLoad", settle);
+    const offArrive = router.subscribe("onRendered", settle);
+
     return () => {
+      offLeave();
+      offArrive();
       cancelAnimationFrame(frame);
       lenis.destroy();
     };
-  }, []);
+  }, [router]);
 
   return children;
 }
