@@ -46,9 +46,9 @@ export function HomeHero() {
         <HeroVisual />
 
         <div className="home-hero__copy">
-          <div className={`home-hero__brand${SITE.logoBlend ? " is-blend" : ""}`}>
+          <div className="home-hero__brand">
             <img
-              src={SITE.logoBlend ? SITE.logoEchoDark : SITE.logoEcho}
+              src={SITE.logoEcho}
               alt={SITE.name}
               className="home-hero__wordmark"
               width={1024}

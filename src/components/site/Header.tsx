@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { SITE } from "@/lib/site-config";
-import { OT } from "@/lib/offtempo-palette";
 import { useSlidingPill } from "@/lib/sliding-pill";
 import { BookCall } from "@/components/site/BookCall";
 
@@ -15,29 +14,6 @@ function trackGlass(e: React.PointerEvent<HTMLElement>) {
   el.style.setProperty("--mx", `${x.toFixed(1)}%`);
   el.style.setProperty("--my", `${y.toFixed(1)}%`);
   el.style.setProperty("--scan-a", `${(x * 1.8).toFixed(0)}deg`);
-}
-
-/** Where the header mark is, so the blended copy can sit exactly on it. */
-function useTrackRect(ref: RefObject<HTMLElement | null>, on: boolean) {
-  const [r, setR] = useState<{ x: number; y: number; w: number } | null>(null);
-  useEffect(() => {
-    if (!on) return;
-    const el = ref.current;
-    if (!el) return;
-    const read = () => {
-      const b = el.getBoundingClientRect();
-      setR(b.width && b.right > 0 ? { x: b.left, y: b.top, w: b.width } : null);
-    };
-    read();
-    const ro = new ResizeObserver(read);
-    ro.observe(document.documentElement);
-    window.addEventListener("resize", read);
-    return () => {
-      ro.disconnect();
-      window.removeEventListener("resize", read);
-    };
-  }, [ref, on]);
-  return r;
 }
 
 /** Page has scrolled off the very top. */
@@ -124,6 +100,23 @@ const LINKS = [
   },
 ] as const;
 
+/** One painted copy of the nav pill. The real links sit on top, unpainted. */
+function NavFace({ ref, dark }: { ref: RefObject<HTMLDivElement | null>; dark?: boolean }) {
+  return (
+    <div
+      ref={ref}
+      aria-hidden
+      className={`site-header__face${dark ? " site-header__face--dark" : ""}`}
+    >
+      {LINKS.map((item) => (
+        <span key={item.label} className="site-header__link">
+          {item.label}
+        </span>
+      ))}
+    </div>
+  );
+}
+
 export function Header() {
   const location = useRouterState({ select: (s) => s.location });
   const { pathname, hash } = location;
@@ -133,14 +126,21 @@ export function Header() {
   const restIndex = activeIndex === -1 ? null : activeIndex;
   const targetIndex = hoverIndex ?? restIndex;
   const { holderRef, itemRefs, switchStyle } = useSlidingPill(targetIndex);
-  const markRef = useRef<HTMLSpanElement>(null);
   const scrolled = useScrolled();
-  const blendPos = useTrackRect(markRef, SITE.logoBlend);
   const lightRef = useRef<HTMLImageElement>(null);
   const darkRef = useRef<HTMLImageElement>(null);
   const stripLightRef = useRef<HTMLSpanElement>(null);
   const stripDarkRef = useRef<HTMLSpanElement>(null);
-  useBandSplit([[lightRef, darkRef], [stripLightRef, stripDarkRef]], pathname);
+  const navLightRef = useRef<HTMLDivElement>(null);
+  const navDarkRef = useRef<HTMLDivElement>(null);
+  useBandSplit(
+    [
+      [lightRef, darkRef],
+      [stripLightRef, stripDarkRef],
+      [navLightRef, navDarkRef],
+    ],
+    pathname,
+  );
 
   return (
     <>
@@ -152,24 +152,18 @@ export function Header() {
       <div className="site-header__bar pointer-events-auto">
         <Link to="/" aria-label={`${SITE.name} home`} className="site-header__mark">
           {/* light and dark versions stacked; split at a dark band's edge */}
-          <span
-            ref={markRef}
-            className="site-header__mark-stack"
-            style={SITE.logoBlend ? { visibility: "hidden" } : undefined}
-          >
-            <img src={SITE.mark} alt="" width={32} height={32} className="site-header__mark-img site-header__mark-img--light" ref={lightRef} />
-            <img src={SITE.markDark} alt="" width={32} height={32} className="site-header__mark-img site-header__mark-img--dark" ref={darkRef} />
+          <span className="site-header__mark-stack">
+            <img src={SITE.mark} alt="" width={44} height={44} className="site-header__mark-img site-header__mark-img--light" ref={lightRef} />
+            <img src={SITE.markDark} alt="" width={44} height={44} className="site-header__mark-img site-header__mark-img--dark" ref={darkRef} />
           </span>
         </Link>
 
         <nav aria-label="Primary" className="site-header__nav">
-          <div
-            className="site-header__pill"
-            style={{
-              borderColor: `${OT.ink}12`,
-              backgroundColor: `${OT.cream}ee`,
-            }}
-          >
+          <div className="site-header__pill">
+            {/* what you see: a light and a dark glass face, split at a dark band's edge */}
+            <NavFace ref={navLightRef} />
+            <NavFace ref={navDarkRef} dark />
+            {/* what you click: the real links, with no colour of their own */}
             <div
               ref={holderRef}
               className="site-header__links"
@@ -180,9 +174,7 @@ export function Header() {
                 }
               }}
             >
-              <div aria-hidden className="site-header__switch" style={switchStyle} />
               {LINKS.map((item, i) => {
-                const lit = targetIndex === i;
                 return (
                   <Link
                     key={item.label}
@@ -191,7 +183,7 @@ export function Header() {
                     }}
                     to={item.to}
                     hash={"hash" in item ? item.hash : undefined}
-                    className={`site-header__link${lit ? " is-lit" : ""}`}
+                    className="site-header__link"
                     onMouseEnter={() => setHoverIndex(i)}
                     onFocus={() => setHoverIndex(i)}
                   >
@@ -199,6 +191,13 @@ export function Header() {
                   </Link>
                 );
               })}
+              <div aria-hidden className="site-header__switch" style={switchStyle}>
+                {LINKS.map((item) => (
+                  <span key={item.label} className="site-header__link">
+                    {item.label}
+                  </span>
+                ))}
+              </div>
             </div>
           </div>
         </nav>
@@ -217,17 +216,6 @@ export function Header() {
         </span>
       </div>
     </header>
-    {SITE.logoBlend && blendPos ? (
-      <Link
-        to="/"
-        aria-hidden
-        tabIndex={-1}
-        className="site-mark-blend"
-        style={{ left: blendPos.x, top: blendPos.y, width: blendPos.w, height: blendPos.w }}
-      >
-        <img src={SITE.markDark} alt="" width={32} height={32} />
-      </Link>
-    ) : null}
     </>
   );
 }

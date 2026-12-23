@@ -249,7 +249,7 @@
   width: 100%;
   max-width: min(96vw, 82.5rem);
   margin-inline: auto;
-  padding: max(0.85rem, env(safe-area-inset-top)) clamp(1.15rem, 3vw, 2rem) 0.65rem;
+  padding: max(0.6rem, env(safe-area-inset-top)) clamp(1.15rem, 3vw, 2rem) 0.5rem;
 }
 
 /* CTA sits a clear gap to the right of the centred nav, not out at the page edge */
@@ -285,11 +285,11 @@
 }
 
 .site-header__mark-img {
-  width: 2rem;
-  height: 2rem;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
 }
-.site-header__mark-stack { position: relative; display: inline-block; width: 2rem; height: 2rem; }
+.site-header__mark-stack { position: relative; display: inline-block; width: 2.75rem; height: 2.75rem; }
 /* both versions stacked; Header clips each to its side of a dark band's edge */
 .site-header__mark-stack .site-header__mark-img { position: absolute; inset: 0; }
 .site-header__mark-img--dark { clip-path: inset(0 0 100% 0); }
@@ -300,11 +300,32 @@
 }
 
 .site-header__pill {
+  position: relative;
   display: inline-flex;
   border-radius: 9999px;
-  border-width: 1px;
-  padding: 0.22rem;
-  box-shadow: 0 12px 36px -22px rgba(10, 22, 51, 0.28);
+  padding: 3px;
+}
+
+/* Clear glass, not a solid chip: the page shows through, blurred just enough to read over */
+.site-header__face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: inherit;
+  color: var(--ot-ink);
+  background: rgba(248, 245, 239, 0.62);
+  box-shadow: inset 0 0 0 1px rgba(10, 22, 51, 0.06);
+  -webkit-backdrop-filter: blur(7px) saturate(140%);
+  backdrop-filter: blur(7px) saturate(140%);
+  pointer-events: none;
+}
+.site-header__face--dark {
+  color: #fff;
+  background: rgba(10, 16, 36, 0.5);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+  clip-path: inset(0 0 100% 0);
 }
 
 .site-header__links {
@@ -313,43 +334,32 @@
   align-items: center;
 }
 
+/* the labels again, cream on blue, shown only through the sliding window */
 .site-header__switch {
   position: absolute;
-  top: 0;
-  left: 0;
-  height: 100%;
-  border-radius: 9999px;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  color: var(--ot-cream);
   background: var(--ot-electric);
   pointer-events: none;
 }
 
 .site-header__link {
   position: relative;
-  z-index: 1;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.38rem 0.95rem;
+  padding: 0.3rem 0.95rem;
   font-size: 0.9375rem;
   font-weight: 700;
   letter-spacing: -0.02em;
-  color: var(--ot-ink);
+  color: inherit;
   text-decoration: none;
-  transition: color 0.22s ease;
   white-space: nowrap;
 }
-
-.site-header__link.is-lit {
-  color: var(--ot-cream);
-}
-
-.site-header .site-header__link:hover:not(.is-lit) {
-  color: var(--ot-electric);
-}
-
-.site-header .site-header__link.is-lit:hover {
-  color: var(--ot-cream);
-}
+.site-header__links > a.site-header__link { color: transparent; border-radius: 9999px; }
 
 .site-header__cta {
   display: inline-flex;
@@ -2254,7 +2264,7 @@
 .site-header__cta-label {
   position: relative;
   display: block;
-  padding: calc(0.875rem - 1.5px) calc(1.15rem - 1.5px);
+  padding: calc(0.6rem - 1.5px) calc(1.1rem - 1.5px);
   border-radius: inherit;
   background: linear-gradient(180deg, #fff, #f8f5ef);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -1px 0 rgba(10, 22, 51, 0.06);
@@ -2366,32 +2376,37 @@ button.site-header__cta { border: 0; font: inherit; font-size: 0.875rem; font-we
   margin-top: -1px;
 }
 
-/* Negative logo trial (SITE.logoBlend): difference blend shows the negative of what's behind */
-.home-hero__brand.is-blend { mix-blend-mode: difference; }
-/* the label rides in the blended group: this colour comes out as the usual grey on cream */
-.home-hero__brand.is-blend .home-hero__category { color: #8a816d; }
-.ot-logo-blend { mix-blend-mode: difference; }
-.site-mark-blend { position: fixed; z-index: 51; display: block; line-height: 0; mix-blend-mode: difference; }
-.site-mark-blend img { width: 100%; height: 100%; object-fit: contain; }
-
-/* Once the page scrolls, a frosted strip sits behind the header so titles slide
- * under the logo and nav. Two layers (cream, navy), split at a dark band's edge. */
-.site-header__strip {
-  position: absolute;
-  inset: 0;
-  background: rgba(248, 245, 239, 0.9);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
-  opacity: 0;
-  transition: opacity 200ms ease;
-  pointer-events: none;
+/* Wide screens need nothing behind the header: the logo sits clear of the text
+ * column and the two pills carry their own glass. Narrower than that, headings
+ * pass under the logo, so a light veil fades in at the very top once the page
+ * scrolls. No bar, no bottom edge. Cream and navy copies split at a dark band. */
+.site-header__strip { display: none; }
+@media (max-width: 1279px) {
+  .site-header__strip {
+    display: block;
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(rgba(248, 245, 239, 0.94) 45%, rgba(248, 245, 239, 0.7) 72%, rgba(248, 245, 239, 0));
+    opacity: 0;
+    transition: opacity 200ms ease;
+    pointer-events: none;
+  }
+  .site-header__strip--dark {
+    background: linear-gradient(rgba(10, 16, 36, 0.94) 45%, rgba(10, 16, 36, 0.7) 72%, rgba(10, 16, 36, 0));
+    clip-path: inset(0 0 100% 0);
+  }
+  .site-header.is-scrolled .site-header__strip { opacity: 1; }
 }
-.site-header__strip--dark { background: rgba(10, 16, 36, 0.9); clip-path: inset(0 0 100% 0); }
-.site-header.is-scrolled .site-header__strip { opacity: 1; }
 .site-header__bar { position: relative; }
+@media (min-width: 1280px) {
+  .site-header__mark-stack { width: 3.25rem; height: 3.25rem; }
+}
 @media (prefers-reduced-transparency: reduce) {
-  .site-header__strip { background: #f8f5ef; -webkit-backdrop-filter: none; backdrop-filter: none; }
-  .site-header__strip--dark { background: #0a1024; }
+  .site-header__face { background: #f8f5ef; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .site-header__face--dark { background: #0a1024; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-header__switch, .studio-switch { transition: none !important; }
 }
 
 /* ---------- Every screen size ---------- */

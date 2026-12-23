@@ -13,9 +13,9 @@ export function Footer() {
           <div>
             <a href="/" className="inline-flex items-center" aria-label={`${SITE.name} home`}>
               <img
-                src={SITE.logoBlend ? SITE.logoEchoDark : SITE.logoEcho}
+                src={SITE.logoEcho}
                 alt={SITE.name}
-                className={`h-9 w-auto max-w-[11.5rem] object-contain object-left${SITE.logoBlend ? " ot-logo-blend" : ""}`}
+                className="h-9 w-auto max-w-[11.5rem] object-contain object-left"
               />
             </a>
             <p className="mt-1 text-sm uppercase tracking-[0.14em] text-muted-foreground">

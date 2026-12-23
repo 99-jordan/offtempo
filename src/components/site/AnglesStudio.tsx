@@ -16,6 +16,10 @@ import { OT } from "@/lib/offtempo-palette";
 const BLUE = OT.blueDeep;
 const EASE = "cubic-bezier(0.4, 0, 0.2, 1)";
 
+/** Two rows on phones, one row from tablets up. Shared by the tabs and their highlight. */
+const TAB_GRID =
+  "grid w-full grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] md:flex md:w-auto md:items-center";
+
 const SECTIONS: { id: AccordionId; title: string }[] = [
   { id: "problem", title: "What's holding you back" },
   { id: "approach", title: "How we fix it" },
@@ -212,7 +216,7 @@ export function AnglesStudio() {
   const angle = TABS.find((item) => item.slug === active) ?? TABS[0];
   const activeIndex = TABS.findIndex((item) => item.slug === active);
   const targetIndex = hoverIndex ?? (activeIndex === -1 ? 0 : activeIndex);
-  const { holderRef, itemRefs, pill, switchStyle } = useSlidingPill(targetIndex);
+  const { holderRef, itemRefs, switchStyle } = useSlidingPill(targetIndex);
 
   const select = (slug: AngleSlug) => {
     if (slug === active) return;
@@ -229,7 +233,7 @@ export function AnglesStudio() {
         ref={holderRef}
         role="tablist"
         aria-label="What we build"
-        className="studio-tabs relative grid w-full grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] md:flex md:w-auto md:items-center"
+        className={`studio-tabs relative ${TAB_GRID}`}
         onMouseLeave={() => setHoverIndex(null)}
         onBlur={(e) => {
           if (!e.currentTarget.contains(e.relatedTarget as Node)) {
@@ -237,11 +241,14 @@ export function AnglesStudio() {
           }
         }}
       >
-        <div aria-hidden className="studio-switch"
-          /* tabs wrap to two rows on phones, so the highlight moves on both axes */
-          style={{ ...switchStyle, transform: `translate(${pill.x}px, ${pill.y}px)`, height: pill.h }} />
+        <div aria-hidden className={`studio-switch ${TAB_GRID}`} style={switchStyle}>
+          {TABS.map((item) => (
+            <span key={item.slug} className="studio-pill">
+              {item.productName}
+            </span>
+          ))}
+        </div>
         {TABS.map((item, i) => {
-          const lit = targetIndex === i;
           return (
             <button
               key={item.slug}
@@ -256,7 +263,7 @@ export function AnglesStudio() {
               onClick={() => select(item.slug)}
               onMouseEnter={() => setHoverIndex(i)}
               onFocus={() => setHoverIndex(i)}
-              className={`studio-pill${lit ? " is-lit" : ""}`}
+              className="studio-pill"
             >
               {item.productName}
             </button>
@@ -297,15 +304,15 @@ export function AnglesStudio() {
         </div>
       </div>
       <style>{`
+        /* the tabs again, white on blue, shown only through the sliding window */
         .studio-switch {
           position: absolute;
-          top: 0;
-          left: 0;
-          height: 100%;
-          border-radius: 9999px;
+          inset: 0;
+          z-index: 2;
           background: ${BLUE};
           pointer-events: none;
         }
+        .studio-switch .studio-pill { color: #fff; }
         .studio-pill {
           position: relative;
           z-index: 1;
@@ -324,10 +331,6 @@ export function AnglesStudio() {
           cursor: pointer;
           flex-shrink: 0;
           white-space: nowrap;
-          transition: color 0.22s ease;
-        }
-        .studio-pill.is-lit {
-          color: #fff;
         }
         @media (min-width: 768px) {
           .studio-pill {
