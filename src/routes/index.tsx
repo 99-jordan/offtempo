@@ -60,17 +60,20 @@ type OfferRow = {
   best?: boolean;
 };
 
+/** Step 00: the free way in. Sits above the three paid tiers, so it never reads as a fourth. */
+const INTRO_CALL = {
+  name: "Intro call",
+  promise: "30 minutes on your business: what you sell, who buys it and where it's stuck.",
+  includes: [
+    "An honest view of whether we can help",
+    "Which step fits, if any",
+    "No pitch deck, no obligation",
+  ],
+  price: "Free",
+} as const;
+
+/** The three tiers, 01 to 03. */
 const OFFER_ROWS: readonly OfferRow[] = [
-  {
-    name: "Intro call",
-    promise: "30 minutes on your business: what you sell, who buys it and where it's stuck.",
-    includes: [
-      "An honest view of whether we can help",
-      "Which step fits, if any",
-      "No pitch deck, no obligation",
-    ],
-    price: "Free",
-  },
   {
     name: SITE.reviewOffer,
     promise: "We find the revenue you can't see from inside.",
@@ -171,7 +174,25 @@ function Landing() {
               Start free. Build from there.
             </h2>
 
-            <div className="mt-16 border-t border-black/10">
+            <div className="mt-12 grid grid-cols-[2.5rem_minmax(0,1fr)_auto] items-baseline gap-x-3 border-t border-black/10 py-6 lg:grid-cols-[4rem_minmax(0,1fr)_auto] lg:gap-x-10">
+              <p className="text-xl font-semibold tabular-nums leading-none text-[var(--ot-blue-deep)] sm:text-2xl">
+                00
+              </p>
+              <h3 className="text-lg font-semibold tracking-tight">{INTRO_CALL.name}</h3>
+              <p className="text-lg font-semibold tracking-tight sm:text-xl">{INTRO_CALL.price}</p>
+              <div className="col-span-3 mt-2 lg:col-span-1 lg:col-start-2 lg:mt-1.5">
+                <p className="text-[0.95rem] font-medium leading-relaxed text-black/60">
+                  {INTRO_CALL.promise}
+                </p>
+                <ul className="mt-2 flex list-none flex-col gap-x-6 gap-y-1 text-sm leading-relaxed text-black/60 md:flex-row md:flex-wrap">
+                  {INTRO_CALL.includes.map((line) => (
+                    <li key={line}>{line}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            <div className="mt-10 border-t border-black/10 lg:mt-6">
               {OFFER_ROWS.map((row, i) => (
                 <div
                   key={row.name}
@@ -181,7 +202,7 @@ function Landing() {
                 >
                   <p
                     className="text-5xl font-semibold tabular-nums leading-none text-[var(--ot-blue-deep)] sm:text-6xl"
-                    style={{ opacity: [1, 0.85, 0.7, 0.5][i] }}
+                    style={{ opacity: [1, 0.8, 0.6][i] }}
                   >
                     {String(i + 1).padStart(2, "0")}
                   </p>
