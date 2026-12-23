@@ -2533,8 +2533,8 @@ select:-webkit-autofill {
 ::view-transition-new(site-header) { animation: none; }
 ::view-transition-old(root),
 ::view-transition-new(root) { mix-blend-mode: normal; }
-::view-transition-old(root) { animation: page-out 120ms ease-out both; }
-::view-transition-new(root) { animation: page-in 340ms 100ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+::view-transition-old(root) { animation: page-out 220ms ease-out both; }
+::view-transition-new(root) { animation: page-in 640ms 140ms cubic-bezier(0.32, 0.72, 0, 1) both; }
 :root { --page-x: 0px; --page-y: 14px; }
 :root:active-view-transition-type(tab-forward) { --page-x: 36px; --page-y: 0px; }
 :root:active-view-transition-type(tab-back) { --page-x: -36px; --page-y: 0px; }
@@ -2543,6 +2543,6 @@ select:-webkit-autofill {
   from { opacity: 0; transform: translate3d(var(--page-x), var(--page-y), 0); }
 }
 @media (prefers-reduced-motion: reduce) {
-  ::view-transition-new(root) { animation: page-fade 160ms ease-out both; }
+  ::view-transition-new(root) { animation: page-fade 260ms ease-out both; }
 }
 @keyframes page-fade { from { opacity: 0; } }
