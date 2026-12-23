@@ -100,23 +100,6 @@ const LINKS = [
   },
 ] as const;
 
-/** One painted copy of the nav pill. The real links sit on top, unpainted. */
-function NavFace({ ref, dark }: { ref: RefObject<HTMLDivElement | null>; dark?: boolean }) {
-  return (
-    <div
-      ref={ref}
-      aria-hidden
-      className={`site-header__face${dark ? " site-header__face--dark" : ""}`}
-    >
-      {LINKS.map((item) => (
-        <span key={item.label} className="site-header__link">
-          {item.label}
-        </span>
-      ))}
-    </div>
-  );
-}
-
 export function Header() {
   const location = useRouterState({ select: (s) => s.location });
   const { pathname, hash } = location;
@@ -131,13 +114,10 @@ export function Header() {
   const darkRef = useRef<HTMLImageElement>(null);
   const stripLightRef = useRef<HTMLSpanElement>(null);
   const stripDarkRef = useRef<HTMLSpanElement>(null);
-  const navLightRef = useRef<HTMLDivElement>(null);
-  const navDarkRef = useRef<HTMLDivElement>(null);
   useBandSplit(
     [
       [lightRef, darkRef],
       [stripLightRef, stripDarkRef],
-      [navLightRef, navDarkRef],
     ],
     pathname,
   );
@@ -160,10 +140,6 @@ export function Header() {
 
         <nav aria-label="Primary" className="site-header__nav">
           <div className="site-header__pill">
-            {/* what you see: a light and a dark glass face, split at a dark band's edge */}
-            <NavFace ref={navLightRef} />
-            <NavFace ref={navDarkRef} dark />
-            {/* what you click: the real links, with no colour of their own */}
             <div
               ref={holderRef}
               className="site-header__links"
