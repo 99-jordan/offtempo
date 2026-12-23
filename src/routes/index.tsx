@@ -189,12 +189,7 @@ function Landing() {
             <IntroCallRow call={INTRO_CALL} />
             <OfferTiers tiers={OFFER_ROWS} />
 
-            <div className="mt-8 flex flex-col gap-4 lg:flex-row lg:items-baseline lg:justify-between lg:gap-12">
-              <p className="max-w-2xl text-base leading-relaxed text-black/65">
-                <span className="font-semibold text-[var(--ot-ink)]">Founding places.</span> Our first{" "}
-                {SITE.foundingPlaces} clients pay a lower fee in exchange for a share of the revenue we
-                build together.
-              </p>
+            <div className="mt-8 flex">
               <a
                 href="/spectrum-scan"
                 className="tap-link shrink-0 self-start text-sm font-semibold text-[var(--ot-ink)] underline underline-offset-4 transition-colors hover:text-[var(--ot-blue-deep)]"

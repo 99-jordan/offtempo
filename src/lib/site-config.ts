@@ -34,8 +34,6 @@ export const SITE = {
   partnerOffer: "Lighthouse",
   buildPrice: "£1,950",
   partnerPrice: "£2,500",
-  /** Founding Partner deal: lower fee, bigger share, for the first clients. */
-  foundingPlaces: 3,
   /** Show the Blind Spot refund and Full Spectrum terms on the homepage (Jordan, 19 Dec). */
   showGuarantees: true,
   /** Logo kit v2 (Jordan, 23 Dec), full kit in /public/brand. "-light" = for light backgrounds. */
