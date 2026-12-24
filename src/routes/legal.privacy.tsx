@@ -234,15 +234,11 @@ function Privacy() {
         <Table
           head={["Provider", "What they do"]}
           rows={[
-            ["Cloudflare, Inc.", "Hosts the website and protects it from attacks."],
             [
-              "Supabase, Inc.",
-              <>
-                Stores enquiries and call requests in a database hosted in{" "}
-                <Fill k="dataHostRegion" />.
-              </>,
+              "Cloudflare, Inc.",
+              "Hosts the website, protects it from attacks and delivers enquiries and call requests to our inbox.",
             ],
-            ["Google (Google Workspace)", "Business email, calendar and documents."],
+            ["Google", "Business email (where enquiries are kept), calendar and documents."],
             ["Stripe Payments UK, Ltd", "Takes card payments for paid services."],
             [
               "Scheduling and email-sending tools",
@@ -348,7 +344,7 @@ function Privacy() {
       <Section n="12" title="Security">
         <p>
           We use technical and organisational measures appropriate to the risk (UK GDPR Article 32),
-          including encrypted connections, access controls on our database and accounts, two-factor
+          including encrypted connections, access controls on our accounts, two-factor
           authentication and limiting who can see personal data. If a breach is likely to put your
           rights at risk, we will report it to the ICO within 72 hours of becoming aware of it and
           tell you without undue delay where the law requires (Articles 33 and 34).

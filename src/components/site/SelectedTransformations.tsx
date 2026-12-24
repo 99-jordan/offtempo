@@ -585,25 +585,100 @@ export function SelectedTransformations() {
           max-width: none;
         }
 
-        @media (max-width: 768px) {
-          .tf-slide {
-            flex-basis: calc(100vw - 2.5rem);
+        /* Phones and tablets, either way up: every card is one screen, below the header and
+           above the browser's own bar (svh). The words that fit are decided by the card's
+           size, so nothing is ever cut off and nothing leaves a hole. */
+        @media (max-width: 1023px), (max-height: 639px) {
+          .tf-slide { flex-basis: min(calc(100vw - 2.5rem), 56rem); }
+          .tf-track { padding-bottom: 1rem; }
+          .tf-slide__frame {
+            height: calc(100svh - 5.35rem);
+            max-height: 40rem;
+            container: tf / size;
           }
-          .tf-card__main {
-            grid-template-columns: 1fr;
+          .tf-card { height: 100%; min-height: 0; overflow: hidden; --tf-pad: 1.125rem; }
+          .tf-card__main { display: block; flex: 1 1 0; min-height: 0; }
+          /* A paragraph that doesn't fully fit wraps into a second column, out of sight,
+             instead of being cut mid-line. It is still there for screen readers. */
+          .tf-card__copy {
+            display: flex; flex-flow: column wrap; align-content: flex-start;
+            height: 100%; overflow: hidden;
           }
+          .tf-card__copy > * { flex: none; width: 100%; }
+          .tf-card__header { min-height: 2.5rem; padding-right: 5.5rem; align-content: center; gap: 0.15rem 1rem; }
           .tf-card__mark {
-            min-height: auto;
-            justify-content: flex-end;
+            position: absolute; top: var(--tf-pad); right: var(--tf-pad);
+            width: 5rem; height: 2.5rem; min-height: 0; padding: 0; justify-content: flex-end;
           }
-          .tf-card__logo {
-            width: auto;
-            height: auto;
-            max-width: clamp(6rem, 30vw, 9rem);
-            max-height: 4.5rem;
+          .tf-card__logo { width: auto; height: auto; max-width: 100%; max-height: 100%; }
+          .tf-card__mark--initials span { font-size: 1.75rem; }
+          .tf-card__category, .tf-card__own { font-size: 0.6875rem; letter-spacing: 0.08em; }
+          .tf-card__statement { margin-top: 0.6rem; font-size: 1.1875rem; line-height: 1.2; text-wrap: wrap; }
+          .tf-card__body { margin-top: 0.6rem; font-size: 0.875rem; line-height: 1.42; }
+          .tf-card__pull { display: none; }
+          .tf-card__bottom { gap: 0.7rem; margin-top: 0.6rem; padding-top: 0.7rem; }
+          .tf-card__stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem 1rem; }
+          .tf-card__stat { gap: 0.1rem; }
+          .tf-card__stat-value { font-size: 1.0625rem; }
+          .tf-card__stat-label { line-height: 1.25; }
+          .tf-card__name { font-size: 1.75rem; }
+
+          /* Under 600px tall the one-line proof stands in for the paragraph */
+          @container tf (max-height: 599.98px) {
+            .tf-card__statement { font-size: 1.3125rem; }
+            .tf-card__body { display: none; }
+            .tf-card__pull { display: block; margin-top: 0.6rem; }
+            .tf-card__pull-text { font-size: 0.875rem; line-height: 1.4; }
+            .tf-card__pull-cite { display: none; }
           }
-          .tf-card__stats {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
+          @container tf (min-height: 640px) {
+            .tf-card__statement { margin-top: 0.75rem; font-size: 1.3125rem; }
+            .tf-card__body { margin-top: 0.75rem; font-size: 0.9375rem; }
+          }
+          @container tf (min-height: 678px) {
+            .tf-card__statement { font-size: 1.4375rem; }
+            .tf-card__stats { gap: 0.8rem 1rem; }
+            .tf-card__stat-label { font-size: 0.8125rem; }
+          }
+          @container tf (max-width: 300px) {
+            .tf-card__stat-value { font-size: 0.9375rem; }
+          }
+          /* Oldest, smallest phones */
+          @container tf (max-height: 429.98px) {
+            .tf-card__own { display: none; }
+            .tf-card__stat:nth-child(n + 3) { display: none; }
+            .tf-card__statement { margin-top: 0.4rem; font-size: 1rem; }
+            .tf-card__stat-label { font-size: 0.6875rem; line-height: 1.2; }
+            .tf-card__name { font-size: 1.35rem; }
+            .tf-card__bottom { gap: 0.4rem; margin-top: 0.4rem; padding-top: 0.5rem; }
+          }
+          /* Tablets have the width for the whole story */
+          @container tf (min-width: 600px) and (min-height: 440px) {
+            .tf-card { --tf-pad: 2rem; }
+            .tf-card__mark { width: 9rem; height: 5rem; }
+            .tf-card__header { padding-right: 10rem; }
+            .tf-card__statement { margin-top: 1.25rem; font-size: 1.75rem; max-width: 34rem; }
+            .tf-card__body { display: block; margin-top: 1rem; font-size: 1rem; line-height: 1.5; }
+            .tf-card__pull { display: block; margin-top: 1rem; }
+            .tf-card__stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+            .tf-card__pull-cite { display: block; }
+            .tf-card__name { font-size: 3rem; }
+          }
+          @container tf (min-width: 600px) and (min-height: 440px) and (max-height: 599.98px) {
+            .tf-card__statement { margin-top: 0.6rem; font-size: 1.5rem; max-width: 40rem; }
+          }
+          /* A phone on its side: the story on the left, the results on the right */
+          @container tf (min-width: 520px) and (max-height: 439.98px) {
+            .tf-card__statement { font-size: 1.25rem; }
+            .tf-card__body { display: none; }
+            .tf-card { flex-direction: row; gap: 1.5rem; }
+            .tf-card__main { flex: 1 1 50%; position: static; }
+            .tf-card__mark { position: absolute; top: auto; bottom: var(--tf-pad); right: auto; left: var(--tf-pad); justify-content: flex-start; }
+            .tf-card__header { min-height: 0; padding-right: 0; }
+            .tf-card__bottom { flex: 1 1 50%; margin: 0; padding: 0 0 0 1.5rem; border-top: 0; border-left: 1px solid rgba(10, 10, 10, 0.08); justify-content: space-between; }
+          }
+          @container tf (min-width: 520px) and (min-height: 245px) {
+            .tf-card__stat:nth-child(n + 3) { display: flex; }
           }
         }
 

@@ -32,6 +32,8 @@ export default defineConfig(async ({ command }) => {
             name: "offtempo",
             // lets Cloudflare build a preview of every branch
             previews: {},
+            // sends the site's forms to our inbox (src/lib/leads.ts)
+            send_email: [{ name: "EMAIL" }],
           },
         },
       }),
@@ -41,6 +43,8 @@ export default defineConfig(async ({ command }) => {
   plugins.push(viteReact());
 
   return {
+    // built into Cloudflare's runtime, so there is nothing to bundle
+    build: { rolldownOptions: { external: ["cloudflare:workers"] } },
     resolve: {
       alias: {
         "@": path.resolve(process.cwd(), "src"),

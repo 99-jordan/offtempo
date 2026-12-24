@@ -5,6 +5,7 @@ import { Footer } from "@/components/site/Footer";
 import { SectionEyebrow } from "@/components/site/SectionEyebrow";
 import { useState } from "react";
 import { Prism, PrismReadout } from "@/components/site/Prism";
+import { PrismPhone } from "@/components/site/PrismPhone";
 import { SpectrumWaves } from "@/components/site/SpectrumWaves";
 import { BookCall } from "@/components/site/BookCall";
 import { SITE } from "@/lib/site-config";
@@ -53,6 +54,7 @@ function SpectrumHero() {
     <section className="scan-hero" data-dark-band>
       <div className="scan-hero__art" aria-hidden={false}>
         <Prism active={active} onActive={setActive} />
+        <PrismPhone active={active} onActive={setActive} />
       </div>
       <div className="scan-hero__inner">
         <div className="scan-hero__copy">

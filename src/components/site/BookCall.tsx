@@ -10,8 +10,8 @@ import { submitLead } from "@/lib/leads";
  * connected to Jordan's Google Calendar, so busy times never show; booking
  * creates the event in Google Calendar with a Meet link and emails both sides.
  *
- * Request mode (no username yet): weekdays and set times; the choice is saved
- * to `enquiries` for Jordan to confirm by email.
+ * Request mode (no username yet): weekdays that aren't bank holidays, at set
+ * times; the choice is emailed to Jordan to confirm.
  *
  * Built on the native <dialog> (focus trap, Escape and top layer for free).
  */
@@ -20,6 +20,16 @@ const TZ = "Europe/London";
 const CAL_API = "https://api.cal.com/v2";
 const REQUEST_SLOTS = ["10:00", "11:00", "12:00", "14:00", "15:00", "16:00"];
 const DAYS_AHEAD = 14;
+/** England and Wales, from gov.uk/bank-holidays. Add 2030 onwards before the end of 2029. */
+const BANK_HOLIDAYS = new Set([
+  ...["2026-12-25", "2026-12-28"],
+  ...["2027-01-01", "2027-03-26", "2027-03-29", "2027-05-03", "2027-05-31", "2027-08-30"],
+  ...["2027-12-27", "2027-12-28"],
+  ...["2028-01-03", "2028-04-14", "2028-04-17", "2028-05-01", "2028-05-29", "2028-08-28"],
+  ...["2028-12-25", "2028-12-26"],
+  ...["2029-01-01", "2029-03-30", "2029-04-02", "2029-05-07", "2029-05-28", "2029-08-27"],
+  ...["2029-12-25", "2029-12-26"],
+]);
 const live = () => Boolean(SITE.calcom.username);
 
 const dayFmt = new Intl.DateTimeFormat("en-GB", { weekday: "short", timeZone: TZ });
@@ -50,9 +60,10 @@ function requestDays(): Day[] {
   d.setHours(12, 0, 0, 0);
   while (out.length < 10) {
     d.setDate(d.getDate() + 1);
-    if (d.getDay() !== 0 && d.getDay() !== 6) {
+    const key = keyFmt.format(d);
+    if (d.getDay() !== 0 && d.getDay() !== 6 && !BANK_HOLIDAYS.has(key)) {
       out.push({
-        key: keyFmt.format(d),
+        key,
         date: new Date(d),
         slots: REQUEST_SLOTS.map((label) => ({ label, iso: null })),
       });
@@ -77,7 +88,7 @@ async function liveDays(): Promise<Day[]> {
   if (!res.ok) throw new Error(`slots ${res.status}`);
   const json = (await res.json()) as { data: Record<string, { start: string }[]> };
   return Object.entries(json.data)
-    .filter(([, slots]) => slots.length)
+    .filter(([key, slots]) => slots.length && !BANK_HOLIDAYS.has(key))
     .map(([key, slots]) => ({
       key,
       date: new Date(slots[0]!.start),
@@ -222,7 +233,7 @@ function Picker({ topic }: { topic: string }) {
     if (res.ok) setState("sent");
     else {
       setState("idle");
-      setError("That didn't go through. Please try again, or use the enquiry form.");
+      setError(`That didn't go through. Please try again, or email ${SITE.contactEmail}.`);
     }
   }
 
@@ -304,20 +315,22 @@ function Picker({ topic }: { topic: string }) {
           <input value={note} onChange={(e) => setNote(e.target.value)} />
         </label>
       </div>
-      {error && (
-        <p className="bookcall__error" role="alert">
-          {error}
-        </p>
-      )}
-      <button type="submit" className="bookcall__submit" disabled={state === "sending"}>
-        {state === "sending"
-          ? "Sending…"
-          : chosen
-            ? `${isLive ? "Book" : "Request"} ${chosen.label}, ${dateFmt.format(current.date)}`
-            : isLive
-              ? "Book this call"
-              : "Request this call"}
-      </button>
+      <div className="bookcall__foot">
+        {error && (
+          <p className="bookcall__error" role="alert">
+            {error}
+          </p>
+        )}
+        <button type="submit" className="bookcall__submit" disabled={state === "sending"}>
+          {state === "sending"
+            ? "Sending…"
+            : chosen
+              ? `${isLive ? "Book" : "Request"} ${chosen.label}, ${dateFmt.format(current.date)}`
+              : isLive
+                ? "Book this call"
+                : "Request this call"}
+        </button>
+      </div>
     </form>
   );
 }

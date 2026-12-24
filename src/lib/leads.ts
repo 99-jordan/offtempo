@@ -1,5 +1,6 @@
 import { z } from "zod";
-import { supabase } from "@/integrations/supabase/client";
+import { createServerFn } from "@tanstack/react-start";
+import { SITE } from "@/lib/site-config";
 
 const websitePattern = /^(https?:\/\/)?([a-z0-9-]+\.)+[a-z]{2,}(\/[^\s]*)?$/i;
 
@@ -21,35 +22,72 @@ export const leadSchema = z.object({
 
 export type LeadInput = z.infer<typeof leadSchema>;
 
+type MailEnv = {
+  /** Cloudflare Email Service binding, set up in vite.config.ts */
+  EMAIL?: {
+    send(message: {
+      from: { email: string; name: string };
+      to: string;
+      replyTo: { email: string; name: string };
+      subject: string;
+      text: string;
+    }): Promise<unknown>;
+  };
+  /**
+   * The inbox that gets enquiries. A secret on the Worker, because this repo is
+   * public. It must be a verified destination address in Cloudflare.
+   */
+  ENQUIRY_TO?: string;
+};
+
+const mailSchema = leadSchema.extend({
+  // The scan form packs several answers into the message
+  message: z.string().trim().min(1).max(2000),
+  source_page: z.string().max(200),
+});
+
+const oneLine = (text: string) => text.replace(/\s+/g, " ").trim();
+
+const sendLead = createServerFn({ method: "POST" })
+  .validator((data: unknown) => mailSchema.parse(data))
+  .handler(async ({ data }) => {
+    const { env } = (await import("cloudflare:workers")) as { env: MailEnv };
+    if (!env.EMAIL || !env.ENQUIRY_TO) throw new Error("Enquiry email is not set up");
+
+    const name = oneLine(data.full_name);
+    const kind = data.source_page === "/book-call" ? "Call request" : "New enquiry";
+    await env.EMAIL.send({
+      from: { email: SITE.contactEmail, name: `${SITE.name} website` },
+      to: env.ENQUIRY_TO,
+      replyTo: { email: data.email, name },
+      subject: `${kind}: ${name}`,
+      text: [
+        `Name: ${name}`,
+        `Email: ${data.email}`,
+        `Website: ${data.website || "(none given)"}`,
+        `Page: ${data.source_page}`,
+        "",
+        data.message,
+        "",
+        "Reply to this email to answer them directly.",
+      ].join("\n"),
+    });
+  });
+
 /**
- * ---------------------------------------------------------------------------
- * SUBMISSION LOGIC — single point of integration.
- * Swap the body of this function to send leads somewhere else (CRM, email API)
- * without touching the form component.
- * Requires the `enquiries` table (supabase/migrations/20261211_enquiries.sql).
- * ---------------------------------------------------------------------------
+ * SUBMISSION LOGIC: single point of integration for every form on the site.
+ * Each enquiry is emailed to OffTempo by Cloudflare; nothing is stored here.
  */
 export async function submitLead(
   input: LeadInput,
   sourcePage: string,
 ): Promise<{ ok: true } | { ok: false; message: string }> {
   try {
-    const { error } = await supabase.from("enquiries").insert({
-      full_name: input.full_name,
-      email: input.email,
-      website: input.website ? input.website : null,
-      message: input.message,
-      consent: input.consent,
-      source_page: sourcePage,
-    });
-    if (error) throw error;
+    await sendLead({ data: { ...input, source_page: sourcePage } });
+    return { ok: true };
   } catch (cause) {
-    // Also catches a build with no database keys, so the form says so instead of hanging
-    const message =
-      cause instanceof Error ? cause.message : String((cause as { message?: string })?.message);
+    const message = cause instanceof Error ? cause.message : String(cause);
     console.error("Lead submission failed", message);
     return { ok: false, message };
   }
-
-  return { ok: true };
 }
