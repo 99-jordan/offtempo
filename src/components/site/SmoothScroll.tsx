@@ -27,8 +27,8 @@ export function SmoothScroll({ children }: Props) {
       duration: 1.35,
       smoothWheel: true,
       wheelMultiplier: 0.82,
-      touchMultiplier: 1.05,
-      syncTouch: true,
+      // Fingers get the phone's own scrolling. Driving touch from here made every page lag.
+      syncTouch: false,
     });
 
     lenis.on("scroll", ({ scroll }: { scroll: number }) => {

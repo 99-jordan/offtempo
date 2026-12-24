@@ -315,20 +315,22 @@ function Picker({ topic }: { topic: string }) {
           <input value={note} onChange={(e) => setNote(e.target.value)} />
         </label>
       </div>
-      {error && (
-        <p className="bookcall__error" role="alert">
-          {error}
-        </p>
-      )}
-      <button type="submit" className="bookcall__submit" disabled={state === "sending"}>
-        {state === "sending"
-          ? "Sending…"
-          : chosen
-            ? `${isLive ? "Book" : "Request"} ${chosen.label}, ${dateFmt.format(current.date)}`
-            : isLive
-              ? "Book this call"
-              : "Request this call"}
-      </button>
+      <div className="bookcall__foot">
+        {error && (
+          <p className="bookcall__error" role="alert">
+            {error}
+          </p>
+        )}
+        <button type="submit" className="bookcall__submit" disabled={state === "sending"}>
+          {state === "sending"
+            ? "Sending…"
+            : chosen
+              ? `${isLive ? "Book" : "Request"} ${chosen.label}, ${dateFmt.format(current.date)}`
+              : isLive
+                ? "Book this call"
+                : "Request this call"}
+        </button>
+      </div>
     </form>
   );
 }

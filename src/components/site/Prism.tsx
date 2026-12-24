@@ -787,8 +787,8 @@ export function Prism({
             role="button"
             aria-pressed={active === i}
             aria-label={`${b.colour}, ${b.name}: ${b.potential ? b.hits : `${b.hits} of ${b.total}`} ${b.measure}. ${statusOf(b)}.`}
-            onPointerEnter={() => onActive(i)}
-            onPointerLeave={() => onActive(null)}
+            onPointerEnter={(e) => e.pointerType === "mouse" && onActive(i)}
+            onPointerLeave={(e) => e.pointerType === "mouse" && onActive(null)}
             onFocus={() => onActive(i)}
             onBlur={() => onActive(null)}
             onClick={() => onActive(i)}
@@ -841,10 +841,9 @@ export function PrismReadout({
             key={b.key}
             type="button"
             aria-pressed={shown === i}
-            onMouseEnter={() => onActive(i)}
-            onMouseLeave={() => onActive(null)}
+            onPointerEnter={(e) => e.pointerType === "mouse" && onActive(i)}
+            onPointerLeave={(e) => e.pointerType === "mouse" && onActive(null)}
             onFocus={() => onActive(i)}
-            onBlur={() => onActive(null)}
             onClick={() => onActive(i)}
             style={{ "--c": b.hex } as React.CSSProperties}
           >
